@@ -1,0 +1,163 @@
+<!doctype html>
+<!-- services-informatiques/index.html -->
+<!-- Page française « Pour les services informatiques » de topogenia.com ; écrite à la main, sa version anglaise est en/it-departments/index.html -->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pour les services informatiques · Topogenia</title>
+  <meta name="description" content="Architecture poste, réseau, données locales, stockage et partage, jalons, sauvegardes, signatures et pérennité de Topogenia pour les services informatiques.">
+  <meta name="theme-color" content="#5B5BD6">
+  <meta property="og:title" content="Pour les services informatiques · Topogenia">
+  <meta property="og:description" content="Ce que fait Topogenia sur un poste Windows : aucun appel réseau par défaut, données locales, formats publics, sauvegardes automatiques et pérennité.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://topogenia.com/services-informatiques/">
+  <meta property="og:image" content="https://topogenia.com/og-image.png">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://topogenia.com/services-informatiques/">
+  <link rel="alternate" hreflang="fr" href="https://topogenia.com/services-informatiques/">
+  <link rel="alternate" hreflang="en" href="https://topogenia.com/en/it-departments/">
+  <link rel="alternate" hreflang="x-default" href="https://topogenia.com/en/it-departments/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="legal-page">
+  <a class="skip" href="#main">Aller au contenu</a>
+
+  <header class="nav">
+    <a class="brand" href="../" aria-label="Topogenia">
+      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="6.5" fill="#5B5BD6"/><rect x=".5" y=".5" width="23" height="11.5" rx="6.5" fill="#4343B8" opacity=".35"/><path d="M6 8h4.5a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2H18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="6" cy="8" r="1.8" fill="#fff"/><circle cx="18" cy="16" r="1.8" fill="#fff"/></svg>
+      <span>Topogenia</span>
+    </a>
+    <div class="nav-end">
+      <div class="lang" role="group" aria-label="Langue / Language">
+        <a href="./" aria-current="page">FR</a>
+        <a href="../en/it-departments/" hreflang="en" lang="en">EN</a>
+      </div>
+      <a class="btn btn-ghost btn-small" href="../">Retour au site</a>
+    </div>
+  </header>
+
+  <main id="main" class="legal">
+    <article>
+      <p class="kicker">Topogenia · Fiche DSI</p>
+      <h1>Pour les services informatiques</h1>
+      <p class="lead">Ce que fait Topogenia sur un poste Windows, où restent les données, ce qui passe par le réseau, et ce qui la rend indépendante de son éditeur.</p>
+      <p>Topogenia est disponible en <b>mode Poste</b> sous Windows 64 bits (version portable sans installation ou paquet du Microsoft Store). Le <b>mode Serveur</b> (IIS, SQL Server, authentification Windows de l'entreprise) est <b>prévu en 2027, avec la version 4.0</b>.</p>
+
+      <section aria-labelledby="sommaire">
+        <h2 id="sommaire">Sommaire</h2>
+        <ul>
+          <li><a href="#reseau">Réseau et sécurité</a></li>
+          <li><a href="#donnees">Données sur le poste et chemins d'accès</a></li>
+          <li><a href="#stockage-partage">Stockage et partage en dossier partagé</a></li>
+          <li><a href="#versionnage">Versionnage et jalons</a></li>
+          <li><a href="#prise-en-main">Prise en main</a></li>
+          <li><a href="#sauvegardes">Sauvegardes et restauration</a></li>
+          <li><a href="#signatures">Signatures, intégrité et déploiement</a></li>
+          <li><a href="#perennite">Pérennité et indépendance</a></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="reseau">
+        <h2 id="reseau">Réseau et sécurité</h2>
+        <p><b>L'application ne fait aucun appel réseau de sa propre initiative</b> : ni télémétrie, ni vérification automatique de mise à jour, ni serveur de licence, ni ressource chargée en ligne (polices et icônes sont embarquées).</p>
+        <ul>
+          <li><b>Boucle locale uniquement (mode Poste).</b> L'exécutable écoute sur <code>127.0.0.1</code> en IPv4 seulement (jamais <code>0.0.0.0</code> ni <code>::</code>). Aucune règle de pare-feu n'est demandée. L'ouverture de session passe par un jeton aléatoire de 256 bits à usage unique, échangé contre un cookie de session <code>HttpOnly</code> et <code>SameSite=Strict</code>. Sur un poste partagé (Citrix, RDS), toute connexion ouverte par un processus d'un autre compte Windows est fermée sans réponse.</li>
+          <li><b>Politique de sécurité du contenu.</b> L'interface conserve <code>connect-src 'self'</code>, sans script en ligne ni <code>eval</code>.</li>
+          <li><b>Aucun programme externe ni script système.</b> Aucun programme externe n'est livré ; le ZIP ne contient aucun script qui pilote le système (<code>.ps1</code>, <code>.bat</code>, <code>.cmd</code>, <code>.vbs</code>) ; aucune clé de registre, aucun service Windows, aucune tâche planifiée ; rien n'est extrait dans <code>%TEMP%</code>.</li>
+          <li><b>Assistant IA (seule exception réseau de l'application, éteinte par défaut).</b> Sans réglage (« Aucun »), rien ne quitte le poste. Si l'animateur (en mode Poste, l'utilisateur du poste) configure un connecteur en ligne, l'application envoie la demande directement vers ce seul fournisseur (sans suivre de redirection HTTP), uniquement à la demande de la personne et uniquement pour les projets dont la classification est autorisée (par défaut, « Interne » seule). Avec un modèle installé sur le poste (Ollama, LM Studio), les échanges restent sur <code>127.0.0.1</code>. Une clé d'API éventuelle est enregistrée chiffrée sur le poste, pour le seul compte Windows.</li>
+          <li><b>Voix en ligne de la présentation (facultatives, éteintes par défaut).</b> Seules les voix du poste sont proposées d'office. Si la personne qui présente active une voix en ligne après la question posée au premier usage, et uniquement pour un projet dont la classification est autorisée, c'est le navigateur qui envoie le texte des sous-titres à son éditeur (Microsoft pour Edge, Google pour Chrome). Dans Microsoft Edge, la stratégie de groupe <code>ConfigureOnlineTextToSpeech</code> réglée sur Désactivé les coupe sur tout projet (Chrome n'a pas de stratégie équivalente).</li>
+          <li><b>Liens vers le site (<code>SiteLinks</code>).</b> « Rechercher une mise à jour » et « Galerie de modèles » ouvrent une page dans le navigateur sur le seul clic de la personne ; l'application ne contacte pas Internet. Le réglage <code>"SiteLinks": false</code> dans <code>settings.json</code> masque tous ces liens.</li>
+        </ul>
+        <p>Le détail de ce qui peut sortir du poste figure aussi dans la <a href="../confidentialite.html">politique de confidentialité de l'application</a>.</p>
+      </section>
+
+      <section aria-labelledby="donnees">
+        <h2 id="donnees">Données sur le poste et chemins d'accès</h2>
+        <p>En mode Poste, les projets vivent dans une <b>base locale SQLite sur le disque local</b> (<code>topogenia.db</code>, avec ses fichiers <code>-wal</code> et <code>-shm</code>). SQLite ayant besoin d'un disque local pour ses verrous et son journal, l'ouverture d'un fichier de données situé sur un partage réseau ou dans un dossier synchronisé (OneDrive, SharePoint) est refusée au démarrage.</p>
+        <ul>
+          <li><b>Emplacement.</b> Version portable : écriture dans <code>%LOCALAPPDATA%\Topogenia\</code> uniquement (<code>data\</code>, <code>backups\</code>, <code>logs\</code>, <code>keys\</code> et <code>settings.json</code> facultatif), sous les droits NTFS du profil Windows de l'utilisateur. Version du Microsoft Store : mêmes éléments dans le dossier de données isolé du paquet, effacé par Windows à la désinstallation. Les deux éditions ne partagent rien.</li>
+          <li><b>Protection au repos.</b> L'application ne chiffre pas elle-même la base SQLite : la protection au repos repose sur le chiffrement du disque du poste (BitLocker) et les droits NTFS du profil. Les clés d'ASP.NET Core (dans <code>keys\</code>) sont protégées par DPAPI pour le compte Windows.</li>
+          <li><b>Journaux sans contenu métier.</b> Le journal technique quotidien (<code>logs\topogenia-AAAAMMJJ.log</code>, conservé 30 jours) ne consigne que des codes, des routes et des types de panne : jamais de contenu métier, ni de chemin, ni de login. Un journal d'audit interne trace les opérations sensibles (création, import, export, changement de classification, membres, corbeille), conservé 365 jours par défaut.</li>
+          <li><b>Exports et imports contrôlés.</b> Chaque projet porte une classification (Interne, Confidentiel, Strictement confidentiel), portée sur les exports PDF, PNG et Excel. Par défaut, l'export d'un paquet <code>.topogenia</code> est « sans les personnes » (ni comptes des membres, ni auteurs). Tout paquet importé est vérifié en entier (taille, nombre d'entrées, chemins, empreintes SHA-256, schéma JSON et règles métier) avant toute écriture.</li>
+          <li><b>Accès aux chemins du poste.</b> En 3.4, l'hôte lit ou écrit déjà un chemin donné par une personne dans trois cas : la ligne de commande d'échange, le réglage du fichier de données, et « Ouvrir le dossier » d'un document. La 3.5 n'en ajoute aucun : le fichier partagé passe par le navigateur. Ces trois cas couvrent respectivement <code>--export</code> et <code>--import</code>, le réglage <code>DataFile</code> dans <code>settings.json</code>, et l'affichage du dossier dans l'Explorateur en mode Poste (sur le clic de la personne, sans jamais ouvrir le document).</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="stockage-partage">
+        <h2 id="stockage-partage">Stockage et partage en dossier partagé</h2>
+        <p>La base locale SQLite reste toujours sur le disque local. En mode Poste, l'application s'appuie sur un <b>fichier d'échange <code>.topogenia</code></b> rangé dans un <b>dossier</b> (un lecteur réseau, ou une bibliothèque synchronisée dans l'Explorateur par l'outil de synchronisation du poste) pour travailler dans un fichier, comme avec un document bureautique : l'ouvrir depuis le dossier partagé, l'enregistrer au même endroit, sans écraser le travail d'un collègue.</p>
+        <ul>
+          <li><b>Jamais de connexion à SharePoint ni à Microsoft Graph.</b> Topogenia ne se connecte à aucun service en ligne : il écrit un fichier local par l'intermédiaire du navigateur, que le serveur de fichiers ou l'outil de synchronisation transporte. Sans synchronisation permise sur le poste, la personne télécharge le fichier, travaille puis le redépose.</li>
+          <li><b>Aucun nouveau chemin lu ou écrit par l'hôte.</b> Voir <a href="#donnees">Accès aux chemins du poste</a> ci-dessus : le fichier partagé passe par le navigateur. Seul le lien entre le projet et la poignée du fichier (avec l'empreinte de contenu et la version de structure du dernier échange) est gardé dans la base locale du navigateur (IndexedDB) ; l'hôte ne reçoit jamais de chemin.</li>
+          <li><b>Protection contre l'écrasement.</b> Avant d'enregistrer, l'application relit l'empreinte de contenu du fichier : si elle a changé depuis le dernier échange, rien n'est écrit et un dialogue de conflit propose d'enregistrer sous un autre nom, de recharger la version du fichier (après aperçu, l'état local partant 30 jours à la corbeille) ou d'annuler. Deux enregistrements presque simultanés sur deux postes sont tranchés par l'outil de synchronisation, qui garde une copie à part : rien n'est perdu.</li>
+          <li><b>Sans les personnes et classification préservée.</b> Le fichier partagé est exporté « sans les personnes » (les comptes et auteurs ne voyagent pas ; le champ texte « acteur » d'une fiche reste). Au rechargement d'un projet lié, la classification la plus stricte des deux l'emporte, sans jamais d'abaissement en silence.</li>
+          <li><b>Navigateur sans API d'accès aux fichiers.</b> Dans un navigateur qui ne propose pas cette API (par exemple Firefox), le lien au fichier n'est pas proposé : « Exporter » et « Remplacer par un paquet » restent disponibles comme auparavant.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="versionnage">
+        <h2 id="versionnage">Versionnage et jalons</h2>
+        <p>En plus de l'historique d'annulation, des versions validées des fiches d'étape et de la corbeille de 30 jours, l'animateur pose des <b>jalons nommés</b> sur un projet (nom, note facultative, date, auteur, empreinte de contenu).</p>
+        <ul>
+          <li><b>Contenu figé dans le paquet <code>.topogenia</code>.</b> Le contenu figé d'un jalon est exactement ce qu'un export « sans les personnes » écrit à cet instant. Les jalons voyagent dans le paquet <code>.topogenia</code> (format 2.5 ; l'export propose une case « avec les jalons », cochée par défaut, qui précise leur nombre et qu'ils contiennent des états passés) et ne sont jamais transmis à l'assistant IA. Bornes : 30 jalons par projet et 100 Mo de contenu figé par projet.</li>
+          <li><b>Comparaison avant et après.</b> Tout membre peut comparer l'état courant à un jalon dans une vue côte à côte (« Avant » et « Après ») signalant les éléments ajoutés, retirés et modifiés ainsi que l'écart des indicateurs recalculés selon les mêmes règles. La liste des différences peut être jointe au PDF du projet.</li>
+          <li><b>Réouverture sans écrasement.</b> Un jalon n'écrase jamais le projet en cours ; il peut être ouvert en nouveau projet sous un code libre (opération réservée à l'administrateur).</li>
+          <li><b>Limites à connaître.</b> Un contenu retiré d'un projet reste présent dans les jalons posés avant ce retrait ; supprimer un jalon ne réduit pas immédiatement la taille du fichier SQLite sur disque ; un jalon rouvert en nouveau projet a pour seul auteur la personne qui l'ouvre.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="prise-en-main">
+        <h2 id="prise-en-main">Prise en main</h2>
+        <p>Au premier lancement, une <b>visite guidée entièrement hors ligne</b> (six à huit bulles : accueil, carte, ajout d'une étape, fiche, assistant, présentation, export) accompagne la découverte de l'application. Elle peut être passée à tout moment et rejouée depuis le menu Aide. Son seul état mémorisé (« déjà vue ») est une case du profil de la personne, gardée dans le fichier de données du poste : rien n'est gardé dans le navigateur.</p>
+        <p>Un projet d'exemple est proposé à l'accueil tant qu'aucun projet n'existe, et la <a href="../modeles/">galerie de modèles</a> fournit des trames génériques en texte lisible à adapter.</p>
+      </section>
+
+      <section aria-labelledby="sauvegardes">
+        <h2 id="sauvegardes">Sauvegardes et restauration</h2>
+        <ul>
+          <li><b>Sauvegardes quotidiennes automatiques.</b> Au premier lancement du jour (jour UTC), l'application crée une copie par l'API de sauvegarde de SQLite, sur le disque local, dans <code>%LOCALAPPDATA%\Topogenia\backups\</code> (un fichier tournant par jour de la semaine, 7 fichiers gardés). Chaque copie est contrôlée (<code>integrity_check</code> et <code>foreign_key_check</code>) avant de remplacer la précédente.</li>
+          <li><b>Sauvegarde obligatoire avant mise à jour du schéma.</b> Avant toute migration du fichier de données lors d'un changement de version, une copie de sécurité (<code>topogenia_before_…</code>, 2 conservées au plus, 30 jours au plus) est écrite et vérifiée. En cas d'échec de cette sauvegarde, le démarrage s'arrête sans migrer le fichier.</li>
+          <li><b>Restauration guidée.</b> En cas de refus du fichier au démarrage pour un motif réparable par sauvegarde, une restauration guidée est proposée ; le fichier refusé et son journal sont renommés et conservés à côté pour analyse, sans être effacés.</li>
+          <li><b>Archivage indépendant par projet.</b> Chaque projet s'exporte en paquet <code>.topogenia</code> depuis l'interface ou en ligne de commande (<code>Topogenia.exe --export</code>) pour intégrer les sauvegardes ou archives de l'entreprise. Une purge définitive d'un projet efface ses traces dans le fichier de données et dans toute sauvegarde prise ensuite.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="signatures">
+        <h2 id="signatures">Signatures, intégrité et déploiement</h2>
+        <ul>
+          <li><b>Deux distributions (Windows 64 bits).</b> La <b>version portable</b> est un fichier ZIP contenant un exécutable .NET autonome non compressé (les assemblages ne sont ni décompressés en mémoire ni extraits dans <code>%TEMP%</code>), sans installeur ni script. La <b>version du Microsoft Store</b> est un paquet MSIX signé, installé et mis à jour par le Store.</li>
+          <li><b>Signature Authenticode et SmartScreen.</b> Le paquet du Microsoft Store est signé par le Store. L'exécutable et le ZIP de la version portable <b>ne sont pas signés</b> (aucun certificat commercial). Téléchargée depuis Internet, une nouvelle version portable peut déclencher un avertissement SmartScreen. Une entreprise qui souhaite une règle par éditeur peut signer l'exécutable avec son propre certificat interne.</li>
+          <li><b>Empreintes SHA-256 et SBOM.</b> L'empreinte SHA-256 du ZIP portable est publiée sur la <a href="../versions/">page des versions</a> ; la chaîne de publication produit également l'empreinte de chaque fichier du ZIP (<code>.files.sha256</code>) pour une liste blanche par empreinte, ainsi qu'un SBOM CycloneDX 1.5 (<code>sbom.cdx.json</code>) et les textes de licence des composants tiers (<code>licenses\</code>). L'empreinte SHA-256 vérifie l'intégrité du fichier reçu ; publiée au même endroit que le fichier, elle détecte une altération en transit mais ne prouve pas l'identité de l'émetteur.</li>
+          <li><b>Antivirus et EDR.</b> Aucune exclusion de dossier n'est demandée. Comportements système à connaître : un seul processus <code>Topogenia.exe</code> qui ouvre le navigateur par défaut sur <code>http://127.0.0.1:&lt;port&gt;</code> ; à chaque connexion locale entrante, lecture de la table TCP (<code>GetExtendedTcpTable</code>) et interrogation en lecture minimale du compte du processus client (<code>PROCESS_QUERY_LIMITED_INFORMATION</code>, <code>TOKEN_QUERY</code>, sans accès à sa mémoire) ; sur clic « Ouvrir le dossier » d'un document, appel direct à <code>ShellExecuteExW</code> avec le verbe <code>explore</code>, sans programme nommé ni argument.</li>
+          <li><b>Suivi des mises à jour sans solliciter les postes.</b> La <a href="../versions/">page des versions</a> et son <a href="../versions/feed.xml">flux Atom</a> permettent de suivre les nouvelles sorties depuis un lecteur de flux, sans rien lancer sur les postes.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="perennite">
+        <h2 id="perennite">Pérennité et indépendance</h2>
+        <p><b>L'application se suffit à elle-même.</b> La version portable fonctionne sans installation, sans compte, sans abonnement, sans serveur de licence et sans dépendance à un service en ligne. Elle ne demande ni le site ni l'éditeur pour fonctionner : une copie gardée par l'entreprise se lance sans rien contacter.</p>
+        <ul>
+          <li><b>Formats publics et lisibles.</b> Vos données ne sont enfermées dans aucun format opaque : <code>.pmap</code> (carte et détails en JSON texte lisible, schéma publié), <code>.topogenia</code> (paquet complet d'un projet en archive ZIP de fichiers JSON, schéma publié), <code>.pmaps</code> (collection de modèles en JSON, schéma publié), ainsi que les exports PDF A3, PNG, SVG, Excel (<code>.xlsx</code>), Markdown (Mermaid) et BPMN 2.0 (<code>.bpmn</code>). Une version 3.4 continue d'ouvrir tout fichier écrit par la 3.5 qui n'utilise pas de nouveauté propre à la 3.5.</li>
+          <li><b>Code source et licence.</b> L'interface, l'hôte, la persistance, les formats d'échange et l'assistant sont publiés sous licence Apache-2.0 sur <a href="https://github.com/PeterBarcauti/topogenia">GitHub</a>. Le cœur métier (<code>Topogenia.Domain</code>) est sous licence propriétaire et <b>n'est pas publié en source</b> ; il n'existe ni séquestre de code source ni clause de publication. Les versions publiées de l'exécutable sont d'usage libre et gratuit, y compris en entreprise.</li>
+        </ul>
+      </section>
+
+      <p class="landing-cta">
+        <a class="btn btn-primary btn-big" href="../versions/">Voir les versions et empreintes</a>
+        <a class="btn btn-ghost btn-big" href="../confidentialite.html">Confidentialité de l'application</a>
+      </p>
+    </article>
+  </main>
+
+  <footer class="footer legal-foot">
+    <p class="foot-copy">© 2026 Peter Barcauti · <a href="../mentions-legales.html">Mentions légales</a> · <a href="../confidentialite.html">Confidentialité de l'application</a> · <a href="../modeles/">Modèles</a> · <a href="../versions/">Versions</a> · <a href="mailto:Peter.Barcauti@topogenia.com">Peter.Barcauti@topogenia.com</a></p>
+  </footer>
+</body>
+</html>

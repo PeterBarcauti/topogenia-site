@@ -25,6 +25,7 @@ const LANGS = {
   fr: {
     locale: 'fr_FR', root: 'modeles/', other: 'en', langLabel: 'Langue / Language', home: '/', back: 'Retour au site',
     legal: 'Mentions légales', legalHref: '/mentions-legales.html', versionsHref: '/versions/',
+    it: 'Pour les services informatiques', itHref: '/services-informatiques/',
     head: 'Modèles de processus · Topogenia', title: 'Modèles de processus',
     description: 'Des processus prêts à ouvrir dans Topogenia, classés par domaine, à adapter à votre organisation.',
     lead: 'Des cartes en couloirs prêtes à ouvrir dans Topogenia, classées par domaine. Une base standard pour ne pas partir d\'une page blanche.',
@@ -42,6 +43,7 @@ const LANGS = {
   en: {
     locale: 'en_US', root: 'en/templates/', other: 'fr', langLabel: 'Language / Langue', home: '/en/', back: 'Back to the site',
     legal: 'Legal notice', legalHref: '/mentions-legales.html?lang=en', versionsHref: '/en/versions/',
+    it: 'For IT departments', itHref: '/en/it-departments/',
     head: 'Process templates · Topogenia', title: 'Process templates',
     description: 'Processes ready to open in Topogenia, by domain, to adapt to your organisation.',
     lead: 'Swimlane maps ready to open in Topogenia, sorted by domain. A standard base, so you never start from a blank page.',
@@ -262,7 +264,7 @@ ${body}
   </main>
 
   <footer class="footer legal-foot">
-    <p class="foot-copy">${t.siteRights} 2026 ${esc(holder)} · <a href="${t.legalHref}">${t.legal}</a> · <a href="${t.versionsHref}">Versions</a></p>
+    <p class="foot-copy">${t.siteRights} 2026 ${esc(holder)} · <a href="${t.legalHref}">${t.legal}</a> · <a href="${t.versionsHref}">Versions</a> · <a href="${t.itHref}">${t.it}</a></p>
   </footer>
 </body>
 </html>

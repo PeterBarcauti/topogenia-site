@@ -2,6 +2,18 @@
   "store": "https://apps.microsoft.com/detail/9NZ56VV4N6QR",
   "versions": [
     {
+      "version": "3.5.0",
+      "date": "2026-11-30",
+      "notes": {
+        "fr": "Présentation exportée en vidéo sous-titrée, avec la voix de Windows en option, projet relié à un fichier d'un dossier partagé, jalons nommés et « Avant et après », référentiel de règles cité sur les étapes, fichiers externes ouverts en Confidentiel, flèche rebranchée sans perdre son libellé et visite guidée au premier lancement.",
+        "en": "Presentation exported as a subtitled video, optionally with the Windows voice, a project linked to a file in a shared folder, named milestones and “Before and after”, a rule set cited on the steps, external files opened as Confidential, an arrow reconnected without losing its label and a guided tour on first launch."
+      },
+      "portable": {
+        "url": "https://github.com/PeterBarcauti/topogenia-site/releases/download/v3.5.0/Topogenia-3.5.0-portable.zip",
+        "sha256": "7c3e3a6b9737ba651b3bd26de4e167747beb2465f14a2b15cc1742384a258b0d"
+      }
+    },
+    {
       "version": "3.4.0",
       "date": "2026-11-23",
       "notes": {

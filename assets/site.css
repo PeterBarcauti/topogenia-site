@@ -475,6 +475,7 @@ svg { display: block; }
 .legal section p, .legal address { margin-top: 12px; color: var(--text-muted); font-style: normal; line-height: 1.65; }
 .legal section a { color: var(--accent-strong); text-underline-offset: 3px; }
 .legal b { color: var(--text); font-weight: 600; }
+.legal code { overflow-wrap: anywhere; }
 .legal-foot { padding-top: 32px; }
 .legal .landing-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 40px; }
 .legal section h3 { margin-top: 22px; font-size: 16.5px; letter-spacing: -.005em; }

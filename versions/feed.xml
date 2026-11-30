@@ -1,11 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="fr">
   <title>Topogenia · les versions</title>
-  <updated>2026-11-23T00:00:00Z</updated>
+  <updated>2026-11-30T00:00:00Z</updated>
   <id>https://topogenia.com/versions/</id>
   <link rel="self" type="application/atom+xml" href="https://topogenia.com/versions/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://topogenia.com/versions/"/>
   <author><name>Topogenia</name></author>
+  <entry>
+    <title>Topogenia 3.5.0</title>
+    <id>https://topogenia.com/versions/#version-3.5.0</id>
+    <link rel="alternate" type="text/html" href="https://topogenia.com/versions/#version-3.5.0"/>
+    <published>2026-11-30T00:00:00Z</published>
+    <updated>2026-11-30T00:00:00Z</updated>
+    <summary>Présentation exportée en vidéo sous-titrée, avec la voix de Windows en option, projet relié à un fichier d'un dossier partagé, jalons nommés et « Avant et après », référentiel de règles cité sur les étapes, fichiers externes ouverts en Confidentiel, flèche rebranchée sans perdre son libellé et visite guidée au premier lancement.</summary>
+    <content type="text">Présentation exportée en vidéo sous-titrée, avec la voix de Windows en option, projet relié à un fichier d'un dossier partagé, jalons nommés et « Avant et après », référentiel de règles cité sur les étapes, fichiers externes ouverts en Confidentiel, flèche rebranchée sans perdre son libellé et visite guidée au premier lancement.
+
+Version portable (ZIP) : https://github.com/PeterBarcauti/topogenia-site/releases/download/v3.5.0/Topogenia-3.5.0-portable.zip
+SHA-256 : 7c3e3a6b9737ba651b3bd26de4e167747beb2465f14a2b15cc1742384a258b0d</content>
+  </entry>
   <entry>
     <title>Topogenia 3.4.0</title>
     <id>https://topogenia.com/versions/#version-3.4.0</id>

@@ -77,8 +77,9 @@ once('<a href="en/" data-lang="en" hreflang="en" lang="en">EN</a>', '<a href="./
 // The gallery and the versions, in English: next to this page, under en/ (the gallery has another name there)
 html = html.split('href="modeles/"').join('href="templates/"');
 
-// The page that answers a search, in English: next to this page, under en/
+// The page that answers a search, and the IT page, in English: next to this page, under en/
 once('href="logiciel-diagramme-couloirs-gratuit-hors-ligne/"', 'href="free-swimlane-diagram-software-offline/"');
+once('href="services-informatiques/"', 'href="it-departments/"');
 
 // Files of the site, one level up
 html = html.replace(/(href|src)="(assets\/|favicon\.svg|mentions-legales\.html|confidentialite\.html)/g, '$1="../$2');

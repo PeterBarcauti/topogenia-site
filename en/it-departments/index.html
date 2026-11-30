@@ -1,0 +1,163 @@
+<!doctype html>
+<!-- en/it-departments/index.html -->
+<!-- English "For IT departments" page of topogenia.com; hand-written, its French twin is services-informatiques/index.html -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>For IT departments · Topogenia</title>
+  <meta name="description" content="Workstation architecture, network, local data, storage and sharing, milestones, backups, signatures and longevity of Topogenia for IT departments.">
+  <meta name="theme-color" content="#5B5BD6">
+  <meta property="og:title" content="For IT departments · Topogenia">
+  <meta property="og:description" content="What Topogenia does on a Windows workstation: no network calls by default, local data, public formats, automatic backups and long-term independence.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://topogenia.com/en/it-departments/">
+  <meta property="og:image" content="https://topogenia.com/og-image.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://topogenia.com/en/it-departments/">
+  <link rel="alternate" hreflang="fr" href="https://topogenia.com/services-informatiques/">
+  <link rel="alternate" hreflang="en" href="https://topogenia.com/en/it-departments/">
+  <link rel="alternate" hreflang="x-default" href="https://topogenia.com/en/it-departments/">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body class="legal-page">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <a class="brand" href="../" aria-label="Topogenia">
+      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="6.5" fill="#5B5BD6"/><rect x=".5" y=".5" width="23" height="11.5" rx="6.5" fill="#4343B8" opacity=".35"/><path d="M6 8h4.5a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2H18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="6" cy="8" r="1.8" fill="#fff"/><circle cx="18" cy="16" r="1.8" fill="#fff"/></svg>
+      <span>Topogenia</span>
+    </a>
+    <div class="nav-end">
+      <div class="lang" role="group" aria-label="Language / Langue">
+        <a href="../../services-informatiques/" hreflang="fr" lang="fr">FR</a>
+        <a href="./" aria-current="page">EN</a>
+      </div>
+      <a class="btn btn-ghost btn-small" href="../">Back to the site</a>
+    </div>
+  </header>
+
+  <main id="main" class="legal">
+    <article>
+      <p class="kicker">Topogenia · IT brief</p>
+      <h1>For IT departments</h1>
+      <p class="lead">What Topogenia does on a Windows workstation, where data stays, what uses the network, and what makes it independent of its publisher.</p>
+      <p>Topogenia is available in <b>Desktop mode</b> on 64-bit Windows (portable ZIP with no installation, or Microsoft Store package). <b>Server mode</b> (IIS, SQL Server, company Windows sign-in) is <b>planned for 2027, with version 4.0</b>.</p>
+
+      <section aria-labelledby="contents">
+        <h2 id="contents">Contents</h2>
+        <ul>
+          <li><a href="#network">Network and security</a></li>
+          <li><a href="#data">Data on the workstation and file paths</a></li>
+          <li><a href="#storage-sharing">Storage and shared-folder workflow</a></li>
+          <li><a href="#versioning">Versioning and milestones</a></li>
+          <li><a href="#getting-started">Getting started</a></li>
+          <li><a href="#backups">Backups and recovery</a></li>
+          <li><a href="#signatures">Signatures, integrity and deployment</a></li>
+          <li><a href="#longevity">Longevity and independence</a></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="network">
+        <h2 id="network">Network and security</h2>
+        <p><b>The application makes no network calls on its own initiative</b>: no telemetry, no automatic update check, no licence server, and no online asset loading (fonts and icons are bundled).</p>
+        <ul>
+          <li><b>Loopback only (Desktop mode).</b> The executable listens on <code>127.0.0.1</code> over IPv4 only (never <code>0.0.0.0</code> or <code>::</code>). No firewall rule is requested. Sign-in uses a one-time random 256-bit launch token exchanged for an <code>HttpOnly</code>, <code>SameSite=Strict</code> session cookie. On a shared host (Citrix, RDS), any connection opened by a process of another Windows account is closed without reply.</li>
+          <li><b>Content Security Policy.</b> The interface keeps <code>connect-src 'self'</code>, with no inline scripts and no <code>eval</code>.</li>
+          <li><b>No external program and no system script.</b> No external program is shipped; the ZIP carries no script that drives the system (<code>.ps1</code>, <code>.bat</code>, <code>.cmd</code>, <code>.vbs</code>); no registry key, no Windows service, no scheduled task; nothing is unpacked into <code>%TEMP%</code>.</li>
+          <li><b>AI assistant (the only network exception of the application, off by default).</b> Without configuration (“None”), nothing leaves the workstation. If the facilitator (in Desktop mode, the workstation user) configures an online provider, the application sends the request directly to that single provider (without following HTTP redirects), only when the person asks and only for projects whose classification is allowed (by default, “Internal” only). With a model installed on the workstation (Ollama, LM Studio), exchanges stay on <code>127.0.0.1</code>. Any API key is stored encrypted on the workstation, for that Windows account only.</li>
+          <li><b>Presentation online voices (optional, off by default).</b> Only the workstation's local voices are offered by default. If the person presenting turns on an online voice after the question asked on first use, and only for a project whose classification is allowed, the browser sends the subtitle text to its maker (Microsoft for Edge, Google for Chrome). In Microsoft Edge, the <code>ConfigureOnlineTextToSpeech</code> group policy set to Disabled turns them off for all projects (Chrome has no equivalent policy).</li>
+          <li><b>Website links (<code>SiteLinks</code>).</b> “Check for updates” and “Template gallery” open a page in the browser only when the user clicks; the application does not contact the internet. Setting <code>"SiteLinks": false</code> in <code>settings.json</code> hides all of these links.</li>
+        </ul>
+        <p>Full details of what may leave the workstation are also listed in the <a href="../../confidentialite.html?lang=en">app privacy policy</a>.</p>
+      </section>
+
+      <section aria-labelledby="data">
+        <h2 id="data">Data on the workstation and file paths</h2>
+        <p>In Desktop mode, projects live in a <b>local SQLite database on a local disk</b> (<code>topogenia.db</code>, alongside its <code>-wal</code> and <code>-shm</code> files). Because SQLite needs a local disk for its locks and journal, opening a data file on a network share or in a synchronised folder (OneDrive, SharePoint) is refused at startup.</p>
+        <ul>
+          <li><b>Location.</b> Portable release: writes only inside <code>%LOCALAPPDATA%\Topogenia\</code> (<code>data\</code>, <code>backups\</code>, <code>logs\</code>, <code>keys\</code> and optional <code>settings.json</code>), under the NTFS permissions of the user's Windows profile. Microsoft Store release: the same items live inside the package's isolated data folder, which Windows removes on uninstall. The two editions share nothing.</li>
+          <li><b>Protection at rest.</b> The application does not encrypt the SQLite database itself: protection at rest relies on workstation disk encryption (BitLocker) and Windows profile NTFS permissions. ASP.NET Core data-protection keys (in <code>keys\</code>) are protected with Windows DPAPI for the user account.</li>
+          <li><b>Logs without business content.</b> The daily technical log (<code>logs\topogenia-YYYYMMDD.log</code>, kept 30 days) records only codes, route patterns and fault types: never business content, file paths or logins. An internal audit log records security-relevant events (project creation, import, export, classification change, members, trash), kept 365 days by default.</li>
+          <li><b>Controlled exports and imports.</b> Every project carries a classification (Internal, Confidential, Strictly confidential), printed on PDF, PNG and Excel exports. By default, every <code>.topogenia</code> package export is “without people” (neither member accounts nor authors). Every imported package is validated in full (size, entry count, paths, SHA-256 hashes, JSON schema and domain rules) before any database write.</li>
+          <li><b>Access to workstation paths.</b> In 3.4, the host already reads or writes a path given by a person in three cases: the exchange command line, the data file setting, and “Open the folder” of a document. 3.5 adds none: the shared file goes through the browser. Respectively, these three cases cover <code>--export</code> and <code>--import</code>, the <code>DataFile</code> setting in <code>settings.json</code>, and showing the folder in File Explorer in Desktop mode (on a user click, without ever opening the document).</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="storage-sharing">
+        <h2 id="storage-sharing">Storage and shared-folder workflow</h2>
+        <p>The local SQLite database always stays on a local disk. In Desktop mode, the application relies on a <b><code>.topogenia</code> exchange file</b> stored in a <b>folder</b> (a mapped network drive, or a library synchronised in File Explorer by the workstation's sync client) to work in a file, as with an office document: open it from the shared folder, save it to the same place, without overwriting a colleague's work.</p>
+        <ul>
+          <li><b>Never any connection to SharePoint or Microsoft Graph.</b> Topogenia connects to no online service: it writes a local file through the browser, which the file server or sync client transports. Where synchronisation is not allowed on the workstation, the person downloads the file, works on it and uploads it back.</li>
+          <li><b>No new path read or written by the host.</b> See <a href="#data">Access to workstation paths</a> above: the shared file goes through the browser. Only the link between the project and the chosen file handle (along with the content hash and structure version of the last exchange) is stored in the browser's local database (IndexedDB); the host never receives a path.</li>
+          <li><b>Overwrite protection.</b> Before saving, the application re-reads the file's content hash: if it has changed since the last exchange, nothing is written and a conflict dialog offers to save under another name, reload the file version (after preview, with the local state kept in the trash for 30 days), or cancel. Near-simultaneous saves on two workstations are resolved by the sync client, which keeps a separate copy: nothing is lost.</li>
+          <li><b>Without people and preserved classification.</b> The shared file is exported “without people” (accounts and authors do not travel; the free-text “actor” field of a step sheet stays). When reloading a linked project, the stricter of the two classifications wins, never silently downgraded.</li>
+          <li><b>Browser without File System Access API.</b> In a browser that does not offer this API (such as Firefox), file linking is not offered: “Export” and “Replace from a package” remain available as before.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="versioning">
+        <h2 id="versioning">Versioning and milestones</h2>
+        <p>In addition to undo history, validated versions of step sheets and the 30-day trash, the facilitator sets <b>named milestones</b> on a project (name, optional note, date, author, content hash).</p>
+        <ul>
+          <li><b>Frozen snapshot inside the <code>.topogenia</code> package.</b> The frozen content of a milestone is exactly what a “without people” export writes at that moment. Milestones travel inside the <code>.topogenia</code> package (format 2.5; export offers an “include milestones” option, ticked by default, stating their count and that they hold past states) and are never sent to the AI assistant. Limits: 30 milestones per project and 100 MB of frozen content per project.</li>
+          <li><b>Before-and-after comparison.</b> Any member can compare the current state with a milestone in a side-by-side “Before” and “After” view highlighting added, removed and changed elements along with indicator deltas recomputed under the same rules. The list of differences can also be included in the project PDF.</li>
+          <li><b>Reopening without overwriting.</b> A milestone never overwrites the live project; it can be opened as a new project under a free code (reserved for an administrator).</li>
+          <li><b>Limits to know.</b> Content removed from a project remains in milestones taken before its removal; deleting a milestone does not immediately shrink the SQLite file on disk; a milestone reopened as a new project has only the person who opened it as author.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="getting-started">
+        <h2 id="getting-started">Getting started</h2>
+        <p>At first launch, a <b>fully offline guided tour</b> (six to eight callouts covering the home screen, the map, adding a step, the step sheet, the assistant, presenting and exporting) walks through the application. It can be skipped at any time and replayed from the Help menu. Its only stored state (“already seen”) is a flag in the person’s profile, kept in the data file on the workstation: nothing is stored in the browser.</p>
+        <p>A sample project is offered on the home screen until a project exists, and the <a href="../templates/">template gallery</a> provides generic plain-text starting maps to adapt.</p>
+      </section>
+
+      <section aria-labelledby="backups">
+        <h2 id="backups">Backups and recovery</h2>
+        <ul>
+          <li><b>Automatic daily backups.</b> At the first launch of the day (UTC day), the application creates a copy made with SQLite's backup API, on the local disk, inside <code>%LOCALAPPDATA%\Topogenia\backups\</code> (one rotating file per day of the week, 7 files kept). Each copy is checked (<code>integrity_check</code> and <code>foreign_key_check</code>) before replacing the previous one.</li>
+          <li><b>Mandatory backup before schema updates.</b> Before any database migration during a version upgrade, a safety backup (<code>topogenia_before_…</code>, at most 2 kept, up to 30 days) is written and verified. If this backup fails, startup stops without migrating the data file.</li>
+          <li><b>Guided recovery.</b> When startup refuses the data file for a reason a backup can fix, guided recovery is offered; the refused file and its journal are renamed and kept alongside it for analysis, without being deleted.</li>
+          <li><b>Independent per-project archiving.</b> Each project can be exported as a <code>.topogenia</code> package from the interface or via the command line (<code>Topogenia.exe --export</code>) to fit into company backup or archive storage. Permanently purging a project removes its traces from the data file and from any backup taken afterwards.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="signatures">
+        <h2 id="signatures">Signatures, integrity and deployment</h2>
+        <ul>
+          <li><b>Two distributions (64-bit Windows).</b> The <b>portable release</b> is a ZIP archive containing an uncompressed self-contained .NET executable (assemblies are neither unpacked in memory nor extracted into <code>%TEMP%</code>), with no installer and no scripts. The <b>Microsoft Store release</b> is a signed MSIX package installed and updated by the Store.</li>
+          <li><b>Authenticode signing and SmartScreen.</b> The Microsoft Store package is signed by the Store. The executable and ZIP of the portable release <b>are not signed</b> (no commercial certificate). When downloaded from the internet, a new portable version may trigger a SmartScreen warning. A company that wants a publisher rule can sign the executable with its own internal certificate.</li>
+          <li><b>SHA-256 checksums and SBOM.</b> The SHA-256 checksum of the portable ZIP is published on the <a href="../versions/">versions page</a>; the release build also produces a per-file SHA-256 list (<code>.files.sha256</code>) for hash-based allowlisting, along with a CycloneDX 1.5 SBOM (<code>sbom.cdx.json</code>) and third-party licence texts (<code>licenses\</code>). A SHA-256 checksum checks that the received file is intact; published on the same site as the file, it detects tampering in transit but does not prove publisher identity.</li>
+          <li><b>Antivirus and EDR.</b> No folder exclusion is requested. System behaviours to know: a single <code>Topogenia.exe</code> process opening the default browser on <code>http://127.0.0.1:&lt;port&gt;</code>; on each incoming local connection, reading the Windows TCP table (<code>GetExtendedTcpTable</code>) and querying the client process owner with minimal rights (<code>PROCESS_QUERY_LIMITED_INFORMATION</code>, <code>TOKEN_QUERY</code>, without access to its memory); on “Open the folder” of a document, a direct <code>ShellExecuteExW</code> call with the <code>explore</code> verb, with no named program or arguments.</li>
+          <li><b>Tracking releases without polling from workstations.</b> The <a href="../versions/">versions page</a> and its <a href="../versions/feed.xml">Atom feed</a> let IT follow new releases in a feed reader without running anything on workstations.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="longevity">
+        <h2 id="longevity">Longevity and independence</h2>
+        <p><b>The application is self-sufficient.</b> The portable version runs without installation, without an account, without a subscription, without a licence server and without depending on any online service. It needs neither the website nor the publisher to run: a copy kept by the company starts without contacting anything.</p>
+        <ul>
+          <li><b>Public, readable formats.</b> Your data is never locked into an opaque format: <code>.pmap</code> (map and details in readable JSON text, published schema), <code>.topogenia</code> (complete project package as a ZIP archive of JSON files, published schema), <code>.pmaps</code> (template collection in JSON, published schema), plus exports to A3 PDF, PNG, SVG, Excel (<code>.xlsx</code>), Markdown (Mermaid) and BPMN 2.0 (<code>.bpmn</code>). Version 3.4 continues to open any file written by 3.5 that does not use features introduced in 3.5.</li>
+          <li><b>Source code and licence.</b> The interface, host, persistence, exchange formats and assistant are published under the Apache-2.0 licence on <a href="https://github.com/PeterBarcauti/topogenia">GitHub</a>. The domain core (<code>Topogenia.Domain</code>) is under a proprietary licence and <b>is not published as source code</b>; there is neither source-code escrow nor a publication clause. Published releases of the executable are free to use, including for companies.</li>
+        </ul>
+      </section>
+
+      <p class="landing-cta">
+        <a class="btn btn-primary btn-big" href="../versions/">See versions and checksums</a>
+        <a class="btn btn-ghost btn-big" href="../../confidentialite.html?lang=en">App privacy policy</a>
+      </p>
+    </article>
+  </main>
+
+  <footer class="footer legal-foot">
+    <p class="foot-copy">© 2026 Peter Barcauti · <a href="../../mentions-legales.html?lang=en">Legal notice</a> · <a href="../../confidentialite.html?lang=en">App privacy policy</a> · <a href="../templates/">Templates</a> · <a href="../versions/">Versions</a> · <a href="mailto:Peter.Barcauti@topogenia.com">Peter.Barcauti@topogenia.com</a></p>
+  </footer>
+</body>
+</html>

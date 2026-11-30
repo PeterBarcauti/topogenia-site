@@ -396,13 +396,22 @@ function siteFiles(dir = site, out = []) {
   return out;
 }
 
-test('no_link_of_the_site_points_to_a_release_other_than_the_latest', () => {
+// The versions pages and their feeds are the history: each version there keeps its own files, so they may point to an
+// earlier release, but only to one that versions.json lists. Everywhere else, only the latest release.
+const HISTORY = ['versions/index.html', 'versions/feed.xml', 'en/versions/index.html', 'en/versions/feed.xml'].map((p) => path.join(site, ...p.split('/')));
+
+test('no_link_of_the_site_points_to_a_release_other_than_the_latest_outside_the_history', () => {
   const real = JSON.parse(fs.readFileSync(path.join(__dirname, 'versions.json'), 'utf8'));
   const latest = versions.check(real, { draft: true })[0].version;
+  const listed = new Set(real.versions.map((v) => v.version));
   let seen = 0;
   for (const file of siteFiles()) {
     for (const [, version] of fs.readFileSync(file, 'utf8').matchAll(/releases\/(?:download|tag)\/v(\d+\.\d+\.\d+)/g)) {
       seen += 1;
+      if (HISTORY.includes(file)) {
+        assert.ok(listed.has(version), `${path.relative(site, file)} : release v${version}, absente de versions.json`);
+        continue;
+      }
       assert.equal(version, latest, `${path.relative(site, file)} : release v${version}, la dernière est v${latest}`);
     }
   }

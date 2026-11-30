@@ -34,7 +34,7 @@ Servir le dossier par un serveur statique (en `file://`, le navigateur bloque le
   `outils/versions.json` (`--brouillon` tant que les dates et empreintes de la version à venir sont vides). La même commande met l'accueil à la dernière version de ce fichier (numéro, bouton, lien de l'empreinte, bandeau) puis relance `page-en.cjs` ; un ZIP du serveur n'est proposé que si `versions.json` en liste un (clé `server`, absente tant qu'aucun n'est fabriqué). La ligne de licence de la galerie se remplit par un seul réglage : `"licence": "CC0 1.0"` dans `outils/galerie-domaines.json`, puis `galerie-tout.cjs`.
 - `blog/` et `en/blog/` : le blog, fabriqué par `node outils/blog.cjs` à partir de `outils/articles/` ; la même commande
   écrit `llms.txt`, dont les liens de la galerie et des versions sont dans `outils/llms-liens.json` (une seule fois).
-  **Le blog est exclu de la 3.4** (`"blog": false` dans `outils/reglages-site.json` : ni pages, ni adresses dans `llms.txt`
+  **Le blog est en pause, exclu de la 3.4 et de la 3.5** (`"blog": false` dans `outils/reglages-site.json` : ni pages, ni adresses dans `llms.txt`
   et `sitemap.xml`) ; pour le réactiver, mettre `true` et relancer `node outils/blog.cjs`.
 - `outils/*.test.cjs` : les essais des générateurs, `node --test outils/*.test.cjs`.
 - `assets/site.css`, `assets/site.js`, `assets/legal.js`, `assets/galerie.*`, `assets/versions.*`, `assets/blog.css` : styles
@@ -64,7 +64,7 @@ parties. One build step: the English page `en/index.html` is made by `node outil
 collections, `sha256.txt`, images), 16 domains, all rebuilt from the models by one command,
 `node outils/galerie-tout.cjs <models folder> <images folder> [--sans-image]` (it runs `galerie.cjs fichiers`, `galerie.cjs pages`, then
 `blog.cjs` for `llms.txt` and `sitemap.xml`; `--sans-image` shows a model without figure while its image is not taken yet, to drop at publication); `versions/` and `en/versions/` (the versions page and its Atom feed), made by
-`node outils/versions.cjs` from `outils/versions.json` (it also stamps the home page with the latest version, then runs `page-en.cjs`; the server ZIP is offered only when `versions.json` lists one; the gallery licence line is filled by one setting, `"licence": "CC0 1.0"` in `outils/galerie-domaines.json`); `blog/` and `en/blog/`, made by `node outils/blog.cjs` (the blog is left out of 3.4: `"blog": false` in `outils/reglages-site.json`, set `true` and run it again to bring it back), which also
+`node outils/versions.cjs` from `outils/versions.json` (it also stamps the home page with the latest version, then runs `page-en.cjs`; the server ZIP is offered only when `versions.json` lists one; the gallery licence line is filled by one setting, `"licence": "CC0 1.0"` in `outils/galerie-domaines.json`); `blog/` and `en/blog/`, made by `node outils/blog.cjs` (the blog is paused, left out of 3.4 and 3.5: `"blog": false` in `outils/reglages-site.json`, set `true` and run it again to bring it back), which also
 writes `llms.txt` (the gallery and versions links live once in `outils/llms-liens.json`). Do not edit generated pages by
 hand. Tests: `node --test outils/*.test.cjs`.
 

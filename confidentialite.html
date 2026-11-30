@@ -34,25 +34,28 @@
       <p class="kicker">Application Topogenia</p>
       <h1>Confidentialité</h1>
       <p class="lead">Topogenia fonctionne sur votre ordinateur. L'éditeur ne reçoit aucune de vos données.</p>
-      <p>Version du 21 novembre 2026. Elle vaut pour la version portable et pour la version du Microsoft Store, en mode Poste. Le site topogenia.com a ses propres règles, dans les <a href="mentions-legales.html">mentions légales</a>.</p>
+      <p>Version du 30 novembre 2026. Elle vaut pour la version portable et pour la version du Microsoft Store, en mode Poste. Le site topogenia.com a ses propres règles, dans les <a href="mentions-legales.html">mentions légales</a>.</p>
 
       <section>
         <h2>En bref</h2>
         <ul>
           <li>Pas de compte, pas de mesure d'audience, pas de publicité.</li>
-          <li>Vos projets restent dans un fichier de données, sur votre ordinateur.</li>
+          <li>Vos projets restent dans un fichier de données, sur votre ordinateur. Un projet n'est copié dans un dossier partagé que si vous l'y enregistrez vous-même.</li>
           <li>L'assistant IA est facultatif et désactivé par défaut. Avec un modèle installé sur votre ordinateur, rien ne quitte l'ordinateur. Avec un fournisseur en ligne, ce que vous lui demandez part directement de votre ordinateur vers ce fournisseur, sous votre propre compte.</li>
           <li>L'application ne va jamais voir sur internet si une version plus récente existe, ni chercher des modèles : c'est votre navigateur qui ouvre une page du site, quand vous le demandez.</li>
-          <li>La présentation lit ses phrases avec une voix de votre ordinateur. Une voix naturelle en ligne est facultative : si vous la choisissez, votre navigateur envoie le texte lu à son éditeur (Microsoft pour Edge, Google pour Chrome).</li>
+          <li>La présentation lit ses phrases avec une voix de votre ordinateur. Une voix naturelle en ligne, une voix de votre navigateur, est facultative : si vous l'autorisez puis la choisissez, votre navigateur envoie le texte lu au service de son éditeur (Microsoft pour Edge, Google pour Chrome).</li>
         </ul>
       </section>
 
       <section>
         <h2>Ce que l'application garde sur votre ordinateur</h2>
         <p>Vos projets et l'historique de leurs modifications : cartes, étapes, fiches, rôles RACI, documents cités, et tout ce que vous y écrivez, y compris des noms de personnes si vous en saisissez. Le nom de votre compte Windows, qui signe vos modifications. Des copies de sauvegarde de la base, et un journal technique qui note les opérations sans leur contenu.</p>
+        <p>Les jalons que vous posez gardent, dans ce même fichier de données, l'état du projet au moment où vous les posez. Ce que vous retirez ensuite du projet, y compris un nom que vous aviez saisi, reste lisible dans un jalon jusqu'à ce que vous supprimiez ce jalon.</p>
         <p>Version du Microsoft Store : ces fichiers sont dans le dossier de données de l'application, que Windows efface quand vous la désinstallez. Version portable : ils sont dans le dossier <code>%LOCALAPPDATA%\Topogenia</code>, à supprimer vous-même si vous le souhaitez.</p>
         <p>L'application ouvre son interface dans votre navigateur, à une adresse qui n'est joignable que depuis votre ordinateur. Rien n'est envoyé à l'éditeur.</p>
+        <p>Votre navigateur garde, pour cette adresse locale, vos préférences d'affichage et de présentation et, si vous reliez un projet à un fichier partagé, le lien vers ce fichier : le code et l'identifiant du projet, le nom du fichier, l'accès que vous lui avez accordé et les repères du dernier échange (une empreinte du contenu, un numéro de version, l'heure, la date et la taille du fichier). Il ne garde ni le contenu du projet, ni un compte. Ces données s'effacent avec les données de site du navigateur, pas avec la désinstallation de l'application.</p>
         <p>« Ouvrir le dossier » d'un document ouvre l'Explorateur de Windows sur le dossier que vous avez indiqué. Si ce dossier est sur un partage réseau, Windows contacte le serveur de ce partage avec votre compte, comme lorsque vous l'ouvrez vous-même. Rien n'est envoyé à l'éditeur.</p>
+        <p>L'adresse d'une règle de gestion, quand elle commence par https://, est un lien : votre navigateur l'ouvre dans un nouvel onglet seulement si vous cliquez dessus, sans transmettre au site visité l'adresse locale de l'application. Topogenia n'ouvre jamais cette adresse de lui-même.</p>
       </section>
 
       <section>
@@ -63,7 +66,7 @@
           <li><b>Sur votre ordinateur</b>, Ollama et LM Studio : l'application appelle le programme installé sur votre ordinateur, à son adresse locale. Rien ne quitte l'ordinateur, à condition que le modèle choisi y soit installé : un modèle « cloud » proposé par Ollama est calculé en ligne, chez l'éditeur d'Ollama.</li>
           <li><b>En ligne</b>, Anthropic, AWS Bedrock, Microsoft Azure OpenAI, OpenAI, Google (Gemini), xAI (Grok), Mistral AI, DeepSeek, Moonshot AI (Kimi) et Alibaba Cloud (Qwen) : quand vous envoyez une demande, l'application transmet, depuis votre ordinateur et vers le seul fournisseur choisi, votre demande, les fichiers que vous y joignez, et le contenu du projet utile à la réponse. Le traitement relève de votre contrat avec ce fournisseur et de sa politique de confidentialité. Certains de ces fournisseurs traitent les données hors de l'Union européenne : choisissez-le en connaissance de cause. L'éditeur ne reçoit rien.</li>
         </ul>
-        <p>Ce qui part ne porte pas les comptes des membres du projet. Ce que vous avez écrit part tel quel : il peut comprendre des noms de personnes que vous avez saisis, par exemple le responsable d'une action.</p>
+        <p>Ce qui part ne porte pas les comptes des membres du projet. Ce que vous avez écrit part tel quel : il peut comprendre des noms de personnes que vous avez saisis, par exemple le responsable d'une action. Les règles de gestion du projet, les numéros de règles cités par ses fiches et ses jalons ne sont jamais envoyés à l'assistant.</p>
         <p>Par défaut, seuls les projets classés « Interne » peuvent être envoyés à l'IA. Les projets confidentiels ne partent que si vous l'autorisez dans les paramètres de l'IA.</p>
         <p>Si le fournisseur choisi demande une clé d'API, elle est enregistrée chiffrée sur votre ordinateur, pour votre seul compte Windows, et n'est transmise qu'à ce fournisseur. Ollama et LM Studio n'en demandent pas. Un connecteur qui s'appuie sur une connexion déjà configurée sur votre ordinateur, comme AWS Bedrock, n'enregistre aucune clé.</p>
         <p>Le contenu produit par une IA peut être inexact. Vous voyez chaque proposition avant de l'appliquer.</p>
@@ -82,12 +85,20 @@
           <li><b>Voix naturelle en ligne</b> : elle n'est proposée qu'après une question qui dit où part le texte, et seulement pour un projet dont la classification est autorisée dans les paramètres de l'IA, la même règle que pour l'assistant. Si vous la choisissez, ce n'est pas Topogenia mais votre navigateur qui envoie le texte lu à son éditeur, Microsoft pour Edge, Google pour Chrome, sous sa propre politique de confidentialité. Ce texte est tout ce que la présentation dit : les étapes, les couloirs, les irritants, les noms des documents et les commentaires de présentation.</li>
         </ul>
         <p>Votre choix se change à tout moment, à côté du bouton Voix, par la case « Autoriser les voix en ligne ».</p>
+        <p>La vidéo de la présentation n'emploie jamais une voix en ligne (voir « Fichiers que vous exportez »).</p>
         <p>Une entreprise peut couper ces voix dans Microsoft Edge par la stratégie <code>ConfigureOnlineTextToSpeech</code> : Edge ne propose plus alors que les voix de l'ordinateur. Chrome n'a pas de stratégie équivalente.</p>
       </section>
 
       <section>
         <h2>Fichiers que vous exportez</h2>
-        <p>PDF, images PNG et SVG, classeurs Excel, fichiers Markdown, fichiers BPMN 2.0 (.bpmn), fichiers .pmap et paquets d'échange sont enregistrés là où vous le décidez. Un paquet d'échange laisse de côté les comptes des membres du projet, sauf si vous choisissez de les inclure ; ce que vous avez écrit y reste tel quel, y compris le responsable d'une action.</p>
+        <p>PDF, images PNG et SVG, classeurs Excel, fichiers Markdown, fichiers BPMN 2.0 (.bpmn), fichiers .pmap, paquets d'échange et vidéos de la présentation sont enregistrés là où vous le décidez. Un paquet d'échange laisse de côté les comptes des membres du projet, sauf si vous choisissez de les inclure ; ce que vous avez écrit y reste tel quel, y compris le responsable d'une action. Il emporte aussi les jalons du projet, donc des états passés et ce qui en a été retiré depuis, sauf si vous décochez « Avec les jalons ».</p>
+        <p>La vidéo de la présentation est fabriquée sur votre ordinateur, par votre navigateur et par l'application : rien ne quitte l'ordinateur pour la produire. Elle est muette, sauf si vous cochez « Avec la voix », case proposée seulement quand la présentation lit avec une voix de votre ordinateur : la vidéo porte alors cette voix installée dans Windows, que l'application fabrique sur place. Une voix en ligne n'est jamais employée pour la vidéo. Ses sous-titres, incrustés dans l'image et recopiés dans un fichier .vtt, reprennent ce que la présentation dit : les étapes, les couloirs, les irritants, les noms des documents et les commentaires de présentation. La classification du projet reste affichée sur chaque image.</p>
+      </section>
+
+      <section>
+        <h2>Un projet dans un dossier partagé</h2>
+        <p>Si vous le décidez, un projet s'enregistre aussi dans un fichier .topogenia d'un dossier que vous choisissez, par exemple un lecteur réseau ou un dossier que l'outil de synchronisation de votre ordinateur recopie ailleurs. C'est votre navigateur, Chrome ou Edge, qui lit et écrit ce fichier, par la fenêtre de Windows où vous le choisissez puis avec la permission qu'il vous demande. Topogenia ne se connecte à aucun service et ne connaît pas l'emplacement du fichier. Rien n'est écrit dans ce fichier sans un geste de votre part : « Enregistrer sous… » ou « Enregistrer dans le fichier partagé » (Ctrl+S).</p>
+        <p>Ce fichier contient le projet entier et ses jalons, sans les comptes des membres ni les auteurs. Ce que vous avez écrit y reste tel quel, y compris un nom de personne que vous avez saisi. Une fois dans le dossier, il est lu par ceux qui ont accès à ce dossier, et transporté par le serveur de fichiers ou par l'outil de synchronisation qui tient ce dossier, selon leurs propres règles. Rien n'est envoyé à l'éditeur.</p>
       </section>
 
       <section>
@@ -106,7 +117,7 @@
 
       <section>
         <h2>Vos droits et le contact</h2>
-        <p>L'éditeur ne détient aucune de vos données : il n'a rien à vous communiquer ni à effacer. Vos données locales s'effacent en désinstallant l'application, ou en supprimant son dossier pour la version portable. Pour ce qui a été envoyé à un fournisseur d'IA, adressez-vous à lui ; pour le texte lu par une voix en ligne, à l'éditeur de votre navigateur.</p>
+        <p>L'éditeur ne détient aucune de vos données : il n'a rien à vous communiquer ni à effacer. Vos données locales s'effacent en désinstallant l'application, ou en supprimant son dossier pour la version portable. Un fichier enregistré dans un dossier partagé, comme tout fichier exporté, reste là où il est : supprimez-le vous-même, ou adressez-vous à ceux qui tiennent ce dossier. Pour ce qui a été envoyé à un fournisseur d'IA, adressez-vous à lui ; pour le texte lu par une voix en ligne, à l'éditeur de votre navigateur.</p>
         <p>Topogenia ne s'adresse pas aux enfants.</p>
         <p>Une question : <a href="mailto:Peter.Barcauti@topogenia.com">Peter.Barcauti@topogenia.com</a>. Toute modification de cette politique est publiée sur cette page, avec sa date.</p>
       </section>
@@ -116,25 +127,28 @@
       <p class="kicker">Topogenia app</p>
       <h1>Privacy policy</h1>
       <p class="lead">Topogenia runs on your computer. The publisher receives none of your data.</p>
-      <p>Version of 21 November 2026. It covers the portable release and the Microsoft Store release, in desktop mode. The topogenia.com website has its own rules, in the <a href="mentions-legales.html">legal notice</a>.</p>
+      <p>Version of 30 November 2026. It covers the portable release and the Microsoft Store release, in desktop mode. The topogenia.com website has its own rules, in the <a href="mentions-legales.html">legal notice</a>.</p>
 
       <section>
         <h2>In short</h2>
         <ul>
           <li>No account, no analytics, no advertising.</li>
-          <li>Your projects stay in a data file, on your computer.</li>
+          <li>Your projects stay in a data file, on your computer. A project is copied to a shared folder only if you save it there yourself.</li>
           <li>The AI assistant is optional and turned off by default. With a model installed on your computer, nothing leaves the computer. With an online provider, what you ask goes straight from your computer to that provider, under your own account.</li>
           <li>The app never goes to the internet to see whether a newer version exists, nor to look for templates: it is your browser that opens a page of the website, when you ask.</li>
-          <li>The presentation reads its sentences with a voice of your computer. A natural online voice is optional: if you choose it, your browser sends the text read aloud to its maker (Microsoft for Edge, Google for Chrome).</li>
+          <li>The presentation reads its sentences with a voice of your computer. A natural online voice, a voice of your browser, is optional: if you allow it and then choose it, your browser sends the text read aloud to the service of its maker (Microsoft for Edge, Google for Chrome).</li>
         </ul>
       </section>
 
       <section>
         <h2>What the app keeps on your computer</h2>
         <p>Your projects and the history of their changes: maps, steps, sheets, RACI roles, documents referred to, and whatever you write in them, including names of people if you enter any. The name of your Windows account, which signs your changes. Backup copies of the database, and a technical log that records operations without their content.</p>
+        <p>The milestones you set keep, in that same data file, the state of the project at the moment you set them. What you later remove from the project, including a name you had entered, stays readable in a milestone until you delete that milestone.</p>
         <p>Microsoft Store release: these files are in the app's data folder, which Windows deletes when you uninstall the app. Portable release: they are in the <code>%LOCALAPPDATA%\Topogenia</code> folder, which you may delete yourself.</p>
         <p>The app opens its interface in your browser, at an address that can only be reached from your computer. Nothing is sent to the publisher.</p>
+        <p>Your browser keeps, for that local address, your display and presentation preferences and, if you link a project to a shared file, the link to that file: the code and the identifier of the project, the name of the file, the access you granted to it and the marks of the last exchange (a fingerprint of the content, a version number, the time, the date and the size of the file). It keeps neither the content of the project nor an account. This data is erased with the site data of the browser, not by uninstalling the app.</p>
         <p>“Open the folder” of a document opens Windows Explorer on the folder you entered. If that folder is on a network share, Windows contacts the server of that share with your account, as when you open it yourself. Nothing is sent to the publisher.</p>
+        <p>The address of a business rule, when it starts with https://, is a link: your browser opens it in a new tab only if you click it, without passing the local address of the app to the site visited. Topogenia never opens that address by itself.</p>
       </section>
 
       <section>
@@ -145,7 +159,7 @@
           <li><b>On your computer</b>, Ollama and LM Studio: the app calls the program installed on your computer, at its local address. Nothing leaves the computer, provided the model chosen is installed on it: a “cloud” model offered by Ollama is computed online, by the maker of Ollama.</li>
           <li><b>Online</b>, Anthropic, AWS Bedrock, Microsoft Azure OpenAI, OpenAI, Google (Gemini), xAI (Grok), Mistral AI, DeepSeek, Moonshot AI (Kimi) and Alibaba Cloud (Qwen): when you send a request, the app sends, from your computer and to the chosen provider only, your request, the files you attach to it, and the content of the project needed to answer. The processing is governed by your agreement with that provider and its privacy policy. Some of these providers process data outside the European Union: choose one knowingly. The publisher receives nothing.</li>
         </ul>
-        <p>What is sent does not carry the accounts of the project members. What you wrote is sent as it is: it may include names of people you entered, for example the owner of an action.</p>
+        <p>What is sent does not carry the accounts of the project members. What you wrote is sent as it is: it may include names of people you entered, for example the owner of an action. The business rules of the project, the rule numbers cited by its sheets and its milestones are never sent to the assistant.</p>
         <p>By default, only projects classified as “Internal” can be sent to the AI. Confidential projects are only sent if you allow it in the AI settings.</p>
         <p>If the chosen provider asks for an API key, it is stored encrypted on your computer, for your Windows account only, and sent to that provider only. Ollama and LM Studio ask for none. A connector that relies on a connection already set up on your computer, such as AWS Bedrock, stores no key.</p>
         <p>Content produced by an AI may be inaccurate. You see each proposal before you apply it.</p>
@@ -164,12 +178,20 @@
           <li><b>Natural online voice</b>: it is only offered after a question that says where the text goes, and only for a project whose classification is allowed in the AI settings, the same rule as for the assistant. If you choose it, it is not Topogenia but your browser that sends the text read aloud to its maker, Microsoft for Edge, Google for Chrome, under its own privacy policy. This text is everything the presentation says: the steps, the lanes, the pain points, the names of the documents and the presentation comments.</li>
         </ul>
         <p>You can change your choice at any time, next to the Voice button, with the “Allow online voices” box.</p>
+        <p>The video of the presentation never uses an online voice (see “Files you export”).</p>
         <p>A company can turn these voices off in Microsoft Edge with the <code>ConfigureOnlineTextToSpeech</code> policy: Edge then offers only the voices of the computer. Chrome has no equivalent policy.</p>
       </section>
 
       <section>
         <h2>Files you export</h2>
-        <p>PDFs, PNG and SVG images, Excel workbooks, Markdown files, BPMN 2.0 (.bpmn) files, .pmap files and exchange packages are saved where you decide. An exchange package leaves out the accounts of the project members, unless you choose to include them; what you wrote stays in it as it is, including the owner of an action.</p>
+        <p>PDFs, PNG and SVG images, Excel workbooks, Markdown files, BPMN 2.0 (.bpmn) files, .pmap files, exchange packages and videos of the presentation are saved where you decide. An exchange package leaves out the accounts of the project members, unless you choose to include them; what you wrote stays in it as it is, including the owner of an action. It also carries the milestones of the project, so past states and what has since been removed from them, unless you untick “With the milestones”.</p>
+        <p>The video of the presentation is made on your computer, by your browser and by the app: nothing leaves the computer to produce it. It is silent unless you tick “With the voice”, a box offered only when the presentation reads with a voice of your computer: the video then carries that voice installed in Windows, which the app produces on the spot. An online voice is never used for the video. Its subtitles, burned into the picture and copied into a .vtt file, repeat what the presentation says: the steps, the lanes, the pain points, the names of the documents and the presentation comments. The classification of the project stays on every frame.</p>
+      </section>
+
+      <section>
+        <h2>A project in a shared folder</h2>
+        <p>If you decide so, a project is also saved in a .topogenia file in a folder you choose, for example a network drive or a folder that the sync tool of your computer copies elsewhere. It is your browser, Chrome or Edge, that reads and writes that file, through the Windows window where you choose it and then with the permission it asks you for. Topogenia connects to no service and does not know where the file is. Nothing is written in that file without an action of yours: “Save as…” or “Save in the shared file” (Ctrl+S).</p>
+        <p>That file holds the whole project and its milestones, without the accounts of the members or the authors. What you wrote stays in it as it is, including the name of a person you entered. Once in the folder, it is read by whoever has access to that folder, and carried by the file server or by the sync tool that holds that folder, under their own rules. Nothing is sent to the publisher.</p>
       </section>
 
       <section>
@@ -188,7 +210,7 @@
 
       <section>
         <h2>Your rights and contact</h2>
-        <p>The publisher holds none of your data: there is nothing to give you or to erase. Your local data is erased by uninstalling the app, or by deleting its folder for the portable release. For anything sent to an AI provider, contact that provider; for the text read by an online voice, the maker of your browser.</p>
+        <p>The publisher holds none of your data: there is nothing to give you or to erase. Your local data is erased by uninstalling the app, or by deleting its folder for the portable release. A file saved in a shared folder, like any exported file, stays where it is: delete it yourself, or contact whoever holds that folder. For anything sent to an AI provider, contact that provider; for the text read by an online voice, the maker of your browser.</p>
         <p>Topogenia is not directed at children.</p>
         <p>Any question: <a href="mailto:Peter.Barcauti@topogenia.com">Peter.Barcauti@topogenia.com</a>. Any change to this policy is published on this page, with its date.</p>
       </section>
@@ -196,7 +218,7 @@
   </main>
 
   <footer class="footer legal-foot">
-    <p class="foot-copy">© 2026 Peter Barcauti · <a href="mentions-legales.html"><span data-lang-block="fr">Mentions légales</span><span data-lang-block="en" hidden>Legal notice</span></a></p>
+    <p class="foot-copy">© 2026 Peter Barcauti · <a href="mentions-legales.html"><span data-lang-block="fr">Mentions légales</span><span data-lang-block="en" hidden>Legal notice</span></a><span data-lang-block="fr"> · <a href="services-informatiques/">Pour les services informatiques</a></span><span data-lang-block="en" hidden> · <a href="en/it-departments/">For IT departments</a></span></p>
   </footer>
 </body>
 </html>
