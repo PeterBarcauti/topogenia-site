@@ -21,6 +21,10 @@ Servir le dossier par un serveur statique (en `file://`, le navigateur bloque le
   liens `hreflang`.
 - `logiciel-diagramme-couloirs-gratuit-hors-ligne/index.html` et `en/free-swimlane-diagram-software-offline/index.html` :
   la page qui répond à une recherche, dans chaque langue ; écrites à la main, reliées par des liens `hreflang`.
+- `a-propos/index.html` et `en/about/index.html` : qui est derrière Topogenia (auteur, éditeur, propriétaire), dans
+  chaque langue ; écrites à la main, reliées par des liens `hreflang`. Leur bloc `FAQPage` reprend mot pour mot les
+  questions et les réponses du texte visible, et leur fiche `Person` est celle de l'accueil ; toutes les pages y mènent
+  depuis leur pied de page (`outils/a-propos.test.cjs` le vérifie).
 - `robots.txt`, `sitemap.xml` : pour les moteurs de recherche.
 - `mentions-legales.html` : mentions légales et confidentialité du site, en français et en anglais.
 - `confidentialite.html` : politique de confidentialité de l'application, en français et en anglais.
@@ -59,6 +63,10 @@ parties. One build step: the English page `en/index.html` is made by `node outil
 
 **Local preview**: serve the folder with a static server (browsers block the fonts over `file://`), for example
 `python -m http.server 4173`, then open `http://localhost:4173/`.
+
+**Who is behind Topogenia**: `a-propos/index.html` and `en/about/index.html`, hand-written (author, publisher, owner);
+their `FAQPage` block repeats the questions and answers of the visible text word for word, their `Person` card is the
+one of the home page, and every page links to them from its footer (checked by `outils/a-propos.test.cjs`).
 
 **Contents, added with the template gallery**: `modeles/` and `en/templates/` (the gallery: pages, `.pmap` files, `.pmaps`
 collections, `sha256.txt`, images), 16 domains, all rebuilt from the models by one command,

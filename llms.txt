@@ -5,6 +5,8 @@
 - [Site, en français](https://topogenia.com/): présentation et téléchargement
 - [Site, in English](https://topogenia.com/en/): presentation and download
 - [Code source](https://github.com/PeterBarcauti/topogenia): Apache-2.0, à l'exception du cœur
+- [Qui est derrière Topogenia ?](https://topogenia.com/a-propos/): l'auteur, l'éditeur et le propriétaire de Topogenia : Peter Barcauti
+- [Who is behind Topogenia?](https://topogenia.com/en/about/): the author, publisher and owner of Topogenia: Peter Barcauti
 
 ## Modèles et versions, en français
 

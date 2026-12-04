@@ -32,6 +32,7 @@ const LANGS = {
     legalHref: '/mentions-legales.html', langLabel: 'Langue / Language', read: 'Lire',
     gallery: 'Modèles', galleryHref: '/modeles/', versions: 'Versions', versionsHref: '/versions/',
     it: 'Pour les services informatiques', itHref: '/services-informatiques/',
+    about: 'À propos', aboutHref: '/a-propos/',
     minutes: (n) => `${n} min de lecture`,
     date: (d) => `${Number(d.slice(8, 10))} ${MONTHS.fr[Number(d.slice(5, 7)) - 1]} ${d.slice(0, 4)}`,
     ctaTitle: 'Essayer sur votre poste', ctaText: 'Gratuit, sans compte, y compris en entreprise. Vos données restent sur votre ordinateur.',
@@ -47,6 +48,7 @@ const LANGS = {
     legalHref: '/mentions-legales.html?lang=en', langLabel: 'Language / Langue', read: 'Read',
     gallery: 'Templates', galleryHref: '/en/templates/', versions: 'Versions', versionsHref: '/en/versions/',
     it: 'For IT departments', itHref: '/en/it-departments/',
+    about: 'About', aboutHref: '/en/about/',
     minutes: (n) => `${n} min read`,
     date: (d) => `${MONTHS.en[Number(d.slice(5, 7)) - 1]} ${Number(d.slice(8, 10))}, ${d.slice(0, 4)}`,
     ctaTitle: 'Try it on your computer', ctaText: 'Free, no account, including at work. Your data stays on your computer.',
@@ -206,7 +208,7 @@ function header(lang, current, counterpart) {
 function footer(lang) {
   const t = LANGS[lang];
   return `  <footer class="footer legal-foot">
-    <p class="foot-copy">© 2026 ${AUTHOR} · <a href="${t.legalHref}">${t.legal}</a> · <a href="${t.galleryHref}">${t.gallery}</a> · <a href="${t.versionsHref}">${t.versions}</a> · <a href="${t.itHref}">${t.it}</a> · <a href="${t.blog}rss.xml">${t.rss}</a></p>
+    <p class="foot-copy">© 2026 ${AUTHOR} · <a href="${t.aboutHref}">${t.about}</a> · <a href="${t.legalHref}">${t.legal}</a> · <a href="${t.galleryHref}">${t.gallery}</a> · <a href="${t.versionsHref}">${t.versions}</a> · <a href="${t.itHref}">${t.it}</a> · <a href="${t.blog}rss.xml">${t.rss}</a></p>
   </footer>`;
 }
 
@@ -374,6 +376,8 @@ function llms(byLang, links = {}) {
 - [Site, en français](${ORIGIN}/): présentation et téléchargement
 - [Site, in English](${ORIGIN}/en/): presentation and download
 - [Code source](https://github.com/PeterBarcauti/topogenia): Apache-2.0, à l'exception du cœur
+- [Qui est derrière Topogenia ?](${ORIGIN}/a-propos/): l'auteur, l'éditeur et le propriétaire de Topogenia : ${AUTHOR}
+- [Who is behind Topogenia?](${ORIGIN}/en/about/): the author, publisher and owner of Topogenia: ${AUTHOR}
 ${section('fr', 'Blog, en français')}${section('en', 'Blog, in English')}${extra('fr')}${extra('en')}`;
 }
 

@@ -83,6 +83,8 @@ html = html.split('href="modeles/"').join('href="templates/"');
 // The page that answers a search, and the IT page, in English: next to this page, under en/
 once('href="logiciel-diagramme-couloirs-gratuit-hors-ligne/"', 'href="free-swimlane-diagram-software-offline/"');
 once('href="services-informatiques/"', 'href="it-departments/"');
+// The page that says who is behind Topogenia, in English: next to this page, under en/ (the sentence and the link of the footer)
+html = html.split('href="a-propos/"').join('href="about/"');
 
 // Files of the site, one level up
 html = html.replace(/(href|src)="(assets\/|favicon\.svg|mentions-legales\.html|confidentialite\.html)/g, '$1="../$2');

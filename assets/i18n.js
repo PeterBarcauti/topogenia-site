@@ -128,6 +128,8 @@ window.TOPO = {
     'foot.source': 'Source code on GitHub',
     'foot.privacy': 'Privacy',
     'foot.privacy.p': 'This site sets no cookie and loads nothing from third parties.',
+    'foot.about.p': 'Topogenia is created and published by Peter Barcauti.',
+    'foot.about': 'About',
     'foot.legal': 'Legal notice',
     'foot.app_privacy': 'App privacy policy',
     'foot.gallery': 'Templates',

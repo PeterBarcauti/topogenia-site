@@ -34,6 +34,7 @@ const LANGS = {
     legal: 'Mentions légales', legalHref: '/mentions-legales.html',
     gallery: 'Modèles', galleryHref: '/modeles/',
     it: 'Pour les services informatiques', itHref: '/services-informatiques/',
+    about: 'À propos', aboutHref: '/a-propos/',
     files: { portable: 'Version portable (ZIP)', server: 'ZIP du serveur' },
     dated: (d) => (d === null ? '(date de publication à venir)' : `du ${d.slice(8, 10)}/${d.slice(5, 7)}/${d.slice(0, 4)}`),
     day: (d) => (d === null ? 'à la publication' : `${d.slice(8, 10)}/${d.slice(5, 7)}/${d.slice(0, 4)}`),
@@ -59,6 +60,7 @@ const LANGS = {
     legal: 'Legal notice', legalHref: '/mentions-legales.html?lang=en',
     gallery: 'Templates', galleryHref: '/en/templates/',
     it: 'For IT departments', itHref: '/en/it-departments/',
+    about: 'About', aboutHref: '/en/about/',
     files: { portable: 'Portable version (ZIP)', server: 'Server ZIP' },
     dated: (d) => (d === null ? 'release date to come' : `released ${MONTHS[Number(d.slice(5, 7)) - 1]} ${Number(d.slice(8, 10))}, ${d.slice(0, 4)}`),
     day: (d) => (d === null ? 'at release' : `${MONTHS[Number(d.slice(5, 7)) - 1]} ${Number(d.slice(8, 10))}, ${d.slice(0, 4)}`),
@@ -245,7 +247,7 @@ ${list.map((v) => historyItem(lang, v)).join('\n')}
   </main>
 
   <footer class="footer legal-foot">
-    <p class="foot-copy">© 2026 ${esc(holder)} · <a href="${t.legalHref}">${t.legal}</a> · <a href="${t.galleryHref}">${t.gallery}</a> · <a href="${t.itHref}">${t.it}</a> · <a href="${t.page}feed.xml">${t.feed}</a></p>
+    <p class="foot-copy">© 2026 ${esc(holder)} · <a href="${t.aboutHref}">${t.about}</a> · <a href="${t.legalHref}">${t.legal}</a> · <a href="${t.galleryHref}">${t.gallery}</a> · <a href="${t.itHref}">${t.it}</a> · <a href="${t.page}feed.xml">${t.feed}</a></p>
   </footer>
 </body>
 </html>
