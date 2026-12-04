@@ -5,9 +5,11 @@
 window.TOPO = {
   en: {
     'meta.title': 'Topogenia · From story to diagrams · Free swimlane software',
-    'meta.desc': 'Free swimlane diagram software for Windows that works offline. Tell your process, the AI draws the map, you adjust by hand. No account, your data stays on your PC.',
+    'meta.desc': 'Topogenia, free swimlane diagram software for Windows that works offline. Created and published by Peter Barcauti.',
+    'meta.ld': 'Free swimlane diagram software for Windows that works offline. Tell your process, the AI draws the map, you adjust by hand. No account, your data stays on your PC.',
     'meta.og': 'Tell the work. Topogenia draws it.',
     'meta.ogalt': 'Topogenia: a story typed to the assistant becomes a swimlane map',
+    'meta.jobtitle': 'Software architect',
     'stories.aria': 'Examples',
     'skip': 'Skip to content',
     'nav.how': 'How it works',

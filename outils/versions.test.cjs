@@ -258,6 +258,17 @@ test('the_page_lists_every_version_with_its_downloads_and_the_feed', () => {
   assert.deepEqual(JSON.parse(json).versions.map((v) => v.version), ['3.5.0', '3.4.0']);
 });
 
+test('the_holder_is_read_through_the_author_card_of_the_home_page', () => {
+  const dir = fixtureSite();
+  fs.writeFileSync(path.join(dir, 'index.html'),
+    '<script type="application/ld+json">{ "@type": "SoftwareApplication", "author": { "@id": "https://example.org/#camille" } }</script>\n'
+    + '<script type="application/ld+json">{ "@type": "Person", "@id": "https://example.org/#camille", "name": "camille" }</script>\n');
+  const files = versions.build({ site: dir, data: data(), draft: false });
+  assert.ok(files['versions/index.html'].includes('© 2026 camille'), 'the author points to the Person card by its @id');
+  fs.writeFileSync(path.join(dir, 'index.html'), '<script type="application/ld+json">{ "@type": "Person", "@id": "https://example.org/#camille", "name": "camille" }</script>\n');
+  assert.throws(() => versions.build({ site: dir, data: data(), draft: false }), /auteur/, 'no author: a clear error');
+});
+
 test('the_addresses_are_those_of_lot_3', () => {
   const files = built();
   assert.deepEqual(Object.keys(files).sort(), [...FEEDS, ...PAGES, 'sitemap.xml'].sort());

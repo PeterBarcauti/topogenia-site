@@ -473,3 +473,16 @@ test('the_copyright_is_the_websites_and_the_hash_limit_is_said', () => {
   assert.match(JSON.stringify(guide.en), /does not say who wrote it/);
   assert.doesNotMatch(JSON.stringify(guide), /enregistrez d'abord le texte copié|first save the copied text/);
 });
+
+test('the_holder_is_read_through_the_author_card_of_the_home_page', () => {
+  const f = fixture();
+  fs.writeFileSync(path.join(f.site, 'index.html'),
+    '<script type="application/ld+json">{ "@type": "SoftwareApplication", "author": { "@id": "https://example.org/#camille" } }</script>\n'
+    + '<script type="application/ld+json">{ "@type": "Person", "@id": "https://example.org/#camille", "name": "camille" }</script>\n');
+  const { pages } = everything(f);
+  for (const [name, html] of Object.entries(pages)) {
+    if (name.endsWith('index.html')) assert.ok(html.includes('© 2026 camille'), `${name}: the author points to the Person card by its @id`);
+  }
+  fs.writeFileSync(path.join(f.site, 'index.html'), '<script type="application/ld+json">{ "@type": "Person", "@id": "https://example.org/#camille", "name": "camille" }</script>\n');
+  assert.throws(() => galerie.buildPages({ site: f.site, imagesDir: f.imagesDir, data: DATA }), /auteur/, 'no author: a clear error');
+});

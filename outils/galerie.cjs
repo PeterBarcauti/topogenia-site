@@ -190,9 +190,20 @@ function readServed(site, domain, lang) {
 
 function holderOf(site) {
   const html = fs.readFileSync(path.join(site, 'index.html'), 'utf8');
-  const m = /"author"\s*:\s*\{\s*"@type"\s*:\s*"Person"\s*,\s*"name"\s*:\s*"([^"]+)"/.exec(html);
-  if (!m) throw new Error('index.html : auteur (JSON-LD « author ») introuvable');
-  return m[1];
+  // The author is named in place, or points by its @id to the Person card of another JSON-LD block of the page
+  const nodes = [];
+  for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    const data = JSON.parse(m[1]);
+    nodes.push(...[].concat(data['@graph'] || data));
+  }
+  for (const node of nodes) {
+    const author = node && node.author;
+    if (!author) continue;
+    if (author.name) return author.name;
+    const person = author['@id'] && nodes.find((n) => n && n['@id'] === author['@id'] && n.name);
+    if (person) return person.name;
+  }
+  throw new Error('index.html : auteur (JSON-LD « author ») introuvable');
 }
 
 /** The twin of a page: the French and English addresses of the same page, relative to the site root. */

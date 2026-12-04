@@ -61,9 +61,12 @@ once('<meta property="og:locale" content="fr_FR">', '<meta property="og:locale" 
 once('<meta property="og:locale:alternate" content="en_US">', '<meta property="og:locale:alternate" content="fr_FR">');
 once('<link rel="canonical" href="https://topogenia.com/">', '<link rel="canonical" href="https://topogenia.com/en/">');
 
-// The software's card: the English description and this page's address
-once('"url": "https://topogenia.com/",', '"url": "https://topogenia.com/en/",');
-html = html.replace(/("description": ")[^"]*(",)/, `$1${word('meta.desc').replace(/"/g, '\\"')}$2`);
+// The software's card: the English description (the full one: the meta description is kept short for the search engines)
+// and this page's address (the author's card keeps the home address)
+once('"name": "Topogenia",\n    "url": "https://topogenia.com/",', '"name": "Topogenia",\n    "url": "https://topogenia.com/en/",');
+html = html.replace(/("description": ")[^"]*(",)/, `$1${word('meta.ld').replace(/"/g, '\\"')}$2`);
+// The author's card: the job title in English
+once('"jobTitle": "Architecte logiciel",', `"jobTitle": "${word('meta.jobtitle').replace(/"/g, '\\"')}",`);
 
 // The demonstration's first story, as the page shows it before its script runs
 const story = context.window.TOPO.stories.en[0];
