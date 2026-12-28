@@ -1,0 +1,470 @@
+{
+  "format": "topogenia",
+  "version": "1.5",
+  "project": {
+    "name": "受注から納品まで",
+    "code": "ORDER",
+    "language": "ja",
+    "description": "ギャラリーのテンプレート：受注から納品までのプロセスです。起点は、顧客が注文を送ったときです。結果は、納品が完了して請求できる状態になること、または受注の取消しか保留です。担当、文書、媒体、金額の基準、リードタイムを自組織に合わせて調整してください。"
+  },
+  "map": {
+    "summary": {
+      "text": "受注管理部門が注文を、与信管理部門が与信を確認し、物流部門が納品します。顧客が受領書に署名または押印した後、請求の準備が整います。"
+    },
+    "lanes": [
+      {
+        "id": "customer",
+        "name": "顧客",
+        "type": "department"
+      },
+      {
+        "id": "order-administration",
+        "name": "受注管理部門",
+        "type": "department"
+      },
+      {
+        "id": "credit-control",
+        "name": "与信管理部門",
+        "type": "department"
+      },
+      {
+        "id": "logistics",
+        "name": "物流部門",
+        "type": "department"
+      }
+    ],
+    "steps": [
+      {
+        "id": "order-sent-customer",
+        "lane": "customer",
+        "label": "顧客からの注文",
+        "type": "start",
+        "column": 0
+      },
+      {
+        "id": "check-order-verify-availability",
+        "lane": "order-administration",
+        "label": "注文内容と在庫・納期を確認",
+        "column": 1,
+        "sheet": {
+          "purpose": "受注管理部門が、顧客が顧客マスタに登録済みか、品目、数量、価格、取引条件が合っているかを確認します。次に、受注を約束する前に、在庫または生産能力で納期に対応できるかを確かめます。差異がある場合は、顧客に注文の修正または新しい納期を提案します。",
+          "inputs": [
+            {
+              "name": "注文書",
+              "medium": "email"
+            },
+            {
+              "name": "取引条件",
+              "medium": "file"
+            },
+            {
+              "name": "在庫・生産計画表",
+              "medium": "spreadsheet"
+            }
+          ],
+          "uses": [
+            {
+              "document": "doc-corrected-customer-order"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "doc-admissibility-availability-assessment",
+              "name": "受注可否と納期の確認結果",
+              "medium": "spreadsheet"
+            }
+          ]
+        }
+      },
+      {
+        "id": "order-compliant-availability-assured",
+        "lane": "order-administration",
+        "label": "注文内容に不備がなく、在庫または生産能力を確保できますか？",
+        "type": "decision",
+        "column": 2,
+        "sheet": {
+          "free_text": "場合により作成：注文の修正または納期変更の提案（「いいえ」の場合）。",
+          "uses": [
+            {
+              "document": "doc-admissibility-availability-assessment"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "doc-correction-new-lead-time-proposal",
+              "name": "注文の修正または納期変更の提案",
+              "medium": "software"
+            }
+          ]
+        }
+      },
+      {
+        "id": "customer-accept-correction-new-lead",
+        "lane": "customer",
+        "label": "顧客は注文の修正または新しい納期を承諾しますか？",
+        "type": "decision",
+        "column": 3,
+        "sheet": {
+          "free_text": "場合により作成：変更後の注文書（「はい」の場合）。",
+          "uses": [
+            {
+              "document": "doc-correction-new-lead-time-proposal"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "doc-corrected-customer-order",
+              "name": "変更後の注文書",
+              "medium": "email"
+            }
+          ]
+        }
+      },
+      {
+        "id": "check-customers-solvency-outstanding-balance",
+        "lane": "credit-control",
+        "label": "顧客の信用状況と売掛金残高を確認",
+        "column": 3,
+        "sheet": {
+          "purpose": "与信管理部門が、顧客の売掛金残高、支払期日を過ぎた未入金の請求、顧客に設定した与信限度額を確認し、貸し倒れのリスクを評価します。",
+          "inputs": [
+            {
+              "name": "注文書",
+              "medium": "email"
+            },
+            {
+              "name": "顧客別の売掛金残高",
+              "medium": "spreadsheet"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "doc-credit-opinion",
+              "name": "与信審査の結果",
+              "medium": "email"
+            }
+          ]
+        }
+      },
+      {
+        "id": "outstanding-balance-allow-order-fulfilled",
+        "lane": "credit-control",
+        "label": "与信限度額の範囲内で、この注文を進められますか？",
+        "type": "decision",
+        "column": 4,
+        "sheet": {
+          "uses": [
+            {
+              "document": "doc-credit-opinion"
+            }
+          ]
+        }
+      },
+      {
+        "id": "offer-customer-advance-payment-request",
+        "lane": "order-administration",
+        "label": "顧客に前払いを提案、または与信限度額の特例を申請",
+        "column": 5,
+        "sheet": {
+          "purpose": "与信によって注文が保留された場合、受注管理部門は顧客に保留を伝え、解除の条件として、延滞分の入金、前払い、または与信限度額の特例の申請を示します。保留は、入金の確認か特例の承認の後にだけ解除されます。",
+          "inputs": [
+            {
+              "name": "注文書",
+              "medium": "email"
+            }
+          ],
+          "uses": [
+            {
+              "document": "doc-credit-opinion"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "doc-credit-release-proposal",
+              "name": "保留解除の提案",
+              "medium": "software"
+            }
+          ]
+        }
+      },
+      {
+        "id": "credit-block-lifted",
+        "lane": "credit-control",
+        "label": "与信による注文の保留は解除されましたか？",
+        "type": "decision",
+        "column": 6,
+        "sheet": {
+          "free_text": "場合により参照：入金の記録（該当する場合）、与信限度額の特例の承認（該当する場合）。場合により作成：与信の承認（「はい」の場合）。",
+          "inputs": [
+            {
+              "name": "入金の記録",
+              "medium": "software"
+            },
+            {
+              "name": "与信限度額の特例の承認",
+              "medium": "software"
+            }
+          ],
+          "uses": [
+            {
+              "document": "doc-credit-release-proposal"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "doc-credit-authorisation",
+              "name": "与信の承認",
+              "medium": "software"
+            }
+          ]
+        }
+      },
+      {
+        "id": "confirm-order-release-delivery-order",
+        "lane": "order-administration",
+        "label": "受注を確定し、出荷指図書を発行",
+        "column": 7,
+        "sheet": {
+          "purpose": "在庫と与信の確認が済んだ後、受注管理部門は受注を確定します。注文請書と出荷指図書を注文書と照合して承認を受けた後、注文請書を顧客に送り、出荷指図書を物流部門へ回付します。",
+          "inputs": [
+            {
+              "name": "注文書",
+              "medium": "email"
+            }
+          ],
+          "uses": [
+            {
+              "document": "doc-admissibility-availability-assessment"
+            },
+            {
+              "document": "doc-credit-opinion"
+            },
+            {
+              "document": "doc-credit-authorisation"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "doc-order-acknowledgement",
+              "name": "注文請書",
+              "medium": "email"
+            },
+            {
+              "id": "doc-delivery-order",
+              "name": "出荷指図書",
+              "medium": "software"
+            }
+          ]
+        }
+      },
+      {
+        "id": "prepare-ship-order",
+        "lane": "logistics",
+        "label": "注文品を準備して出荷",
+        "column": 8,
+        "sheet": {
+          "purpose": "物流部門が、出荷指図書に基づいて、ピッキング、梱包、納品書と送り状の作成を行います。出荷品と納品書を照合し、納品書の控えを残して、注文品を運送会社に引き渡します。",
+          "uses": [
+            {
+              "document": "doc-delivery-order"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "doc-delivery-note",
+              "name": "納品書",
+              "medium": "paper"
+            },
+            {
+              "id": "doc-shipping-notice",
+              "name": "出荷通知",
+              "medium": "email"
+            },
+            {
+              "id": "doc-shipped-goods",
+              "name": "出荷品",
+              "medium": "other"
+            }
+          ]
+        }
+      },
+      {
+        "id": "receive-goods-sign-delivery-note",
+        "lane": "customer",
+        "label": "注文品を受領し、受領書に署名または押印",
+        "column": 9,
+        "sheet": {
+          "purpose": "顧客が届け先で注文品を受け取り、納品書と照合します。納品書は顧客が保管し、受領書または運送会社の伝票に、署名または押印します。",
+          "uses": [
+            {
+              "document": "doc-delivery-note"
+            },
+            {
+              "document": "doc-shipped-goods"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "doc-signed-proof-delivery",
+              "name": "署名または押印した受領書",
+              "medium": "paper"
+            }
+          ]
+        }
+      },
+      {
+        "id": "send-signed-proof-delivery",
+        "lane": "logistics",
+        "label": "受領書を保管し、納品完了を報告",
+        "column": 10,
+        "sheet": {
+          "purpose": "物流部門が、署名または押印した受領書を保管し、納品完了報告を受注管理部門へ送ります。",
+          "uses": [
+            {
+              "document": "doc-signed-proof-delivery"
+            },
+            {
+              "document": "doc-delivery-note"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "doc-delivery-confirmation",
+              "name": "納品完了報告",
+              "medium": "software"
+            }
+          ]
+        }
+      },
+      {
+        "id": "close-delivery-trigger-invoicing",
+        "lane": "order-administration",
+        "label": "納品の完了を確認し、請求処理へ回付",
+        "column": 11,
+        "sheet": {
+          "purpose": "受注管理部門が、納品が注文どおりに行われたことを確認し、受注の進捗管理を終えて、請求処理へ回付します。",
+          "inputs": [
+            {
+              "name": "注文書",
+              "medium": "email"
+            }
+          ],
+          "uses": [
+            {
+              "document": "doc-delivery-confirmation"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "doc-file-ready-invoicing",
+              "name": "請求対象の受注データ",
+              "medium": "file"
+            }
+          ]
+        }
+      },
+      {
+        "id": "order-delivered-ready-invoicing",
+        "lane": "order-administration",
+        "label": "納品完了・請求可能",
+        "type": "end",
+        "column": 12
+      },
+      {
+        "id": "order-cancelled-suspended",
+        "lane": "order-administration",
+        "label": "受注の取消しまたは保留",
+        "type": "end",
+        "column": 7,
+        "row": 1
+      }
+    ],
+    "flows": [
+      {
+        "source": "order-sent-customer",
+        "target": "check-order-verify-availability"
+      },
+      {
+        "source": "check-order-verify-availability",
+        "target": "order-compliant-availability-assured"
+      },
+      {
+        "source": "order-compliant-availability-assured",
+        "target": "check-customers-solvency-outstanding-balance",
+        "label": "はい"
+      },
+      {
+        "source": "order-compliant-availability-assured",
+        "target": "customer-accept-correction-new-lead",
+        "label": "いいえ"
+      },
+      {
+        "source": "customer-accept-correction-new-lead",
+        "target": "check-order-verify-availability",
+        "label": "はい"
+      },
+      {
+        "source": "customer-accept-correction-new-lead",
+        "target": "order-cancelled-suspended",
+        "label": "いいえ"
+      },
+      {
+        "source": "check-customers-solvency-outstanding-balance",
+        "target": "outstanding-balance-allow-order-fulfilled"
+      },
+      {
+        "source": "outstanding-balance-allow-order-fulfilled",
+        "target": "confirm-order-release-delivery-order",
+        "label": "はい"
+      },
+      {
+        "source": "outstanding-balance-allow-order-fulfilled",
+        "target": "offer-customer-advance-payment-request",
+        "label": "いいえ"
+      },
+      {
+        "source": "offer-customer-advance-payment-request",
+        "target": "credit-block-lifted"
+      },
+      {
+        "source": "credit-block-lifted",
+        "target": "confirm-order-release-delivery-order",
+        "label": "はい"
+      },
+      {
+        "source": "credit-block-lifted",
+        "target": "order-cancelled-suspended",
+        "label": "いいえ"
+      },
+      {
+        "source": "confirm-order-release-delivery-order",
+        "target": "prepare-ship-order"
+      },
+      {
+        "source": "prepare-ship-order",
+        "target": "receive-goods-sign-delivery-note"
+      },
+      {
+        "source": "receive-goods-sign-delivery-note",
+        "target": "send-signed-proof-delivery"
+      },
+      {
+        "source": "send-signed-proof-delivery",
+        "target": "close-delivery-trigger-invoicing"
+      },
+      {
+        "source": "close-delivery-trigger-invoicing",
+        "target": "order-delivered-ready-invoicing"
+      }
+    ]
+  },
+  "uncertainties": [
+    "汎用のテンプレート：担当、文書とその媒体を、自組織のものに置き換えてください。",
+    "各ステップの作業時間とリードタイム：自組織で測定してください。このテンプレートには記載がありません。",
+    "受注生産：品目を在庫として持たない場合は、受注を確定すると、必要な数量が生産計画と製造に伝えられます。出荷指図書の発行はその後になります。",
+    "電子的な受注：業種によって、また取引量の多い企業間の取引では、注文と納入指示が電子データ交換によって自動で取り込まれます。",
+    "出荷時点での請求：組織によっては、署名した受領書を待たずに、倉庫から出荷した時点で請求を始めます。売上の計上日は、出荷した日、着荷した日、検収した日など、組織が継続して用いる基準で決まります。請求書は、取引条件の締め日ごとにまとめて発行することもあります。",
+    "物流の詳細：出荷準備と出荷のステップにまとめた倉庫の作業は、英語のギャラリーにある専用のテンプレート「Order picking and shipping」で詳しく説明しています。",
+    "各文書の媒体（紙、メール、表計算、ファイル、ソフトウェア）：このテンプレートでは仮に設定しています。自組織に合わせて調整してください。注文請書は契約の成立を示す文書となり、紙で交付する場合は内容によって印紙税の対象となります。"
+  ]
+}

@@ -18,10 +18,12 @@
   <meta property="og:image:alt" content="Topogenia: a story typed to the assistant becomes a swimlane map">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="ja_JP">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://topogenia.com/en/">
   <link rel="alternate" hreflang="fr" href="https://topogenia.com/">
   <link rel="alternate" hreflang="en" href="https://topogenia.com/en/">
+  <link rel="alternate" hreflang="ja" href="https://topogenia.com/ja/">
   <link rel="alternate" hreflang="x-default" href="https://topogenia.com/en/">
   <script type="application/ld+json">
   {
@@ -33,9 +35,9 @@
     "image": "https://topogenia.com/og-image.png",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "Windows (64 bits)",
-    "softwareVersion": "3.5.0",
-    "downloadUrl": "https://github.com/PeterBarcauti/topogenia-site/releases/download/v3.5.0/Topogenia-3.5.0-portable.zip",
-    "releaseNotes": "https://github.com/PeterBarcauti/topogenia-site/releases/tag/v3.5.0",
+    "softwareVersion": "3.6.0",
+    "downloadUrl": "https://github.com/PeterBarcauti/topogenia-site/releases/download/v3.6.0/Topogenia-3.6.0-portable.zip",
+    "releaseNotes": "https://github.com/PeterBarcauti/topogenia-site/releases/tag/v3.6.0",
     "installUrl": "https://apps.microsoft.com/detail/9NZ56VV4N6QR",
     "author": { "@id": "https://topogenia.com/#peter-barcauti" },
     "creator": { "@id": "https://topogenia.com/#peter-barcauti" },
@@ -67,6 +69,7 @@
   <link rel="stylesheet" href="../assets/site.css">
   <script>document.documentElement.classList.add('js')</script>
   <script src="../assets/i18n.js" defer></script>
+  <script src="../assets/coupe.js" defer></script>
   <script src="../assets/site.js" defer></script>
 </head>
 <body>
@@ -87,6 +90,7 @@
       <div class="lang" role="group" aria-label="Langue / Language">
         <a href="../" data-lang="fr" hreflang="fr" lang="fr">FR</a>
         <a href="./" data-lang="en" aria-current="page">EN</a>
+        <a href="../ja/" data-lang="ja" hreflang="ja" lang="ja">JA</a>
       </div>
       <a class="btn btn-primary btn-small" href="#telecharger" data-i18n="cta.download">Download</a>
     </div>
@@ -98,7 +102,7 @@
       <canvas class="aurora" data-palette="light" aria-hidden="true"></canvas>
       <div class="dots" aria-hidden="true"></div>
       <div class="hero-copy">
-        <p class="eyebrow"><span class="ai-dot" aria-hidden="true"></span><span data-i18n="hero.eyebrow">Topogenia 3.5 · AI assistant built in</span></p>
+        <p class="eyebrow"><span class="ai-dot" aria-hidden="true"></span><span data-i18n="hero.eyebrow">Topogenia 3.6 · AI assistant built in</span></p>
         <h1 class="hero-title">
           <span class="t-light" data-i18n="hero.title1">From story</span>
           <span class="t-strong"><span data-i18n="hero.title2">to</span> <em class="grad" data-i18n="hero.title3">diagrams.</em></span>
@@ -269,7 +273,7 @@
         <article class="card reveal">
           <div class="card-text">
             <h3 data-i18n="ws.lang.t">18 languages</h3>
-            <p data-i18n="ws.lang.p">The interface and your maps, translated by the assistant.</p>
+            <p data-i18n="ws.lang.p">The interface is available in 18 languages. Your maps can be translated with the assistant.</p>
           </div>
           <div class="langs" aria-hidden="true"><span class="lang-code" id="lang-code">FR</span><span class="lang-word" id="lang-word">Valider la commande</span></div>
         </article>
@@ -376,9 +380,9 @@
         <h2 data-i18n="dl.title">Your next process fits in one paragraph.</h2>
         <p class="lead" data-i18n="dl.lead">Download the portable version, unzip, launch; or install Topogenia from the Microsoft Store. The map opens in your browser.</p>
         <div class="dl-buttons">
-          <a class="btn btn-primary btn-glow btn-big" id="download-link" href="https://github.com/PeterBarcauti/topogenia-site/releases/download/v3.5.0/Topogenia-3.5.0-portable.zip">
+          <a class="btn btn-primary btn-glow btn-big" id="download-link" href="https://github.com/PeterBarcauti/topogenia-site/releases/download/v3.6.0/Topogenia-3.6.0-portable.zip">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span data-i18n="dl.button">Download Topogenia 3.5</span>
+            <span data-i18n="dl.button">Download Topogenia 3.6</span>
           </a>
           <a class="btn btn-ghost btn-big" id="store-link" href="https://apps.microsoft.com/detail/9NZ56VV4N6QR" data-i18n="dl.store">Install from the Microsoft Store</a>
         </div>
@@ -386,7 +390,7 @@
           <li data-i18n="dl.f1">Free, including for companies</li>
           <li data-i18n="dl.f2">Windows 64-bit, portable version or Microsoft Store</li>
           <li data-i18n="dl.f3">No account; the portable version needs no installation</li>
-          <li><a href="https://github.com/PeterBarcauti/topogenia-site/releases/download/v3.5.0/Topogenia-3.5.0-portable.zip.sha256" data-i18n="dl.f4">SHA-256 checksum published next to the file</a></li>
+          <li><a href="https://github.com/PeterBarcauti/topogenia-site/releases/download/v3.6.0/Topogenia-3.6.0-portable.zip.sha256" data-i18n="dl.f4">SHA-256 checksum published next to the file</a></li>
           <li><a href="templates/" data-i18n="dl.f5">Start from a template</a></li>
         </ul>
       </div>

@@ -1,0 +1,32 @@
+{
+  "head": "バージョン · Topogenia",
+  "title": "バージョン",
+  "description": "Topogenia の公開済みバージョンです。最新バージョン、そのダウンロードと SHA-256 ハッシュ値、履歴、Atom フィードを掲載しています。",
+  "lead": "Topogenia の最新バージョンと、そのダウンロードおよび SHA-256 ハッシュ値です。",
+  "history": "履歴",
+  "feed": "バージョンの Atom フィード",
+  "feedTitle": "Topogenia · バージョン",
+  "privacy": "Topogenia から開いた場合、このページは、インストールされているバージョンを、お使いの PC 上でアドレスから読み取ります。ブラウザーはアドレスのこの部分を送信せず、ページも何も送信しません。アクセスしたほかのアドレスと同じく、ブラウザーの履歴には残ります。",
+  "privacyLink": "プライバシーポリシー",
+  "files": {
+    "portable": "ポータブル版（ZIP）",
+    "server": "サーバー用 ZIP"
+  },
+  "datedNull": "公開日は未定",
+  "dayNull": "公開時に記載",
+  "datedPattern": "{y}年{m}月{d}日公開",
+  "dayPattern": "{y}年{m}月{d}日",
+  "texts": {
+    "latest": "お使いのバージョンは最新の {version}（{dated}）です。",
+    "update": "バージョン {version}（{dated}）を利用できます。",
+    "yours": "お使いのバージョン：{read}。",
+    "newer": "お使いのバージョン（{read}）は、公開済みの最新バージョン {version}（{dated}）より新しいものです。",
+    "none": "最新バージョン：{version}（{dated}）。",
+    "portable": "ポータブル版（ZIP）をダウンロード",
+    "server": "サーバー用 ZIP をダウンロード",
+    "noServer": "このバージョンのサーバー用 ZIP は、この Web サイトでは提供していません。",
+    "sha": "SHA-256 ハッシュ値：",
+    "pending": "公開時に記載",
+    "store": "Microsoft Store からインストール"
+  }
+}

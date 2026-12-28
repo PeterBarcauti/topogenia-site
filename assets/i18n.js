@@ -1,8 +1,11 @@
 // i18n.js
-// Textes anglais de la vitrine (le français est dans index.html ; en/index.html en est fabriquée par outils/page-en.cjs)
-// et contenus de la démonstration dans les deux langues
+// Textes anglais et japonais de la vitrine (le français est dans index.html ; en/index.html et ja/index.html en sont fabriquées par outils/page-en.cjs)
+// et contenus de la démonstration dans les trois langues
 
 window.TOPO = {
+  // The fallback language of the dictionary: the one a page takes when the dictionary lacks its own
+  fallback: 'en',
+
   en: {
     'meta.title': 'Topogenia · From story to diagrams · Free swimlane software',
     'meta.desc': 'Topogenia, free swimlane diagram software for Windows that works offline. Created and published by Peter Barcauti.',
@@ -17,7 +20,7 @@ window.TOPO = {
     'nav.managers': 'For decision makers',
     'nav.teams': 'Teams',
     'cta.download': 'Download',
-    'hero.eyebrow': 'Topogenia 3.5 · AI assistant built in',
+    'hero.eyebrow': 'Topogenia 3.6 · AI assistant built in',
     'hero.title1': 'From story',
     'hero.title2': 'to',
     'hero.title3': 'diagrams.',
@@ -69,7 +72,7 @@ window.TOPO = {
     'ws.flow.p': 'Lead times, workload in FTE, main path: computed, never typed twice.',
     'ws.flow.fte': '0.4 FTE',
     'ws.lang.t': '18 languages',
-    'ws.lang.p': 'The interface and your maps, translated by the assistant.',
+    'ws.lang.p': 'The interface is available in 18 languages. Your maps can be translated with the assistant.',
     'ws.export.t': 'Exports ready to share',
     'ws.export.p': 'A3 PDF, PNG, SVG, Excel, Markdown (Mermaid), BPMN 2.0, .pmap readable by an AI, and large print for the wall.',
     'ws.ana.t': 'Analyse the Makigami way',
@@ -114,7 +117,7 @@ window.TOPO = {
     'tm.v.qtext': 'Who decides when the delivered quantity does not match?',
     'dl.title': 'Your next process fits in one paragraph.',
     'dl.lead': 'Download the portable version, unzip, launch; or install Topogenia from the Microsoft Store. The map opens in your browser.',
-    'dl.button': 'Download Topogenia 3.5',
+    'dl.button': 'Download Topogenia 3.6',
     'dl.store': 'Install from the Microsoft Store',
     'dl.f1': 'Free, including for companies',
     'dl.f2': 'Windows 64-bit, portable version or Microsoft Store',
@@ -138,7 +141,144 @@ window.TOPO = {
     'foot.landing': 'Free offline swimlane diagram software'
   },
 
-  // The words of the demonstration and of the cards, in both languages
+  ja: {
+    'meta.title': 'Topogenia · 業務の説明から図へ · 無料のスイムレーン図ソフト',
+    'meta.desc': 'Topogenia は、オフラインで使える Windows 用の無料スイムレーン図ソフトです。{auteur} が作成し、発行しています。',
+    'meta.ld': 'オフラインで使える Windows 用の無料スイムレーン図ソフトです。業務の流れを説明すると AI がマップを描き、あとは手で調整できます。アカウントは不要で、データはお使いの PC に残ります。',
+    'meta.og': '仕事を説明すれば、Topogenia が図にします。',
+    'meta.ogalt': 'Topogenia：アシスタントに入力した説明が、レーン形式のマップになります。',
+    'meta.jobtitle': 'ソフトウェアアーキテクト',
+    'stories.aria': '例',
+    'skip': '本文へ移動',
+    'nav.how': '使い方',
+    'nav.features': '機能',
+    'nav.managers': '意思決定者の方へ',
+    'nav.teams': 'チームで使う',
+    'cta.download': 'ダウンロード',
+    'hero.eyebrow': 'Topogenia 3.6 · AI アシスタントを標準搭載',
+    'hero.title1': '業務の説明',
+    'hero.title2': 'から',
+    'hero.title3': '図へ。',
+    'hero.sub': 'Topogenia は、オフラインで使える無料のスイムレーン図ソフトです。同僚に話すように仕事を説明すると、レーン、ステップ、判断を描きます。あとは、机の上でカードを動かすのと同じ手軽さで、手で調整できます。',
+    'cta.free': '無料でダウンロード',
+    'cta.how': '使い方を見る',
+    'hero.note': 'Windows · オフラインで動作 · ポータブル版または Microsoft Store 版 · 企業でも無料',
+    'demo.aria': 'デモ：アシスタントに入力した説明が、レーン形式のマップになります。',
+    'demo.assistant': 'アシスタント',
+    'demo.hint': 'プロセスを説明してください',
+    'demo.send': '送信',
+    'demo.thinking': '説明を読み取り中…',
+    'demo.proposal': '提案',
+    'demo.apply': '適用',
+    'demo.ignore': '却下',
+    'demo.applied': '適用しました · Ctrl+Z で元に戻せます',
+    'story.0': '経費精算',
+    'story.1': '受注',
+    'story.2': '入社受け入れ',
+    'how.kicker': '3 つの操作',
+    'how.title': '説明、生成、調整。',
+    'how.lead': '覚える手法も、使いこなす記号パレットもありません。すでに知っていること、つまりご自身の仕事の説明から始められます。',
+    'how.1.t': '説明',
+    'how.1.p': 'プロセスを数文で説明するか、既存の手順書（PDF、Word、Excel、Visio）をドロップします。',
+    'how.2.t': '生成',
+    'how.2.p': 'アシスタントが、担当、ステップ、判断、並列の経路を含むマップを提案します。適用する前にプレビューで確認できます。',
+    'how.3.t': '調整',
+    'how.3.p': 'マップ上で直接、ドラッグし、つなぎ、名前を変更します。どの操作も Ctrl+Z で元に戻せます。',
+    'ws.kicker': '視覚的な作業スペース',
+    'ws.title': '業務プロセスが、ようやく目の前に。',
+    'ws.lead': '担当ごとにレーンを 1 本置く、レーン形式のマップです。仕事を理解し、監査し、改善するために必要なものが、1 つのキャンバスに収まります。',
+    'ws.edit.t': '視覚的な編集',
+    'ws.edit.p': '試してみてください。ステップを別のレーンへドラッグできます。',
+    'ws.edit.aria': 'サンプルのマップ：ステップはマウスまたは指で動かせます。',
+    'ws.ai.t': 'AI による生成',
+    'ws.ai.p': '一文だけで、マップの作成、補完、修正ができます。',
+    'ws.docs.t': '文書からマップへ',
+    'ws.docs.p': 'PDF の手順書、Excel の表、古い Visio の図も、アシスタントがマップにします。',
+    'ws.nest.t': '詳細マップ',
+    'ws.nest.p': 'ステップは、必要なだけ深く、それ自身の詳細マップに展開できます。各部署が自分のマップを描き、別のマップに挿入すれば、全体のマップが完成します。',
+    'ws.sheet.t': 'ステップごとのシート',
+    'ws.sheet.p': '細かな作業、やり取りする文書、品質 %C&A、問題点。',
+    'ws.sheet.1': '納品書を確認',
+    'ws.sheet.2': '受領を記録',
+    'ws.sheet.3': '文書を保管',
+    'ws.raci.t': 'ワンクリックで RACI',
+    'ws.raci.p': '誰が実行し、誰が承認し、誰に相談するかを、マップ上のレイヤーまたはマトリクスで示します。',
+    'ws.flow.t': 'バリューストリーム',
+    'ws.flow.p': 'リードタイム、FTE での工数、主要経路は自動で計算され、二度入力する必要はありません。',
+    'ws.flow.fte': '0.4 FTE',
+    'ws.lang.t': '18 言語',
+    'ws.lang.p': '画面は 18 言語に対応し、マップもアシスタントで翻訳できます。',
+    'ws.export.t': 'すぐに共有できるエクスポート',
+    'ws.export.p': 'PDF A3、PNG、SVG、Excel、Markdown（Mermaid）、BPMN 2.0、AI が読める .pmap に対応し、壁に貼る大判での印刷もできます。',
+    'ws.ana.t': '巻紙分析の考え方で分析',
+    'ws.ana.p': '「分析」レイヤーは、案件がどこで時間を失っているかを示します。引き継ぎ、ムダ、媒体の切り替えです。指標のスナップショットと目標状態で、効果を数値で示せます。',
+    'ws.ana.1': '引き継ぎ',
+    'ws.ana.2': 'ムダ',
+    'ws.ana.3': '媒体の切り替え',
+    'ws.ana.now': '現在',
+    'ws.ana.target': '目標状態',
+    'ws.pres.t': '会議で発表',
+    'ws.pres.p': '「発表」ボタンを押すと、マップを全画面でステップごとに説明します。字幕、任意の読み上げ音声、作業時間とリードタイムのカウンター、まとめが付きます。準備は不要で、読み上げる文章を AI に書かせることもできます。',
+    'ws.pres.sub': '上長が経費精算を承認します。',
+    'mg.kicker': '意思決定者の方へ',
+    'mg.title': 'チームのノウハウが、ようやく文字に。',
+    'mg.lead': '人の頭の中にあるノウハウが、共有できるマップになります。監査でき、改善や自動化にもすぐに取りかかれます。',
+    'mg.1.t': '会議中にマップが完成',
+    'mg.1.p': 'プロセスは、説明を聞きながら描かれていきます。ワークショップから最初の図まで、何週間もやり取りする必要はなくなります。',
+    'mg.2.t': '習得期間は不要',
+    'mg.2.p': '自分の仕事を説明できる人なら、誰でも Topogenia を使えます。研修も、覚える表記法もありません。',
+    'mg.3.t': '第三者が監査可能',
+    'mg.3.p': 'すべての担当とステップに、コード、シート、RACI があります。記入状況のチェックが、不足している項目を知らせます。',
+    'mg.4.t': 'データは手元に',
+    'mg.4.p': 'お使いの PC 上の、1 つのファイルに保存されます。AI が呼び出されるのは、ご自身が求めたときだけです。PC にインストールしたモデル（Ollama、LM Studio）か、プロバイダー（Anthropic、OpenAI、Google、Mistral AI など）のご自身のアカウントを使います。',
+    'mg.s1': '言語',
+    'mg.s2': 'データファイル（お使いの PC 上）',
+    'mg.s3': '作成が必要なアカウント',
+    'mg.s4': '記入状況のチェック項目',
+    'tm.kicker': '共同作業',
+    'tm.title': 'ワークショップのための設計。',
+    'tm.lead': '複雑な業務の流れを、複数人で一緒にモデル化できます。各自が自分の担当部分を説明し、ファシリテーターがマップをまとめます。',
+    'tm.1': '2027 年、バージョン 4.0 で提供予定：サーバーモード。チーム全員が、社内の Windows 認証で同じマップを使えます。',
+    'tm.2': 'ファシリテーターがシート上で質問し、作成者が回答します。',
+    'tm.3': 'PC モード：実行ファイル 1 つ、データファイル 1 つ。PC の外からの接続は一切受け付けません。',
+    'tm.4': 'プロジェクトは、交換パッケージ 1 つで共有できます。',
+    'tm.v.lane1': '購買',
+    'tm.v.lane2': '受入',
+    'tm.v.lane3': '経理',
+    'tm.v.step1': '注文書を発行',
+    'tm.v.step2': '納品を確認',
+    'tm.v.step3': '請求書を照合',
+    'tm.v.q': 'ファシリテーターの質問',
+    'tm.v.qtext': '納品数量が合わないとき、誰が判断しますか。',
+    'dl.title': '次のプロセスは、一段落の説明から。',
+    'dl.lead': 'ポータブル版をダウンロードして展開し、起動します。または、Microsoft Store から Topogenia をインストールします。マップはブラウザーで開きます。',
+    'dl.button': 'Topogenia 3.6 をダウンロード',
+    'dl.store': 'Microsoft Store からインストール',
+    'dl.f1': '企業でも無料',
+    'dl.f2': 'Windows 64 ビット、ポータブル版または Microsoft Store 版',
+    'dl.f3': 'アカウント不要、ポータブル版はインストール不要',
+    'dl.f4': 'SHA-256 ハッシュ値をファイルと並べて公開',
+    'dl.f5': 'テンプレートから始める',
+    'foot.slogan': '業務の説明から図へ。',
+    'foot.contact': '連絡先',
+    'foot.licence': 'ライセンス',
+    'foot.licence.p': 'Apache-2.0 ライセンスです。コア部分は独自ライセンスです。公開済みのバージョンは無料で利用できます。',
+    'foot.source': 'GitHub のソースコード',
+    'foot.privacy': 'プライバシー',
+    'foot.privacy.p': 'この Web サイトは Cookie を一切設定せず、第三者のリソースも読み込みません。',
+    'foot.about.p': 'Topogenia は、{auteur} が作成し、発行しています。',
+    'foot.about': 'Topogenia について',
+    'foot.legal': '法的情報',
+    'foot.app_privacy': 'アプリのプライバシーポリシー',
+    'foot.gallery': 'テンプレート',
+    'foot.versions': 'バージョン',
+    'foot.it': 'IT 部門の方へ',
+    'foot.landing': 'オフラインで使える無料のスイムレーン図ソフト（英語）',
+    'nav.aria': 'セクション',
+    'demo.ai': 'AI'
+  },
+
+  // The words of the demonstration and of the cards, in each language
   words: {
     fr: {
       yes: 'Oui', no: 'Non',
@@ -155,6 +295,14 @@ window.TOPO = {
         'Translate the map into Polish', 'What is missing for an audit?'],
       playground: { code: 'PUR', lanes: ['Requester', 'Approval', 'Purchasing'], steps: ['State the need', 'Approve the request', 'Place the order', 'Receive'],
         hint: 'Drag me' }
+    },
+    ja: {
+      yes: 'はい', no: 'いいえ',
+      summary: (l, s, g) => `レーン ${l} 本 · ステップ ${s} 件 · 分岐 ${g} 件`,
+      prompts: ['500 ユーロを超える場合は経営層の承認を追加してください', '「納品を確認」ステップを詳しく分けてください',
+        'マップをポーランド語に翻訳してください', '監査に向けて不足しているものは何ですか'],
+      playground: { code: 'PUR', lanes: ['依頼者', '承認', '購買'], steps: ['要望を提出', '申請を承認', '注文を発行', '受領'],
+        hint: 'ドラッグ' }
     }
   },
 
@@ -262,6 +410,53 @@ window.TOPO = {
           [''], ['HR', 0], [' '], ['prepare the contract', null, 's2'], [' and notify '], ['IT', 1], [', which '],
           ['creates the accounts', null, 's4'], ['. Meanwhile, the '], ['manager', 2], [' '], ['plans the first week', null, 's5'],
           ['. On day one, the '], ['new hire', 3], [' '], ['signs and starts', null, 's7'], ['.']
+        ]
+      }
+    ],
+    ja: [
+      {
+        project: '経費精算', code: 'EXP', cols: 6,
+        lanes: [['従業員', 1, 'person'], ['上長', 2, 'person'], ['経理', 3, 'building'], ['経費システム', 4, 'system']],
+        steps: [
+          ['s1', 0, 0, 'start', '経費の立替'], ['s2', 0, 1, 'task', '精算を申請'], ['s3', 3, 2, 'task', '領収書を添付'],
+          ['s4', 1, 3, 'decision', '申請は承認済み？'], ['s5', 1, 4, 'end', '申請却下'], ['s6', 2, 4, 'task', '確認と支払'],
+          ['s7', 0, 5, 'end', '精算完了']
+        ],
+        links: [['s1', 's2'], ['s2', 's3'], ['s3', 's4'], ['s4', 's5', 'no'], ['s4', 's6', 'yes', 'down'], ['s6', 's7']],
+        text: [
+          [''], ['従業員', 0], ['が'], ['経費システム', 3], ['で'], ['経費精算を申請し', null, 's2'], ['、'],
+          ['領収書を添付します', null, 's3'], ['。'], ['上長', 1], ['が'], ['承認または却下します', null, 's4'], ['。'],
+          ['経理', 2], ['が'], ['領収書を確認して支払います', null, 's6'], ['。']
+        ]
+      },
+      {
+        project: '受注', code: 'ORD', cols: 7,
+        lanes: [['顧客', 5, 'person'], ['営業', 2, 'building'], ['倉庫', 6, 'building'], ['運送会社', 8, 'building']],
+        steps: [
+          ['s1', 0, 0, 'start', '顧客の要望'], ['s2', 0, 1, 'task', '注文する'], ['s3', 1, 2, 'decision', '在庫あり？'],
+          ['s4', 1, 3, 'task', '納期を提示'], ['s5', 2, 4, 'task', '荷物を梱包'], ['s6', 3, 5, 'task', '荷物を配送'],
+          ['s7', 0, 6, 'end', '受領確認済み']
+        ],
+        links: [['s1', 's2'], ['s2', 's3'], ['s3', 's4', 'no'], ['s3', 's5', 'yes', 'down'], ['s4', 's5'], ['s5', 's6'], ['s6', 's7']],
+        text: [
+          [''], ['顧客', 0], ['が Web サイトで'], ['注文します', null, 's2'], ['。'], ['営業', 1], ['が'], ['在庫を確認し', null, 's3'],
+          ['、不足していれば'], ['納期を提示します', null, 's4'], ['。'], ['倉庫', 2], ['が'], ['荷物を梱包し', null, 's5'],
+          ['、'], ['運送会社', 3], ['が'], ['配送し', null, 's6'], ['、顧客が'], ['受領を確認します', null, 's7'], ['。']
+        ]
+      },
+      {
+        project: '入社受け入れ', code: 'ONB', cols: 7,
+        lanes: [['人事', 7, 'building'], ['IT 部門', 3, 'system'], ['上長', 2, 'person'], ['新入社員', 4, 'person']],
+        steps: [
+          ['s1', 0, 0, 'start', '採用決定'], ['s2', 0, 1, 'task', '契約書を準備'], ['s3', 0, 2, 'fork', ''],
+          ['s4', 1, 3, 'task', 'アカウントを作成'], ['s5', 2, 3, 'task', '初週を計画'], ['s6', 3, 4, 'join', ''],
+          ['s7', 3, 5, 'task', '署名と勤務開始'], ['s8', 3, 6, 'end', '入社完了']
+        ],
+        links: [['s1', 's2'], ['s2', 's3'], ['s3', 's4', null, 'down'], ['s3', 's5', null, 'down'], ['s4', 's6'], ['s5', 's6'], ['s6', 's7'], ['s7', 's8']],
+        text: [
+          [''], ['人事', 0], ['が'], ['契約書を準備し', null, 's2'], ['、'], ['IT 部門', 1], ['に連絡します。IT 部門は'],
+          ['アカウントを作成します', null, 's4'], ['。並行して、'], ['上長', 2], ['が'], ['最初の週を計画します', null, 's5'],
+          ['。入社当日、'], ['新入社員', 3], ['が'], ['署名して勤務を始めます', null, 's7'], ['。']
         ]
       }
     ]

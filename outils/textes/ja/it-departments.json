@@ -1,0 +1,281 @@
+{
+  "page": "en/it-departments/index.html",
+  "meta": {
+    "title": {
+      "en": "For IT departments · Topogenia",
+      "ja": "IT 部門の方へ · Topogenia"
+    },
+    "description": {
+      "en": "Workstation architecture, network, local data, storage and sharing, milestones, backups, signatures and longevity of Topogenia for IT departments.",
+      "ja": "IT 部門向けに、Topogenia の PC 上の構成、ネットワーク、ローカルデータ、保存と共有、マイルストーン、バックアップ、署名、継続性を説明します。"
+    },
+    "og:title": {
+      "en": "For IT departments · Topogenia",
+      "ja": "IT 部門の方へ · Topogenia"
+    },
+    "og:description": {
+      "en": "What Topogenia does on a Windows workstation: no network calls by default, local data, public formats, automatic backups and long-term independence.",
+      "ja": "Topogenia が Windows の PC 上で行うこと：既定ではネットワーク通信なし、ローカルデータ、公開された形式、自動バックアップ、長期にわたる独立性。"
+    }
+  },
+  "libelles": [
+    {
+      "en": "Skip to content",
+      "ja": "本文へ移動"
+    },
+    {
+      "en": "Back to the site",
+      "ja": "Web サイトに戻る"
+    }
+  ],
+  "textes": [
+    {
+      "en": "Topogenia · IT brief",
+      "ja": "Topogenia · IT 部門向け資料"
+    },
+    {
+      "en": "For IT departments",
+      "ja": "IT 部門の方へ"
+    },
+    {
+      "en": "What Topogenia does on a Windows workstation, where data stays, what uses the network, and what makes it independent of its publisher.",
+      "ja": "Topogenia が Windows の PC 上で行うこと、データの保存場所、ネットワークを使う機能、発行元に依存しない理由を説明します。"
+    },
+    {
+      "en": "Topogenia is available in <b>Desktop mode</b> on 64-bit Windows (portable ZIP with no installation, or Microsoft Store package). <b>Server mode</b> (IIS, SQL Server, company Windows sign-in) is <b>planned for 2027, with version 4.0</b>.",
+      "ja": "Topogenia は、64 ビット版 Windows で <b>PC モード</b>として利用できます（インストール不要のポータブル版 ZIP、または Microsoft Store のパッケージ）。<b>サーバーモード</b>（IIS、SQL Server、社内の Windows サインイン）は、<b>2027 年にバージョン 4.0 で提供する予定</b>です。"
+    },
+    {
+      "en": "Contents",
+      "ja": "目次"
+    },
+    {
+      "en": "<a1>Network and security</a1>",
+      "ja": "<a1>ネットワークとセキュリティ</a1>"
+    },
+    {
+      "en": "<a1>Data on the workstation and file paths</a1>",
+      "ja": "<a1>PC 上のデータとファイルのパス</a1>"
+    },
+    {
+      "en": "<a1>Storage and shared-folder workflow</a1>",
+      "ja": "<a1>保存と共有フォルダーでの運用</a1>"
+    },
+    {
+      "en": "<a1>Versioning and milestones</a1>",
+      "ja": "<a1>バージョン管理とマイルストーン</a1>"
+    },
+    {
+      "en": "<a1>Getting started</a1>",
+      "ja": "<a1>使い始め</a1>"
+    },
+    {
+      "en": "<a1>Backups and recovery</a1>",
+      "ja": "<a1>バックアップと復元</a1>"
+    },
+    {
+      "en": "<a1>Signatures, integrity and deployment</a1>",
+      "ja": "<a1>署名、完全性、展開</a1>"
+    },
+    {
+      "en": "<a1>Longevity and independence</a1>",
+      "ja": "<a1>継続性と独立性</a1>"
+    },
+    {
+      "en": "Network and security",
+      "ja": "ネットワークとセキュリティ"
+    },
+    {
+      "en": "<b>The application makes no network calls on its own initiative</b>: no telemetry, no automatic update check, no licence server, and no online asset loading (fonts and icons are bundled).",
+      "ja": "<b>アプリケーションが自発的にネットワーク通信を行うことはありません</b>。テレメトリ、更新の自動確認、ライセンスサーバー、オンラインからのリソース読み込みはいずれもありません（フォントとアイコンは同梱しています）。"
+    },
+    {
+      "en": "<b>Loopback only (Desktop mode).</b> The executable listens on <code>127.0.0.1</code> over IPv4 only (never <code>0.0.0.0</code> or <code>::</code>; the same holds for <code>pocket-tts.exe</code> while a French or English local voice reads). No firewall rule is requested. Sign-in uses a one-time random 256-bit launch token exchanged for an <code>HttpOnly</code>, <code>SameSite=Strict</code> session cookie. On a shared host (Citrix, RDS), any connection opened by a process of another Windows account is closed without reply.",
+      "ja": "<b>ループバックのみ（PC モード）。</b>実行ファイルは IPv4 の <code>127.0.0.1</code> でのみ待ち受けます（<code>0.0.0.0</code> や <code>::</code> で待ち受けることはありません。フランス語または英語のローカル音声を読み上げる間の <code>pocket-tts.exe</code> も同様です）。ファイアウォールの規則は求めません。サインインには、256 ビットのランダムな使い捨ての起動トークンを使い、<code>HttpOnly</code>、<code>SameSite=Strict</code> のセッション Cookie と交換します。共有ホスト（Citrix、RDS）では、別の Windows アカウントのプロセスが開いた接続を、応答せずに閉じます。"
+    },
+    {
+      "en": "<b>Content Security Policy.</b> The interface keeps <code>connect-src 'self'</code>, with no inline scripts and no <code>eval</code>.",
+      "ja": "<b>コンテンツセキュリティポリシー。</b>画面は <code>connect-src 'self'</code> を維持し、インラインスクリプトも <code>eval</code> も使いません。"
+    },
+    {
+      "en": "<b>Two voice engines shipped, no system script.</b> The portable release and the Microsoft Store release ship under <code>voice\\</code> two external programs for the local voice, <code>pocket-tts.exe</code> (French and English) and <code>piper-plus-cli.exe</code> (Japanese) alongside four Microsoft Visual C++ runtime libraries in <code>voice\\engines</code>, plus two native libraries in <code>voice\\voicevox</code> (loaded only if an optional Japanese voice data pack is deposited). No engine or library is used unless its SHA-256 checksum matches the one written in the product code; <code>pocket-tts.exe</code> listens on <code>127.0.0.1</code> only. The server package carries no engine and no voice. The ZIP carries no script that drives the system (<code>.ps1</code>, <code>.bat</code>, <code>.cmd</code>, <code>.vbs</code>); no registry key, no Windows service, no scheduled task; nothing is unpacked into <code>%TEMP%</code>.",
+      "ja": "<b>音声エンジンを 2 つ同梱、システムスクリプトなし。</b>ポータブル版と Microsoft Store 版は、<code>voice\\</code> 配下にローカル音声用の外部プログラムを 2 つ同梱しています。<code>voice\\engines</code> 内の <code>pocket-tts.exe</code>（フランス語と英語）および <code>piper-plus-cli.exe</code>（日本語）と Microsoft Visual C++ ランタイムライブラリ 4 個、さらに <code>voice\\voicevox</code> 内のネイティブライブラリ 2 個（任意の日本語音声データパックを配置した場合にのみ読み込みます）です。いずれのエンジンやライブラリも、SHA-256 ハッシュ値が製品のコードに書かれた値と一致する場合にだけ使用します。<code>pocket-tts.exe</code> は <code>127.0.0.1</code> でのみ待ち受けます。サーバー用 ZIP には、エンジンも音声も含みません。ZIP には、システムを操作するスクリプト（<code>.ps1</code>、<code>.bat</code>、<code>.cmd</code>、<code>.vbs</code>）を含みません。レジストリキー、Windows サービス、スケジュールされたタスクは作成しません。<code>%TEMP%</code> には何も展開しません。"
+    },
+    {
+      "en": "<b>AI assistant (the only network exception of the application, off by default).</b> Without configuration (“None”), nothing leaves the workstation. If the facilitator (in Desktop mode, the workstation user) configures an online provider, the application sends the request directly to that single provider (without following HTTP redirects), only when the person asks and only for projects whose classification is allowed (by default, “Internal” only). With a model installed on the workstation (Ollama, LM Studio), exchanges stay on <code>127.0.0.1</code>. Any API key is stored encrypted on the workstation, for that Windows account only.",
+      "ja": "<b>AI アシスタント（アプリケーションで唯一のネットワーク通信の例外、既定では無効）。</b>未設定（「なし」）のままでは、何も PC の外に出ません。ファシリテーター（PC モードでは、その PC の利用者）がオンラインのプロバイダーを設定した場合、アプリケーションは、利用者が求めたときにだけ、機密区分が許可されているプロジェクト（既定では「社内限り」のみ）に限って、その一つのプロバイダーにリクエストを直接送信します（HTTP リダイレクトには従いません）。PC にインストールしたモデル（Ollama、LM Studio）を使う場合、やり取りは <code>127.0.0.1</code> の中にとどまります。API キーは、その Windows アカウント専用として、暗号化して PC に保存します。"
+    },
+    {
+      "en": "<b>Presentation online voices (optional, off by default).</b> Only voices read on the workstation are offered by default: those of Windows and, in Desktop mode on an <code>AVX2</code>-capable processor, the three local voices shipped with the product (French, English, Japanese), read by its two engines with nothing leaving the workstation. If the person presenting turns on an online voice after the question asked on first use, and only for a project whose classification is allowed, the browser sends the subtitle text to its maker (Microsoft for Edge, Google for Chrome). In Microsoft Edge, the <code>ConfigureOnlineTextToSpeech</code> group policy set to Disabled turns them off for all projects (Chrome has no equivalent policy).",
+      "ja": "<b>発表のオンライン音声（任意、既定では無効）。</b>既定では、この PC 上で読み上げる音声だけを選べます。Windows の音声と、<code>AVX2</code> 対応プロセッサー上の PC モードでは製品に同梱した 3 つのローカル音声（フランス語、英語、日本語）です。同梱の 2 つのエンジンが読み上げ、PC の外には何も送信しません。発表する人が、初回の利用時に表示される確認に答えたうえでオンライン音声を有効にした場合、機密区分が許可されているプロジェクトに限って、ブラウザーが字幕のテキストをブラウザーの提供元（Edge は Microsoft、Chrome は Google）に送信します。Microsoft Edge では、グループポリシー <code>ConfigureOnlineTextToSpeech</code> を「無効」に設定すると、すべてのプロジェクトでオンライン音声が無効になります（Chrome には同等のポリシーがありません）。"
+    },
+    {
+      "en": "<b>Website links (<code>SiteLinks</code>).</b> “Check for updates” and “Template gallery” open a page in the browser only when the user clicks; the application does not contact the internet. Setting <code>\"SiteLinks\": false</code> in <code>settings.json</code> hides all of these links.",
+      "ja": "<b>Web サイトへのリンク（<code>SiteLinks</code>）。</b>「更新プログラムを確認」と「テンプレートギャラリー」は、利用者がクリックしたときにだけ、ブラウザーでページを開きます。アプリケーションがインターネットに接続することはありません。<code>settings.json</code> で <code>\"SiteLinks\": false</code> を設定すると、これらのリンクがすべて非表示になります。"
+    },
+    {
+      "en": "Full details of what may leave the workstation are also listed in the <a1>app privacy policy</a1>.",
+      "ja": "PC の外に出る可能性があるものの詳細は、<a1>アプリのプライバシーポリシー</a1>にも記載しています。"
+    },
+    {
+      "en": "Data on the workstation and file paths",
+      "ja": "PC 上のデータとファイルのパス"
+    },
+    {
+      "en": "In Desktop mode, projects live in a <b>local SQLite database on a local disk</b> (<code>topogenia.db</code>, alongside its <code>-wal</code> and <code>-shm</code> files). Because SQLite needs a local disk for its locks and journal, opening a data file on a network share or in a synchronised folder (OneDrive, SharePoint) is refused at startup.",
+      "ja": "PC モードでは、プロジェクトは<b>ローカルディスク上のローカル SQLite データベース</b>（<code>topogenia.db</code> と、その <code>-wal</code> ファイル、<code>-shm</code> ファイル）に保存します。SQLite はロックとジャーナルのためにローカルディスクを必要とするため、ネットワーク共有や同期フォルダー（OneDrive、SharePoint）にあるデータファイルを開こうとすると、起動時に拒否します。"
+    },
+    {
+      "en": "<b>Location.</b> Portable release: writes only inside <code>%LOCALAPPDATA%\\Topogenia\\</code> (<code>data\\</code>, <code>backups\\</code>, <code>logs\\</code>, <code>keys\\</code>, <code>voice-cache\\</code>, plus optional <code>voices\\</code> and <code>settings.json</code>), under the NTFS permissions of the user's Windows profile. Microsoft Store release: the same items live inside the package's isolated data folder, which Windows removes on uninstall. The two editions share nothing.",
+      "ja": "<b>保存場所。</b>ポータブル版：ユーザーの Windows プロファイルの NTFS アクセス許可のもとで、<code>%LOCALAPPDATA%\\Topogenia\\</code> の中（<code>data\\</code>、<code>backups\\</code>、<code>logs\\</code>、<code>keys\\</code>、<code>voice-cache\\</code>、および任意の <code>voices\\</code> と <code>settings.json</code>）にのみ書き込みます。Microsoft Store 版：同じ項目を、パッケージの分離されたデータフォルダーに置きます。このフォルダーは、アンインストール時に Windows が削除します。二つの版が共有するものはありません。"
+    },
+    {
+      "en": "<b>Protection at rest.</b> The application does not encrypt the SQLite database itself: protection at rest relies on workstation disk encryption (BitLocker) and Windows profile NTFS permissions. ASP.NET Core data-protection keys (in <code>keys\\</code>) are protected with Windows DPAPI for the user account.",
+      "ja": "<b>保存データの保護。</b>アプリケーション自体は SQLite データベースを暗号化しません。保存データの保護は、PC のディスク暗号化（BitLocker）と、Windows プロファイルの NTFS アクセス許可に依存します。ASP.NET Core のデータ保護キー（<code>keys\\</code> 内）は、ユーザーアカウントの Windows DPAPI で保護します。"
+    },
+    {
+      "en": "<b>Logs without business content.</b> The daily technical log (<code>logs\\topogenia-YYYYMMDD.log</code>, kept 30 days) records only codes, route patterns and fault types: never business content, file paths or logins. An internal audit log records security-relevant events (project creation, import, export, classification change, members, trash), kept 365 days by default.",
+      "ja": "<b>業務内容を含まないログ。</b>日次の技術ログ（<code>logs\\topogenia-YYYYMMDD.log</code>、30 日間保持）には、コード、ルートのパターン、エラーの種類だけを記録します。業務内容、ファイルのパス、ログイン名は記録しません。内部の監査ログには、セキュリティに関わる操作（プロジェクトの作成、インポート、エクスポート、機密区分の変更、メンバー、ごみ箱）を記録し、既定で 365 日間保持します。"
+    },
+    {
+      "en": "<b>Controlled exports and imports.</b> Every project carries a classification (Internal, Confidential, Strictly confidential), printed on PDF, PNG and Excel exports. By default, every <code>.topogenia</code> package export is “without people” (neither member accounts nor authors). Every imported package is validated in full (size, entry count, paths, SHA-256 hashes, JSON schema and domain rules) before any database write.",
+      "ja": "<b>管理されたエクスポートとインポート。</b>すべてのプロジェクトに機密区分（社内限り、機密、極秘）があり、PDF、PNG、Excel のエクスポートに印字します。既定では、<code>.topogenia</code> パッケージのエクスポートはすべて「メンバーと作成者を含めない」設定です（メンバーのアカウントも作成者も含みません）。インポートするパッケージは、データベースに書き込む前に、すべての項目（サイズ、エントリ数、パス、SHA-256 ハッシュ値、JSON スキーマ、ドメインルール）を検証します。"
+    },
+    {
+      "en": "<b>Access to workstation paths.</b> Since 3.4, the host reads or writes a path given by a person in three cases: the exchange command line, the data file setting, and “Open the folder” of a document. Neither 3.5 nor 3.6 adds one: the shared file goes through the browser, and the local voice uses fixed folders only, <code>voice</code> in the folder of the app (read, never written), <code>voices</code> and <code>voice-cache</code> in the data folder of the account. Respectively, these three cases cover <code>--export</code> and <code>--import</code>, the <code>DataFile</code> setting in <code>settings.json</code>, and showing the folder in File Explorer in Desktop mode (on a user click, without ever opening the document).",
+      "ja": "<b>PC のパスへのアクセス。</b>3.4 以降、ホストは、利用者が指定したパスの読み取りまたは書き込みを、次の三つの場合に行っています。交換用のコマンドライン、データファイルの設定、文書の「フォルダーを開く」です。3.5 でも 3.6 でも追加したものはありません。共有ファイルはブラウザーを経由します。ローカル音声が使うのは決まったフォルダーだけです。アプリケーションのフォルダー内の <code>voice</code>（読み取りのみ）と、アカウントのデータフォルダー内の <code>voices</code> および <code>voice-cache</code> です。この三つは順に、<code>--export</code> と <code>--import</code>、<code>settings.json</code> の <code>DataFile</code> 設定、PC モードでのエクスプローラーによるフォルダーの表示（利用者のクリックで行い、文書そのものは開きません）に当たります。"
+    },
+    {
+      "en": "Storage and shared-folder workflow",
+      "ja": "保存と共有フォルダーでの運用"
+    },
+    {
+      "en": "The local SQLite database always stays on a local disk. In Desktop mode, the application relies on a <b><code>.topogenia</code> exchange file</b> stored in a <b>folder</b> (a mapped network drive, or a library synchronised in File Explorer by the workstation's sync client) to work in a file, as with an office document: open it from the shared folder, save it to the same place, without overwriting a colleague's work.",
+      "ja": "ローカルの SQLite データベースは、常にローカルディスクに置きます。PC モードでは、<b>フォルダー</b>（割り当てたネットワークドライブ、または PC の同期クライアントがエクスプローラーに同期するライブラリ）に置いた <b><code>.topogenia</code> 交換ファイル</b>を使って、オフィス文書と同じようにファイルで作業できます。共有フォルダーから開いて、同僚の作業を上書きせずに同じ場所へ保存できます。"
+    },
+    {
+      "en": "<b>Never any connection to SharePoint or Microsoft Graph.</b> Topogenia connects to no online service: it writes a local file through the browser, which the file server or sync client transports. Where synchronisation is not allowed on the workstation, the person downloads the file, works on it and uploads it back.",
+      "ja": "<b>SharePoint にも Microsoft Graph にも接続しません。</b>Topogenia はオンラインサービスに一切接続しません。ブラウザーを通じてローカルファイルを書き込み、その転送はファイルサーバーまたは同期クライアントが行います。PC で同期が許可されていない場合は、利用者がファイルをダウンロードし、作業してから、アップロードし直します。"
+    },
+    {
+      "en": "<b>No new path read or written by the host.</b> See <a1>Access to workstation paths</a1> above: the shared file goes through the browser. Only the link between the project and the chosen file handle (along with the content hash and structure version of the last exchange) is stored in the browser's local database (IndexedDB); the host never receives a path.",
+      "ja": "<b>ホストが新たに読み取りまたは書き込みを行うパスはありません。</b>上の「<a1>PC のパスへのアクセス</a1>」を参照してください。共有ファイルはブラウザーを経由します。ブラウザーのローカルデータベース（IndexedDB）に保存するのは、プロジェクトと、選択したファイルのハンドルとの関連付け（および、最後のやり取りの内容のハッシュ値と構造のバージョン）だけです。ホストがパスを受け取ることはありません。"
+    },
+    {
+      "en": "<b>Overwrite protection.</b> Before saving, the application re-reads the file's content hash: if it has changed since the last exchange, nothing is written and a conflict dialog offers to save under another name, reload the file version (after preview, with the local state kept in the trash for 30 days), or cancel. Near-simultaneous saves on two workstations are resolved by the sync client, which keeps a separate copy: nothing is lost.",
+      "ja": "<b>上書きの防止。</b>保存の前に、アプリケーションはファイルの内容のハッシュ値を読み直します。最後のやり取りの後に変わっていた場合は、何も書き込まず、競合のダイアログで、別の名前で保存する、ファイルの版を再読み込みする（プレビューの後で行い、ローカルの状態は 30 日間ごみ箱に残ります）、キャンセルする、のいずれかを選べます。二台の PC でほぼ同時に保存した場合は、同期クライアントが別のコピーを残して解決します。何も失われません。"
+    },
+    {
+      "en": "<b>Without people and preserved classification.</b> The shared file is exported “without people” (accounts and authors do not travel; the free-text “actor” field of a step sheet stays). When reloading a linked project, the stricter of the two classifications wins, never silently downgraded.",
+      "ja": "<b>人の情報を含めず、機密区分を維持。</b>共有ファイルは「メンバーと作成者を含めない」設定でエクスポートします（アカウントと作成者は含みません。ステップのシートの自由記入欄「担当」は残ります）。関連付けたプロジェクトを再読み込みするときは、二つの機密区分のうち厳しいほうを採用し、気付かないうちに区分が下がることはありません。"
+    },
+    {
+      "en": "<b>Browser without File System Access API.</b> In a browser that does not offer this API (such as Firefox), file linking is not offered: “Export” and “Replace from a package” remain available as before.",
+      "ja": "<b>File System Access API のないブラウザー。</b>この API を備えていないブラウザー（Firefox など）では、ファイルとの関連付けは使えません。「エクスポート」と「パッケージで置き換え…」は、これまでどおり使えます。"
+    },
+    {
+      "en": "Versioning and milestones",
+      "ja": "バージョン管理とマイルストーン"
+    },
+    {
+      "en": "In addition to undo history, validated versions of step sheets and the 30-day trash, the facilitator sets <b>named milestones</b> on a project (name, optional note, date, author, content hash).",
+      "ja": "元に戻す履歴、ステップのシートの確定済みの版、30 日間のごみ箱に加えて、ファシリテーターはプロジェクトに<b>名前付きマイルストーン</b>（名前、任意のメモ、日付、作成者、内容のハッシュ値）を設定できます。"
+    },
+    {
+      "en": "<b>Frozen snapshot inside the <code>.topogenia</code> package.</b> The frozen content of a milestone is exactly what a “without people” export writes at that moment. Milestones travel inside the <code>.topogenia</code> package (format 2.6; export offers an “include milestones” option, ticked by default, stating their count and that they hold past states) and are never sent to the AI assistant. Limits: 30 milestones per project and 100 MB of frozen content per project.",
+      "ja": "<b><code>.topogenia</code> パッケージ内の固定されたスナップショット。</b>マイルストーンで固定する内容は、その時点で「メンバーと作成者を含めない」エクスポートが書き出す内容と同じです。マイルストーンは <code>.topogenia</code> パッケージ（形式 2.6。エクスポートには「マイルストーンを含める」オプションがあり、既定でオンになっていて、件数と、過去の状態を含むことを示します）に入れて持ち運べます。AI アシスタントに送信することはありません。上限は、1 プロジェクトあたりマイルストーン 30 件、固定した内容 100 MB です。"
+    },
+    {
+      "en": "<b>Before-and-after comparison.</b> Any member can compare the current state with a milestone in a side-by-side “Before” and “After” view highlighting added, removed and changed elements along with indicator deltas recomputed under the same rules. The list of differences can also be included in the project PDF.",
+      "ja": "<b>前後の比較。</b>メンバーは誰でも、現在の状態とマイルストーンを、「前」と「後」を並べた表示で比較できます。追加、削除、変更された要素を強調し、同じルールで再計算した指標の差も示します。差分の一覧は、プロジェクトの PDF にも含められます。"
+    },
+    {
+      "en": "<b>Reopening without overwriting.</b> A milestone never overwrites the live project; it can be opened as a new project under a free code (reserved for an administrator).",
+      "ja": "<b>上書きなしの開き直し。</b>マイルストーンが作業中のプロジェクトを上書きすることはありません。空いているコードを付けて、新しいプロジェクトとして開けます（管理者のみ）。"
+    },
+    {
+      "en": "<b>Limits to know.</b> Content removed from a project remains in milestones taken before its removal; deleting a milestone does not immediately shrink the SQLite file on disk; a milestone reopened as a new project has only the person who opened it as author.",
+      "ja": "<b>知っておくべき制限。</b>プロジェクトから削除した内容は、削除より前に設定したマイルストーンに残ります。マイルストーンを削除しても、ディスク上の SQLite ファイルはすぐには小さくなりません。新しいプロジェクトとして開き直したマイルストーンの作成者は、それを開いた人だけになります。"
+    },
+    {
+      "en": "Getting started",
+      "ja": "使い始め"
+    },
+    {
+      "en": "At first launch, a <b>fully offline guided tour</b> (six to eight callouts covering the home screen, the map, adding a step, the step sheet, the assistant, presenting and exporting) walks through the application. It can be skipped at any time and replayed from the Help menu. Its only stored state (“already seen”) is a flag in the person’s profile, kept in the data file on the workstation: nothing is stored in the browser.",
+      "ja": "初回起動時に、<b>完全にオフラインのガイドツアー</b>（ホーム、マップ、ステップの追加、ステップのシート、アシスタント、発表、エクスポートを扱う 6 から 8 個の吹き出し）がアプリケーションを案内します。いつでもスキップでき、「ヘルプ」メニューからもう一度開始できます。保存する状態は「表示済み」の一つだけで、利用者のプロファイルのフラグとして PC 上のデータファイルに保存され、この状態がブラウザーに保存されることはありません。"
+    },
+    {
+      "en": "A sample project is offered on the home screen until a project exists, and the <a1>template gallery</a1> provides generic plain-text starting maps to adapt.",
+      "ja": "プロジェクトが一つもない間は、ホームでサンプルプロジェクトを作成できます。<a1>テンプレートギャラリー</a1>では、出発点として調整して使える、汎用的なプレーンテキストのマップを提供しています。"
+    },
+    {
+      "en": "Backups and recovery",
+      "ja": "バックアップと復元"
+    },
+    {
+      "en": "<b>Automatic daily backups.</b> At the first launch of the day (UTC day), the application creates a copy made with SQLite's backup API, on the local disk, inside <code>%LOCALAPPDATA%\\Topogenia\\backups\\</code> (one rotating file per day of the week, 7 files kept). Each copy is checked (<code>integrity_check</code> and <code>foreign_key_check</code>) before replacing the previous one.",
+      "ja": "<b>毎日の自動バックアップ。</b>その日（UTC の日付）の最初の起動時に、アプリケーションは SQLite のバックアップ API でコピーを作成し、ローカルディスクの <code>%LOCALAPPDATA%\\Topogenia\\backups\\</code> に保存します（曜日ごとに 1 ファイルを使い回し、7 ファイルを保持します）。各コピーは、前のコピーを置き換える前に検査します（<code>integrity_check</code> と <code>foreign_key_check</code>）。"
+    },
+    {
+      "en": "<b>Mandatory backup before schema updates.</b> Before any database migration during a version upgrade, a safety backup (<code>topogenia_before_…</code>, at most 2 kept, up to 30 days) is written and verified. If this backup fails, startup stops without migrating the data file.",
+      "ja": "<b>スキーマ更新前の必須バックアップ。</b>バージョンアップに伴うデータベースの移行の前に、必ず安全のためのバックアップ（<code>topogenia_before_…</code>、最大 2 件、最長 30 日間保持）を書き込み、検証します。このバックアップに失敗した場合は、データファイルを移行せずに起動を中止します。"
+    },
+    {
+      "en": "<b>Guided recovery.</b> When startup refuses the data file for a reason a backup can fix, guided recovery is offered; the refused file and its journal are renamed and kept alongside it for analysis, without being deleted.",
+      "ja": "<b>案内付きの復元。</b>バックアップで解決できる理由で起動時にデータファイルが拒否された場合は、案内付きの復元を提示します。拒否されたファイルとそのジャーナルは、名前を変えて同じ場所に残し、分析できるようにします。削除はしません。"
+    },
+    {
+      "en": "<b>Independent per-project archiving.</b> Each project can be exported as a <code>.topogenia</code> package from the interface or via the command line (<code>Topogenia.exe --export</code>) to fit into company backup or archive storage. Permanently purging a project removes its traces from the data file and from any backup taken afterwards.",
+      "ja": "<b>プロジェクト単位の独立したアーカイブ。</b>各プロジェクトは、画面から、またはコマンドライン（<code>Topogenia.exe --export</code>）で <code>.topogenia</code> パッケージとしてエクスポートでき、社内のバックアップやアーカイブの保管先に組み込めます。プロジェクトを完全に削除すると、その痕跡はデータファイルからも、以後に作成するバックアップからも消えます。"
+    },
+    {
+      "en": "Signatures, integrity and deployment",
+      "ja": "署名、完全性、展開"
+    },
+    {
+      "en": "<b>Two distributions (64-bit Windows).</b> The <b>portable release</b> is a ZIP archive containing an uncompressed self-contained .NET executable (assemblies are neither unpacked in memory nor extracted into <code>%TEMP%</code>) and the <code>voice\\</code> folder of the local voice, with no installer and no scripts. The <b>Microsoft Store release</b> is a signed MSIX package installed and updated by the Store.",
+      "ja": "<b>二つの配布形態（64 ビット版 Windows）。</b><b>ポータブル版</b>は、圧縮していない自己完結型の .NET 実行ファイル（アセンブリをメモリ内に展開することも、<code>%TEMP%</code> に抽出することもありません）とローカル音声の <code>voice\\</code> フォルダーを収めた ZIP アーカイブです。インストーラーもスクリプトも含みません。<b>Microsoft Store 版</b>は、Store がインストールして更新する、署名付きの MSIX パッケージです。"
+    },
+    {
+      "en": "<b>Authenticode signing and SmartScreen.</b> The Microsoft Store package is signed by the Store. The executable and ZIP of the portable release <b>are not signed</b> (no commercial certificate). When downloaded from the internet, a new portable version may trigger a SmartScreen warning. A company that wants a publisher rule can sign <code>Topogenia.exe</code> with its own internal certificate (without re-signing the files under <code>voice\\</code>, whose original SHA-256 checksum is verified before any launch).",
+      "ja": "<b>Authenticode 署名と SmartScreen。</b>Microsoft Store のパッケージは Store が署名します。ポータブル版の実行ファイルと ZIP には<b>署名がありません</b>（商用の証明書がないためです）。インターネットからダウンロードした場合、新しいポータブル版では SmartScreen の警告が表示されることがあります。証明書（発行元）に基づく実行許可規則を使いたい企業は、社内の証明書で <code>Topogenia.exe</code> に署名できます（<code>voice\\</code> 内のファイルは起動前に元の SHA-256 ハッシュ値を検証するため、再署名しないでください）。"
+    },
+    {
+      "en": "<b>SHA-256 checksums and SBOM.</b> The SHA-256 checksum of the portable ZIP is published on the <a1>versions page</a1>; the release build also produces a per-file SHA-256 list (<code>.files.sha256</code>) for hash-based allowlisting, along with a CycloneDX 1.5 SBOM (<code>sbom.cdx.json</code>) and third-party licence texts (<code>licenses\\</code>). A SHA-256 checksum checks that the received file is intact; published on the same site as the file, it detects tampering in transit but does not prove publisher identity.",
+      "ja": "<b>SHA-256 ハッシュ値と SBOM。</b>ポータブル版 ZIP の SHA-256 ハッシュ値は、<a1>バージョンのページ</a1>で公開しています。リリースのビルドでは、ハッシュ値による許可リストのためのファイルごとの SHA-256 一覧（<code>.files.sha256</code>）、CycloneDX 1.5 の SBOM（<code>sbom.cdx.json</code>）、第三者のライセンス文（<code>licenses\\</code>）も生成します。SHA-256 ハッシュ値は、受け取ったファイルが破損していないことを確認するものです。転送中の改ざんは検出できますが、ファイルと同じサイトで公開しているため、発行元の身元を証明するものではありません。"
+    },
+    {
+      "en": "<b>Antivirus and EDR.</b> No folder exclusion is requested. System behaviours to know: the main <code>Topogenia.exe</code> process opens the default browser on <code>http://127.0.0.1:&lt;port&gt;</code> and, when local voice is used, spawns with no window and no shell <code>voice\\engines\\pocket-tts.exe</code> (kept on <code>127.0.0.1:&lt;port&gt;</code> while active, stopped after idle) or <code>voice\\engines\\piper-plus-cli.exe</code> (standard output only), bound to a Windows Job object that terminates them with the host (or loads <code>voice\\voicevox\\voicevox_core.dll</code> and <code>voicevox_onnxruntime.dll</code> in-process if the optional data pack is deposited); on each incoming local connection, reading the Windows TCP table (<code>GetExtendedTcpTable</code>) and querying the client process owner with minimal rights (<code>PROCESS_QUERY_LIMITED_INFORMATION</code>, <code>TOKEN_QUERY</code>, without access to its memory); on “Open the folder” of a document, a direct <code>ShellExecuteExW</code> call with the <code>explore</code> verb, with no named program or arguments.",
+      "ja": "<b>ウイルス対策と EDR。</b>フォルダーの除外は求めません。知っておくべきシステム上の動作は次のとおりです。メインの <code>Topogenia.exe</code> プロセスが既定のブラウザーで <code>http://127.0.0.1:&lt;port&gt;</code> を開き、ローカル音声を使うときにはウィンドウもシェルも使わずに <code>voice\\engines\\pocket-tts.exe</code>（利用中は <code>127.0.0.1:&lt;port&gt;</code> で待機し、アイドル後に終了）または <code>voice\\engines\\piper-plus-cli.exe</code>（標準出力のみ）を起動し、ホストの終了時に一緒に終了させる Windows ジョブオブジェクトに結び付けます（任意の日本語データパックを配置した場合は、<code>voice\\voicevox\\voicevox_core.dll</code> と <code>voicevox_onnxruntime.dll</code> をプロセス内に読み込みます）。ローカルの着信接続のたびに、Windows の TCP テーブルを読み取り（<code>GetExtendedTcpTable</code>）、接続元プロセスの所有者を最小限の権限で照会します（<code>PROCESS_QUERY_LIMITED_INFORMATION</code>、<code>TOKEN_QUERY</code>。そのメモリにはアクセスしません）。文書の「フォルダーを開く」では、<code>ShellExecuteExW</code> を <code>explore</code> 動詞で直接呼び出し、プログラム名も引数も指定しません。"
+    },
+    {
+      "en": "<b>Tracking releases without polling from workstations.</b> The <a1>versions page</a1> and its <a2>Atom feed</a2> let IT follow new releases in a feed reader without running anything on workstations.",
+      "ja": "<b>PC からの問い合わせなしでリリースを追跡。</b><a1>バージョンのページ</a1>とその <a2>Atom フィード</a2>により、IT 部門は、PC で何も実行せずに、フィードリーダーで新しいリリースを追跡できます。"
+    },
+    {
+      "en": "Longevity and independence",
+      "ja": "継続性と独立性"
+    },
+    {
+      "en": "<b>The application is self-sufficient.</b> The portable version runs without installation, without an account, without a subscription, without a licence server and without depending on any online service. It needs neither the website nor the publisher to run: a copy kept by the company starts without contacting anything.",
+      "ja": "<b>アプリケーションは単体で動作します。</b>ポータブル版は、インストールも、アカウントも、サブスクリプションも、ライセンスサーバーも必要とせず、オンラインサービスにも依存しません。動作には Web サイトも発行元も必要ありません。社内で保管したコピーは、どこにも接続せずに起動します。"
+    },
+    {
+      "en": "<b>Public, readable formats.</b> Your data is never locked into an opaque format: <code>.pmap</code> (map and details in readable JSON text, published schema), <code>.topogenia</code> (complete project package as a ZIP archive of JSON files, published schema), <code>.pmaps</code> (template collection in JSON, published schema), plus exports to A3 PDF, PNG, SVG, Excel (<code>.xlsx</code>), Markdown (Mermaid) and BPMN 2.0 (<code>.bpmn</code>). Version 3.5 continues to open any file written by 3.6 that does not use features introduced in 3.6.",
+      "ja": "<b>公開された、読める形式。</b>データが不透明な形式に閉じ込められることはありません。<code>.pmap</code>（マップと詳細を収めた、読める JSON テキスト。スキーマを公開）、<code>.topogenia</code>（プロジェクト全体のパッケージ。JSON ファイルの ZIP アーカイブ。スキーマを公開）、<code>.pmaps</code>（JSON のテンプレートコレクション。スキーマを公開）に加えて、PDF A3、PNG、SVG、Excel（<code>.xlsx</code>）、Markdown（Mermaid）、BPMN 2.0（<code>.bpmn</code>）へのエクスポートがあります。バージョン 3.5 は、3.6 で追加された機能を使っていないかぎり、3.6 で書き込んだファイルを引き続き開けます。"
+    },
+    {
+      "en": "<b>Source code and licence.</b> The interface, host, persistence, exchange formats and assistant are published under the Apache-2.0 licence on <a1>GitHub</a1>. The domain core (<code>Topogenia.Domain</code>) is under a proprietary licence and <b>is not published as source code</b>; there is neither source-code escrow nor a publication clause. Published releases of the executable are free to use, including for companies.",
+      "ja": "<b>ソースコードとライセンス。</b>画面、ホスト、永続化、交換形式、アシスタントは、Apache-2.0 ライセンスで <a1>GitHub</a1> に公開しています。ドメインのコア（<code>Topogenia.Domain</code>）は独自ライセンスで、<b>ソースコードとしては公開していません</b>。ソースコードのエスクローも、公開に関する条項もありません。公開している実行ファイルのバージョンは、企業での利用を含め、無料で自由に使えます。"
+    },
+    {
+      "en": "<a1>See versions and checksums</a1> <a2>App privacy policy</a2>",
+      "ja": "<a1>バージョンとハッシュ値を見る</a1> <a2>アプリのプライバシーポリシー</a2>"
+    },
+    {
+      "en": "© 2026 {auteur} · <a1>About</a1> · <a2>Legal notice</a2> · <a3>App privacy policy</a3> · <a4>Templates</a4> · <a5>Versions</a5> · <a6>{courriel}</a6>",
+      "ja": "© 2026 {auteur} · <a1>Topogenia について</a1> · <a2>法的情報</a2> · <a3>アプリのプライバシーポリシー</a3> · <a4>テンプレート</a4> · <a5>バージョン</a5> · <a6>{courriel}</a6>"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+034abf2ccf6cd5ddf9d2d6cbfd692fe31f1d37289baab83f3908db6d74720ef9  human-resources.ja.pmaps
+5e6317c18e3217a2179e5a10a8c5d27fc9986d510f20076df5d731b3e8e5384a  recruitment-need-to-hire.ja.pmap

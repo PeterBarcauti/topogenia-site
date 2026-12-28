@@ -33,6 +33,14 @@
     <lastmod>2026-12-04</lastmod>
   </url>
   <url>
+    <loc>https://topogenia.com/version-3-6/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://topogenia.com/en/version-3-6/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
     <loc>https://topogenia.com/mentions-legales.html</loc>
     <lastmod>2026-12-04</lastmod>
   </url>
@@ -41,10 +49,29 @@
     <lastmod>2026-12-04</lastmod>
   </url>
   <url>
+    <loc>https://topogenia.com/ja/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://topogenia.com/ja/about/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://topogenia.com/ja/it-departments/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://topogenia.com/ja/version-3-6/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
     <loc>https://topogenia.com/modeles/</loc>
   </url>
   <url>
     <loc>https://topogenia.com/en/templates/</loc>
+  </url>
+  <url>
+    <loc>https://topogenia.com/ja/templates/</loc>
   </url>
   <url>
     <loc>https://topogenia.com/modeles/achats/</loc>
@@ -143,11 +170,33 @@
     <loc>https://topogenia.com/en/templates/investments/</loc>
   </url>
   <url>
+    <loc>https://topogenia.com/ja/templates/purchasing/</loc>
+  </url>
+  <url>
+    <loc>https://topogenia.com/ja/templates/finance/</loc>
+  </url>
+  <url>
+    <loc>https://topogenia.com/ja/templates/sales/</loc>
+  </url>
+  <url>
+    <loc>https://topogenia.com/ja/templates/quality/</loc>
+  </url>
+  <url>
+    <loc>https://topogenia.com/ja/templates/customer-service/</loc>
+  </url>
+  <url>
+    <loc>https://topogenia.com/ja/templates/human-resources/</loc>
+  </url>
+  <url>
     <loc>https://topogenia.com/versions/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://topogenia.com/en/versions/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://topogenia.com/ja/versions/</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
 </urlset>

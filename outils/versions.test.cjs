@@ -334,6 +334,38 @@ test('the_list_starts_at_3_4_0_and_its_dates_are_days', () => {
   assert.throws(() => built(change((d) => { d.versions[0].extra = 1; })), /extra/);
 });
 
+test('a_version_may_name_the_page_that_presents_it_and_the_history_links_it', () => {
+  // The key is optional: a list without it builds, and no entry then carries a link of its own
+  const more = (html) => [...html.matchAll(/<\/p>\n {10}<p><a href="([^"]*)">([^<]*)<\/a><\/p>\n {10}<ul class="versions-files">/g)].map((m) => [m[1], m[2]]);
+  const without = built();
+  for (const name of PAGES) assert.deepEqual(more(without[name]), [], `${name}: no page named, no link`);
+  // Named on one version, the link is written in that entry alone, under its note, from the home address of the language
+  const d = data();
+  d.versions[1].page = 'version-3-5/';
+  const withPage = built(d);
+  assert.deepEqual(more(withPage['versions/index.html']), [['/version-3-5/', 'Présentation de cette version']]);
+  assert.deepEqual(more(withPage['en/versions/index.html']), [['/en/version-3-5/', 'What’s in this release']]);
+  const item = (html, version) => html.split(`<li id="version-${version}">`)[1].split('        </li>')[0];
+  assert.ok(item(withPage['versions/index.html'], '3.5.0').includes('href="/version-3-5/"') && !item(withPage['versions/index.html'], '3.4.0').includes('version-3-5/'));
+  for (const name of FEEDS) assert.equal(withPage[name], without[name], `${name}: the feed does not change`);
+  // The key is a folder of the site and nothing else; any other key is still refused
+  const change = (fn) => { const x = data(); fn(x.versions[1]); return x; };
+  for (const bad of ['', 'version-3-5', '/version-3-5/', '../x/', 'https://example.org/', 'a/b/', 'Version-3-5/', 'a"b/', 36, null, ['version-3-5/']]) {
+    assert.throws(() => built(change((v) => { v.page = bad; })), /page attendue/, JSON.stringify(bad));
+  }
+  assert.throws(() => built(change((v) => { v.pages = 'version-3-5/'; })), /propriété inconnue « pages »/);
+  // The data of the site: 3.6.0 alone names its page, and each of the three languages links it once
+  const real = JSON.parse(fs.readFileSync(path.join(__dirname, 'versions.json'), 'utf8'));
+  for (const v of real.versions) assert.equal(v.page, v.version === '3.6.0' ? 'version-3-6/' : undefined, `version ${v.version}`);
+  const files = versions.build({ site, data: real, draft: true });
+  assert.deepEqual(more(files['versions/index.html']), [['/version-3-6/', 'Présentation de cette version']]);
+  assert.deepEqual(more(files['en/versions/index.html']), [['/en/version-3-6/', 'What’s in this release']]);
+  assert.deepEqual(more(files['ja/versions/index.html']), [['/ja/version-3-6/', 'このバージョンの紹介']]);
+  for (const name of ['versions/index.html', 'en/versions/index.html', 'ja/versions/index.html']) {
+    assert.ok(item(files[name], '3.6.0').includes('version-3-6/"'), `${name}: the link is in the entry of 3.6.0`);
+  }
+});
+
 test('the_sitemap_keeps_its_other_entries', () => {
   const dir = fixtureSite();
   const before = fs.readFileSync(path.join(dir, 'sitemap.xml'), 'utf8');
@@ -409,7 +441,7 @@ function siteFiles(dir = site, out = []) {
 
 // The versions pages and their feeds are the history: each version there keeps its own files, so they may point to an
 // earlier release, but only to one that versions.json lists. Everywhere else, only the latest release.
-const HISTORY = ['versions/index.html', 'versions/feed.xml', 'en/versions/index.html', 'en/versions/feed.xml'].map((p) => path.join(site, ...p.split('/')));
+const HISTORY = ['versions/index.html', 'versions/feed.xml', 'en/versions/index.html', 'en/versions/feed.xml', 'ja/versions/index.html', 'ja/versions/feed.xml'].map((p) => path.join(site, ...p.split('/')));
 
 test('no_link_of_the_site_points_to_a_release_other_than_the_latest_outside_the_history', () => {
   const real = JSON.parse(fs.readFileSync(path.join(__dirname, 'versions.json'), 'utf8'));
@@ -469,4 +501,68 @@ test('a_version_without_a_server_zip_offers_none_and_says_so', () => {
   assert.deepEqual(page.verdict('#v=9.0.0', list).downloads, []);
   assert.deepEqual(page.verdict('', list).downloads.map((f) => f.dist), ['portable']);
   assert.throws(() => built((() => { const x = data(); delete x.versions[1].portable; return x; })()), /portable/);
+});
+
+// ---------- a partial language (decision 150): its versions page and its feed ----------
+
+test('the_japanese_versions_page_and_feed_are_built_from_the_table_of_the_language', () => {
+  const real = JSON.parse(fs.readFileSync(path.join(__dirname, 'versions.json'), 'utf8'));
+  const langs = versions.langsOf(site);
+  assert.deepEqual(Object.keys(langs), ['fr', 'en', 'ja'], 'the complete languages then the partial ones, in the order of their buttons');
+  const files = versions.build({ site, data: real, draft: false });
+  for (const name of ['ja/versions/index.html', 'ja/versions/feed.xml']) {
+    assert.ok(files[name], name);
+    assert.equal(fs.readFileSync(path.join(site, ...name.split('/')), 'utf8'), files[name], `${name} : relancer node outils/versions.cjs`);
+  }
+  const html = files['ja/versions/index.html'];
+  const table = JSON.parse(fs.readFileSync(path.join(__dirname, 'textes', 'ja', 'versions.json'), 'utf8'));
+  assert.ok(html.includes('<html lang="ja">') && html.includes('<link rel="canonical" href="https://topogenia.com/ja/versions/">'));
+  assert.ok(html.includes(`<h1>${table.title}</h1>`) && html.includes(`<title>${table.head}</title>`));
+  for (const code of ['fr', 'en', 'ja', 'x-default']) assert.equal(html.split(`<link rel="alternate" hreflang="${code}" `).length, 2, `hreflang ${code} once`);
+  assert.ok(html.includes('<link rel="alternate" hreflang="x-default" href="https://topogenia.com/en/versions/">'));
+  // A day is written as the language writes it, from the pattern of its table
+  const latest = versions.check(real, { draft: true })[0];
+  const [y, m, d] = latest.date.split('-').map(Number);
+  assert.ok(html.includes(table.dayPattern.replace('{y}', y).replace('{m}', m).replace('{d}', d)), 'the day of the latest version');
+  // A version with its own Japanese note shows it alone; a version without one shows the English note, marked as English for a reader and for a screen reader
+  const mark = JSON.parse(fs.readFileSync(path.join(__dirname, 'textes', 'ja', 'site.json'), 'utf8')).englishMark;
+  const escNote = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const inEnglish = real.versions.filter((v) => v.notes.ja === undefined);
+  assert.ok(inEnglish.length > 0 && inEnglish.length < real.versions.length, 'the data hold both cases');
+  assert.equal(html.split(`</span>${mark}</p>`).length - 1, inEnglish.length, 'each note in English says so');
+  assert.equal(html.split('<p><span lang="en">').length - 1, inEnglish.length);
+  for (const v of real.versions) {
+    if (v.notes.ja === undefined) {
+      assert.ok(html.includes(`<p><span lang="en">${escNote(v.notes.en)}</span>${mark}</p>`), `${v.version}: English note, marked`);
+    } else {
+      assert.ok(html.includes(`<p>${escNote(v.notes.ja)}</p>`), `${v.version}: Japanese note on the page`);
+      assert.ok(!html.includes(escNote(v.notes.en)), `${v.version}: no English note on the page`);
+    }
+  }
+  assert.ok(html.includes('/confidentialite.html?lang=ja') && html.includes('/mentions-legales.html?lang=ja') && html.includes('href="/ja/templates/"'));
+  assert.ok(html.includes('class="foot-copy foot-translation"'), 'the line that says how the page was translated');
+  assert.ok(!files['versions/index.html'].includes('foot-translation') && !files['en/versions/index.html'].includes('foot-translation'));
+  const feed = files['ja/versions/feed.xml'];
+  assert.ok(feed.includes('xml:lang="ja"') && feed.includes(`<title>${table.feedTitle}</title>`) && feed.includes('<id>https://topogenia.com/ja/versions/</id>'));
+  assert.equal(feed.split('<entry>').length - 1, real.versions.length);
+  for (const v of real.versions) {
+    const shown = v.notes.ja === undefined ? `${v.notes.en}${mark}` : v.notes.ja;
+    assert.ok(feed.includes(`<summary>${escNote(shown)}</summary>`), `${v.version}: the note of the feed`);
+  }
+  // The data the page gives to its script are in Japanese, with every text the script writes
+  const data = JSON.parse(/<script type="application\/json" id="versions-data">([\s\S]*?)<\/script>/.exec(html)[1]);
+  const english = JSON.parse(/<script type="application\/json" id="versions-data">([\s\S]*?)<\/script>/.exec(files['en/versions/index.html'])[1]);
+  assert.deepEqual(Object.keys(data.texts).sort(), Object.keys(english.texts).sort());
+  for (const [key, text] of Object.entries(data.texts)) assert.ok(/[\u3040-\u30FF\u4E00-\u9FFF]/.test(text), `${key}: ${text}`);
+  // The sitemap names the page once
+  assert.equal(files['sitemap.xml'].split('<loc>https://topogenia.com/ja/versions/</loc>').length, 2);
+});
+
+test('the_pages_of_french_and_english_do_not_depend_on_the_partial_languages', () => {
+  // A site without the table of a partial language builds the two complete languages, the same as with it
+  const dir = fixtureSite();
+  const two = versions.build({ site: dir, data: data(), draft: false });
+  assert.deepEqual(Object.keys(versions.langsOf(dir)), ['fr', 'en']);
+  assert.ok(!Object.keys(two).some((name) => name.startsWith('ja/')));
+  for (const name of PAGES) assert.ok(!two[name].includes('hreflang="ja"') && !two[name].includes('>JA<'), `${name}: no button to a language the site does not serve`);
 });

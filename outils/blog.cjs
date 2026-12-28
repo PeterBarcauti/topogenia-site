@@ -365,20 +365,24 @@ ${items}
 `;
 }
 
-/** The lines of llms.txt: the site, the articles of the blog, then the links of outils/llms-liens.json (gallery, versions), each written once. */
+/**
+ * The lines of llms.txt: the site, the articles of the blog, then the links of outils/llms-liens.json, each written once.
+ * That file holds one entry per language of the site, in their order: the line of its home page (`site`), the line of its
+ * page about the author (`apropos`), then its section (`titre`, `liens`). A line is a title, an address and a description
+ * kept apart: the ": " between them is written here, and {auteur} in a description is the name of the author.
+ */
 function llms(byLang, links = {}) {
-  const extra = (lang) => (!links[lang] || links[lang].liens.length === 0 ? '' : `\n## ${links[lang].titre}\n\n${links[lang].liens.map((l) => `- [${l.titre}](${l.url}): ${l.description}`).join('\n')}\n`);
-  const section = (lang, title) => (byLang[lang].length === 0 ? '' : `\n## ${title}\n\n${byLang[lang].map((a) => `- [${a.title}](${ORIGIN}${a.url}): ${a.description}`).join('\n')}\n`);
+  const line = (l) => `- [${l.titre}](${l.url}): ${l.description.split('{auteur}').join(AUTHOR)}`;
+  const langs = Object.keys(links);
+  const lines = (key) => langs.filter((lang) => links[lang][key]).map((lang) => `${line(links[lang][key])}\n`).join('');
+  const extra = (lang) => (!links[lang].liens || links[lang].liens.length === 0 ? '' : `\n## ${links[lang].titre}\n\n${links[lang].liens.map(line).join('\n')}\n`);
+  const section = (lang, title) => (!byLang[lang] || byLang[lang].length === 0 ? '' : `\n## ${title}\n\n${byLang[lang].map((a) => `- [${a.title}](${ORIGIN}${a.url}): ${a.description}`).join('\n')}\n`);
   return `# Topogenia
 
 > Topogenia cartographie les processus de travail en carte à couloirs (un couloir par acteur) et montre où un dossier perd son temps, à la manière d'un Makigami : relais, travail sans valeur, ruptures de support. Application Windows gratuite, y compris en entreprise, sans compte ; les données restent sur l'ordinateur ; un assistant IA facultatif, en copier-coller avec l'IA de son choix, avec un modèle installé sur l'ordinateur (Ollama, LM Studio) ou avec son propre compte chez un fournisseur (Anthropic, OpenAI, Google, Mistral AI, AWS Bedrock et d'autres). Auteur : ${AUTHOR}.
 
-- [Site, en français](${ORIGIN}/): présentation et téléchargement
-- [Site, in English](${ORIGIN}/en/): presentation and download
-- [Code source](https://github.com/PeterBarcauti/topogenia): Apache-2.0, à l'exception du cœur
-- [Qui est derrière Topogenia ?](${ORIGIN}/a-propos/): l'auteur, l'éditeur et le propriétaire de Topogenia : ${AUTHOR}
-- [Who is behind Topogenia?](${ORIGIN}/en/about/): the author, publisher and owner of Topogenia: ${AUTHOR}
-${section('fr', 'Blog, en français')}${section('en', 'Blog, in English')}${extra('fr')}${extra('en')}`;
+${lines('site')}- [Code source](https://github.com/PeterBarcauti/topogenia): Apache-2.0, à l'exception du cœur
+${lines('apropos')}${section('fr', 'Blog, en français')}${section('en', 'Blog, in English')}${langs.map(extra).join('')}`;
 }
 
 function sitemap(byLang) {

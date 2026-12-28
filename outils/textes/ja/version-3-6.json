@@ -1,0 +1,101 @@
+{
+  "page": "en/version-3-6/index.html",
+  "meta": {
+    "title": {
+      "en": "Topogenia 3.6: the story comes to life and stays confidential",
+      "ja": "Topogenia 3.6：機密を守ったまま、業務の流れを語れる形に"
+    },
+    "description": {
+      "en": "Topogenia 3.6: workshop notes, project translation and Japanese interface, offline local voices, and project creation from whiteboard photos.",
+      "ja": "Topogenia 3.6 では、ワークショップのメモ、プロジェクトの翻訳、画面とマニュアルの日本語対応、オフラインで発表を読み上げるローカル音声、ホワイトボードの写真からのプロジェクト作成が加わりました。"
+    },
+    "og:title": {
+      "en": "Topogenia 3.6: the story comes to life and stays confidential",
+      "ja": "Topogenia 3.6：機密を守ったまま、業務の流れを語れる形に"
+    },
+    "og:description": {
+      "en": "Topogenia 3.6: workshop notes, project translation and Japanese interface, offline local voices, and project creation from whiteboard photos.",
+      "ja": "Topogenia 3.6 では、ワークショップのメモ、プロジェクトの翻訳、画面とマニュアルの日本語対応、オフラインで発表を読み上げるローカル音声、ホワイトボードの写真からのプロジェクト作成が加わりました。"
+    }
+  },
+  "libelles": [
+    {
+      "en": "Skip to content",
+      "ja": "本文へ移動"
+    },
+    {
+      "en": "Back to the site",
+      "ja": "Web サイトに戻る"
+    }
+  ],
+  "textes": [
+    {
+      "en": "Topogenia 3.6: the story comes to life and stays confidential",
+      "ja": "Topogenia 3.6：機密を守ったまま、業務の流れを語れる形に"
+    },
+    {
+      "en": "Mapping an administrative process, documenting a business application, or simply making the habits of a team clear: the need is always the same. Make the work readable, so that it can be improved together.",
+      "ja": "事務手続きの流れを図にするときも、業務アプリケーションを文書にまとめるときも、部署のやり方を整理するときも、目指すところはいつも同じです。業務の流れを見える化して、みんなで改善していくことです。"
+    },
+    {
+      "en": "Topogenia 3.6 enriches that story with four new features. What matters most does not change: your data stays with you.",
+      "ja": "Topogenia 3.6 では、この取り組みを支える 4 つの新機能が加わりました。いちばん大切なことは変わりません。データはお手元にとどまります。"
+    },
+    {
+      "en": "<b>Keeping the memory of workshops.</b> In a meeting, someone makes a useful remark, and ten minutes later nobody remembers which step it was about. Now you pin your notes directly to the step or arrow concerned, and they stay there. A doubt to clear up? Mark it <b>To check</b>. A scribbled sketch says more than a long speech? Attach its photo to the map. Notes travel with your exports (unless you hide them); <b>To check</b> marks stay internal and are never printed.",
+      "ja": "<b>ワークショップの記憶を残す。</b>会議の場で有益な指摘が出ても、10 分後にはどのステップの話だったか誰も思い出せないことがあります。これからは、該当するステップや矢印にメモを直接貼り付けて残しておけます。確認したい点には「要確認」を付け、長い説明より手描きの略図のほうが伝わるときは、その写真をマップに添付できます。メモはエクスポートにも含まれます（非表示にした場合を除く）。一方、「要確認」のマークは内部用にとどまり、印刷されることはありません。"
+    },
+    {
+      "en": "<b>Sharing the same story, in each person's language.</b> When a project moves between departments or subsidiaries, language should not get in the way of understanding. Sheets, notes and documents can be translated, and the project is displayed and exported in the language you choose. If you edit an original text after translating it by hand, nothing is lost: the translation stays in place and is marked <b>To review</b>. With this release, Japanese joins the interface and the manual. A deliberate nod: continuous improvement grew up in Japanese factories, and we still speak of it in their words (<em>kaizen</em>, <em>gemba</em>, <em>muda</em>).",
+      "ja": "<b>同じ業務を、それぞれの言語で共有する。</b>プロジェクトが部署や拠点の間を行き来するとき、言語が理解の妨げになってはいけません。シート、メモ、文書を翻訳でき、プロジェクトは選んだ言語で表示され、エクスポートされます。手動で翻訳を付けたあとで原文を書き直しても、何も失われません。翻訳はそのまま残り、「要見直し」のマークが付きます。このバージョンから、画面とユーザーマニュアルが日本語に対応しました。というのも、継続的改善の実践は日本の製造現場で育まれ、いまも世界中で「Kaizen（改善）」「Gemba（現場）」「Muda（ムダ）」という言葉がそのまま使われているからです。"
+    },
+    {
+      "en": "<b>Giving your presentation a voice, offline.</b> Sometimes a map is better told than simply read. Topogenia now reads your presentation aloud, in French, English or Japanese, with no internet connection at all. The voices come with the download (about 486 MB) and run locally, in Desktop mode, on any AVX2-capable processor.",
+      "ja": "<b>発表に声を、オフラインで。</b>図は、読むより語ったほうが伝わることがあります。Topogenia は発表をフランス語、英語、日本語で読み上げます。インターネット接続は一切不要です。音声はダウンロードに同梱されており（約 486 MB）、PC モードで、AVX2 対応プロセッサーを搭載した PC 上でローカルに動作します。"
+    },
+    {
+      "en": "<b>From the whiteboard to the screen, without typing it all again.</b> The workshop is over, the discussion was rich, and a wall covered in sticky notes is waiting to be copied. Take a sharp photo of it, up to four shots, and Topogenia turns it into a project ready to work on. Just review the result before confirming: glare, a blurred shot or hasty handwriting can always throw off the reading.",
+      "ja": "<b>ホワイトボードから画面へ、入力し直さずに。</b>ワークショップが終わり、活発な議論が交わされたあと、壁一面の付箋を書き写す作業が残っていることがあります。そんなときはピントの合った写真を撮ってください（4 枚まで）。Topogenia がすぐに作業を開始できるプロジェクトに変換します。確定する前に、結果に目を通してください。光の反射、写真のぼけ、急いで書いた文字により、正しく読み取れないことがあります。"
+    },
+    {
+      "en": "For IT",
+      "ja": "IT 部門の方へ"
+    },
+    {
+      "en": "A business tool that installs simply and says clearly what leaves the workstation:",
+      "ja": "導入が簡単で、PC の外に送信されるデータを明確に示す業務ツールです。"
+    },
+    {
+      "en": "<b>Local voice, silent on the network:</b> no outgoing call, and no text read aloud leaves the workstation.",
+      "ja": "<b>通信しないローカル音声：</b>外部への通信は一切なく、読み上げるテキストが PC の外に送信されることはありません。"
+    },
+    {
+      "en": "<b>AI strictly under control:</b> only the assistant, batch translation and the reading of a photo call the provider configured by the administrator. With no provider configured, no data leaves the workstation for an AI.",
+      "ja": "<b>厳密に管理された AI 利用：</b>管理者が設定した AI プロバイダーを呼び出すのは、アシスタント、バッチ翻訳、写真の読み取りだけです。プロバイダーを設定していない場合、AI サービスへデータが送信されることはありません。"
+    },
+    {
+      "en": "<b>Safe upgrade:</b> in Desktop mode, the first time you open 3.6, it automatically backs up the database before upgrading it. Once upgraded, the database can no longer be opened in 3.5.",
+      "ja": "<b>安全なデータベース更新：</b>PC モードでは、3.6 の初回起動時にデータベースを自動でバックアップしてから更新します。更新後のデータベースは 3.5 では開けなくなります。"
+    },
+    {
+      "en": "<b>Smooth transition:</b> a workstation still on 3.5 can keep receiving projects through the <b>Compatible with 3.5</b> export option.",
+      "ja": "<b>スムーズな移行：</b>3.5 のままの PC でも、エクスポート時の <b>[3.5 互換]</b> オプションにより、引き続きプロジェクトを受け取れます。"
+    },
+    {
+      "en": "All the technical detail is in the release notes.",
+      "ja": "技術的な詳細はすべてリリースノートにあります。"
+    },
+    {
+      "en": "<a1>See versions and checksums</a1>",
+      "ja": "<a1>バージョンとハッシュ値を見る</a1>"
+    },
+    {
+      "en": "Note on December 29, 2026: the 3.6.0 update on the Microsoft Store is submitted today and will replace 3.5.0 as soon as Microsoft completes certification; the portable ZIP on the versions page already provides the full 3.6.0 release.",
+      "ja": "2026年12月29日時点のお知らせ：Microsoft Store 版 3.6.0 は、本日、審査に提出しました。Microsoft の審査が完了し次第、3.5.0 から切り替わります。バージョンのページのポータブル版（ZIP）では、今すぐ 3.6.0 をご利用いただけます。"
+    },
+    {
+      "en": "© 2026 {auteur} · <a1>About</a1> · <a2>Legal notice</a2> · <a3>App privacy policy</a3> · <a4>Templates</a4> · <a5>Versions</a5> · <a6>For IT departments</a6> · <a7>{courriel}</a7>",
+      "ja": "© 2026 {auteur} · <a1>Topogenia について</a1> · <a2>法的情報</a2> · <a3>アプリのプライバシーポリシー</a3> · <a4>テンプレート</a4> · <a5>バージョン</a5> · <a6>IT 部門の方へ</a6> · <a7>{courriel}</a7>"
+    }
+  ]
+}

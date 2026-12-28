@@ -55,18 +55,9 @@
     return `${d} L${xl} ${yl}`;
   };
 
-  /** A label cut in at most two lines of maxChars characters. */
-  const wrap = (label, maxChars) => {
-    const lines = [];
-    let line = '';
-    for (const word of label.split(' ')) {
-      const next = line ? `${line} ${word}` : word;
-      if (next.length <= maxChars || !line) line = next; else { lines.push(line); line = word; }
-    }
-    if (line) lines.push(line);
-    if (lines.length > 2) lines.splice(1, lines.length - 1, `${lines.slice(1).join(' ').slice(0, maxChars - 1)}…`);
-    return lines;
-  };
+  // The cut of the labels is the rule of the product (assets/coupe.js, loaded before this script): at most two lines
+  // of maxChars half widths, a full-width character counting two
+  const { wrap, widthOf } = window.TOPO_COUPE;
 
   const ICONS = {
     person: 'M7 7.2a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2zM2.2 13c.4-2.6 2.4-4.2 4.8-4.2s4.4 1.6 4.8 4.2',
@@ -76,10 +67,12 @@
 
   /* ---------------------------------------------------------------- language */
 
-  // One page per language (index.html, en/index.html): the page's language drives the texts drawn here,
-  // and is remembered for the legal notice
-  const lang = document.documentElement.lang === 'en' ? 'en' : 'fr';
-  store.set('topogenia.lang', lang);
+  // One page per language (index.html, en/index.html, ja/index.html): the page's language drives the texts drawn
+  // here, and is remembered for the legal notice; a language the dictionary has no stories for shows those of its
+  // fallback language (a datum of assets/i18n.js)
+  const pageLang = document.documentElement.lang;
+  const lang = T.stories[pageLang] && T.words[pageLang] ? pageLang : T.fallback;
+  store.set('topogenia.lang', pageLang);
   const languageListeners = [];
 
   /* ---------------------------------------------------------------- the map */
@@ -243,7 +236,7 @@
           const char = item.text[item.typed];
           item.span.textContent += char;
           item.typed += 1;
-          budget -= ('.,:'.includes(char) ? 7 : 1);
+          budget -= ('.,:。、：'.includes(char) ? 7 : 1);
         }
         if (item.typed >= item.text.length) {
           if (item.laneIndex !== undefined && item.laneIndex !== null) {
@@ -523,8 +516,8 @@
     const hintBox = svg('rect', { x: -38, y: -14, width: 76, height: 22, rx: 11, fill: '#fff', stroke: '#DAD3F6' }, pg.hint);
     const hintText = svg('text', { x: 0, y: 1, 'text-anchor': 'middle', class: 'pg-hint' }, pg.hint);
     hintText.textContent = words.hint;
-    hintBox.setAttribute('width', String(Math.max(70, words.hint.length * 7 + 20)));
-    hintBox.setAttribute('x', String(-Math.max(70, words.hint.length * 7 + 20) / 2));
+    hintBox.setAttribute('width', String(Math.max(70, widthOf(words.hint) * 7 + 20)));
+    hintBox.setAttribute('x', String(-Math.max(70, widthOf(words.hint) * 7 + 20) / 2));
     pg.cursor = svg('path', { d: 'M0 0L0 17L4.6 12.6L7.6 19.4L10.4 18.2L7.5 11.6L13.6 11.4Z', fill: '#1D1D1F', stroke: '#fff', 'stroke-width': 1.3,
       class: 'pg-cursor', opacity: 0 }, playground);
     layoutPlayground();

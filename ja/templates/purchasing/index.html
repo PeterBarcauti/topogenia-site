@@ -1,0 +1,508 @@
+<!doctype html>
+<!-- ja/templates/purchasing/index.html -->
+<!-- Page fabriquée par outils/galerie.cjs à partir des modèles : ne pas la modifier à la main -->
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>購買 · プロセステンプレート · Topogenia</title>
+  <meta name="description" content="購買依頼から発注までの、最も一般的な購買プロセスです。自組織に合わせて調整してください。">
+  <meta name="theme-color" content="#5B5BD6">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="購買 · プロセステンプレート · Topogenia">
+  <meta property="og:description" content="購買依頼から発注までの、最も一般的な購買プロセスです。自組織に合わせて調整してください。">
+  <meta property="og:url" content="https://topogenia.com/ja/templates/purchasing/">
+  <meta property="og:image" content="https://topogenia.com/og-image.png">
+  <meta property="og:locale" content="ja_JP">
+  <link rel="canonical" href="https://topogenia.com/ja/templates/purchasing/">
+  <link rel="alternate" hreflang="fr" href="https://topogenia.com/modeles/achats/">
+  <link rel="alternate" hreflang="en" href="https://topogenia.com/en/templates/purchasing/">
+  <link rel="alternate" hreflang="ja" href="https://topogenia.com/ja/templates/purchasing/">
+  <link rel="alternate" hreflang="x-default" href="https://topogenia.com/en/templates/purchasing/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/galerie.css">
+  <script src="/assets/galerie.js" defer></script>
+</head>
+<body class="legal-page galerie-page">
+  <header class="nav">
+    <a class="brand" href="/ja/" aria-label="Topogenia">
+      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="6.5" fill="#5B5BD6"/><rect x=".5" y=".5" width="23" height="11.5" rx="6.5" fill="#4343B8" opacity=".35"/><path d="M6 8h4.5a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2H18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="6" cy="8" r="1.8" fill="#fff"/><circle cx="18" cy="16" r="1.8" fill="#fff"/></svg>
+      <span>Topogenia</span>
+    </a>
+    <div class="nav-end">
+      <div class="lang" role="group" aria-label="言語 / Language">
+        <a href="/modeles/achats/" hreflang="fr">FR</a>
+        <a href="/en/templates/purchasing/" hreflang="en">EN</a>
+        <a href="/ja/templates/purchasing/" hreflang="ja" aria-current="page">JA</a>
+      </div>
+      <a class="btn btn-ghost btn-small" href="/ja/">Web サイトに戻る</a>
+    </div>
+  </header>
+
+  <main id="main" class="legal">
+    <article>
+      <p class="galerie-back"><a href="/ja/templates/">テンプレート一覧</a></p>
+      <h1>購買</h1>
+      <p class="lead">購買依頼から発注までの、最も一般的な購買プロセスです。自組織に合わせて調整してください。</p>
+      <p class="galerie-licence">このギャラリーの .pmap ファイルと .pmaps ファイル、および PNG 画像は、CC0 1.0 ライセンスで公開しています。ページ下部の著作権表示は Web サイトにのみ適用され、これらのファイルには適用されません。</p>
+      <section aria-labelledby="collection">
+        <h2 id="collection">この分野のコレクション</h2>
+        <p><a href="/ja/templates/purchasing/purchasing.ja.pmaps" download>コレクションをダウンロード（.pmaps）</a> · 15.9 KB · テンプレート 1 件<br>
+        <span class="galerie-sha">SHA-256 ハッシュ値：<code>91d31bcae05ab6f52be3a84c79b11d58447bed08ebd4e65068361b43ca865928</code></span></p>
+        <p class="galerie-note">この分野のすべてのテンプレートを一つのファイルにまとめたものです。Topogenia 3.4 以降で、「ファイル」メニューの「ファイルを開く…」から開けます。</p>
+        <p><a href="/ja/templates/purchasing/sha256.txt">テンプレートとコレクションのハッシュ値（sha256.txt）</a></p>
+        <p class="galerie-note">ハッシュ値はファイルと同じこの Web サイトで公開しているため、転送中に破損したファイルは検出できますが、改ざんされた Web サイトは検出できません。また、ファイルの作成者を示すものでもありません。</p>
+      </section>
+
+      <h2 class="galerie-models-title">テンプレート</h2>
+      <section class="galerie-model" aria-labelledby="titre-purchase-request-to-order-ja">
+        <h3 id="titre-purchase-request-to-order-ja">購買依頼から発注まで</h3>
+        <figure class="galerie-figure">
+          <img src="/ja/templates/purchasing/purchase-request-to-order.ja.png" alt="購買依頼から発注まで" loading="lazy" decoding="async">
+        </figure>
+        <p>購買依頼から発注までのプロセスです。起点は、社内の部門で購入ニーズが発生したときです。結果は、仕入先の注文請書による発注の確定、または購入の却下か中止です。担当、文書、媒体、金額の基準、リードタイムを自組織に合わせて調整してください。</p>
+        <p><a href="/ja/templates/purchasing/purchase-request-to-order.ja.pmap" download>テンプレートをダウンロード（.pmap）</a> · 14.0 KB<br>
+        <span class="galerie-sha">SHA-256 ハッシュ値：<code>880bceac0c313fa11ce0391a587300f0d42728399e9340e52300e45d85a8a8e8</code></span></p>
+        <p class="galerie-note">Topogenia 3.3 以降で、「ファイル」メニューの「ファイルを開く…」から開けます。</p>
+        <details class="galerie-details">
+          <summary>テンプレートのテキスト（コピー用）</summary>
+          <button type="button" class="galerie-copy" data-copy="texte-purchase-request-to-order-ja" data-done="コピーしました" data-failed="コピーできませんでした">コピー</button>
+          <pre id="texte-purchase-request-to-order-ja" class="galerie-text" tabindex="0"><code>{
+  "format": "topogenia",
+  "version": "1.5",
+  "project": {
+    "name": "購買依頼から発注まで",
+    "code": "PURCH",
+    "language": "ja",
+    "description": "ギャラリーのテンプレート：購買依頼から発注までのプロセスです。起点は、社内の部門で購入ニーズが発生したときです。結果は、仕入先の注文請書による発注の確定、または購入の却下か中止です。担当、文書、媒体、金額の基準、リードタイムを自組織に合わせて調整してください。"
+  },
+  "map": {
+    "summary": {
+      "text": "依頼者が購入ニーズを購買依頼書にまとめ、購買担当が金額を確定します。決裁者が承認した後、購買担当が仕入先に発注します。"
+    },
+    "lanes": [
+      {
+        "id": "requester",
+        "name": "依頼者",
+        "type": "person"
+      },
+      {
+        "id": "approving-manager",
+        "name": "決裁者",
+        "type": "person"
+      },
+      {
+        "id": "buyer",
+        "name": "購買担当",
+        "type": "person"
+      },
+      {
+        "id": "supplier",
+        "name": "仕入先",
+        "type": "department"
+      }
+    ],
+    "steps": [
+      {
+        "id": "purchase-need-identified",
+        "lane": "requester",
+        "label": "購入ニーズの発生",
+        "type": "start",
+        "column": 0
+      },
+      {
+        "id": "draft-purchase-request",
+        "lane": "requester",
+        "label": "購買依頼書を作成",
+        "column": 1,
+        "sheet": {
+          "purpose": "依頼者が、品目またはサービスの内容、数量、希望納期、予算科目を記入して購買依頼書を作成し、内容の確認と金額の確定のために購買部門へ送ります。",
+          "outputs": [
+            {
+              "id": "doc-purchase-request",
+              "name": "購買依頼書",
+              "medium": "email"
+            }
+          ]
+        }
+      },
+      {
+        "id": "check-supplier-listing-prices",
+        "lane": "buyer",
+        "label": "仕入先の登録と契約単価を確認",
+        "column": 2,
+        "sheet": {
+          "purpose": "購買担当が、依頼内容に技術面の不足がないかを確認し、取引基本契約や有効な調達カタログで仕入先と単価がすでに決まっているかを、仕入先マスタで調べます。",
+          "inputs": [
+            {
+              "name": "仕入先マスタ",
+              "medium": "software"
+            }
+          ],
+          "uses": [
+            {
+              "document": "doc-purchase-request"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "doc-qualified-purchase-request",
+              "name": "確認済みの購買依頼書",
+              "medium": "email"
+            }
+          ]
+        }
+      },
+      {
+        "id": "listed-supplier-price-exist",
+        "lane": "buyer",
+        "label": "登録済みの仕入先と契約単価がありますか？",
+        "type": "decision",
+        "column": 3,
+        "sheet": {
+          "uses": [
+            {
+              "document": "doc-qualified-purchase-request"
+            }
+          ]
+        }
+      },
+      {
+        "id": "consult-suppliers",
+        "lane": "buyer",
+        "label": "仕入先に見積を依頼",
+        "column": 4,
+        "sheet": {
+          "purpose": "契約単価がない場合、購買担当は、要求を満たせる仕入先に見積依頼書を送ります。社内の規程で求められる場合は、複数の仕入先から見積を取ります。",
+          "uses": [
+            {
+              "document": "doc-qualified-purchase-request"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "doc-request-quotation",
+              "name": "見積依頼書",
+              "medium": "email"
+            }
+          ]
+        }
+      },
+      {
+        "id": "submit-quotation",
+        "lane": "supplier",
+        "label": "見積書を提出",
+        "column": 5,
+        "sheet": {
+          "purpose": "仕入先は依頼内容を検討し、価格、取引条件、納期を記載した見積書を返送します。",
+          "uses": [
+            {
+              "document": "doc-request-quotation"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "doc-supplier-quotation",
+              "name": "見積書",
+              "medium": "email"
+            }
+          ]
+        }
+      },
+      {
+        "id": "satisfactory-offer-selected",
+        "lane": "buyer",
+        "label": "条件を満たす見積を選定できましたか？",
+        "type": "decision",
+        "column": 6,
+        "sheet": {
+          "free_text": "場合により作成：選定した見積書（「はい」の場合）。",
+          "uses": [
+            {
+              "document": "doc-qualified-purchase-request"
+            },
+            {
+              "document": "doc-supplier-quotation"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "doc-selected-offer",
+              "name": "選定した見積書",
+              "medium": "email"
+            }
+          ]
+        }
+      },
+      {
+        "id": "review-costed-request-budget",
+        "lane": "approving-manager",
+        "label": "購買依頼の金額と予算を審査",
+        "column": 7,
+        "sheet": {
+          "purpose": "契約単価または選定した見積書による実際の金額をもとに、発注前の稟議（見積書がある場合は添付）として、決裁者が購入の必要性、予算の残高、予算科目を確認し、可否を決めます。注文請書に差異があった場合は、修正後の発注内容を改めて審査します。",
+          "free_text": "場合により参照：注文請書（差異がある場合）。",
+          "inputs": [
+            {
+              "name": "契約単価",
+              "medium": "software"
+            },
+            {
+              "name": "予算",
+              "medium": "spreadsheet"
+            }
+          ],
+          "uses": [
+            {
+              "document": "doc-qualified-purchase-request"
+            },
+            {
+              "document": "doc-selected-offer"
+            },
+            {
+              "document": "doc-order-acknowledgement"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "doc-approval-opinion",
+              "name": "決裁結果",
+              "medium": "email"
+            }
+          ]
+        }
+      },
+      {
+        "id": "costed-purchase-request-approved",
+        "lane": "approving-manager",
+        "label": "金額が確定した購買依頼は承認されましたか？",
+        "type": "decision",
+        "column": 8,
+        "sheet": {
+          "uses": [
+            {
+              "document": "doc-approval-opinion"
+            }
+          ]
+        }
+      },
+      {
+        "id": "issue-revise-purchase-order",
+        "lane": "buyer",
+        "label": "発注書を発行または変更",
+        "column": 9,
+        "sheet": {
+          "purpose": "決裁の後、購買担当は正式な発注書を作成して仕入先に送ります。仕入先と調整した差異を決裁者が改めて承認した場合は、変更後の発注書を発行します。",
+          "free_text": "場合により参照：注文請書（変更する場合）。",
+          "inputs": [
+            {
+              "name": "契約単価",
+              "medium": "software"
+            }
+          ],
+          "uses": [
+            {
+              "document": "doc-qualified-purchase-request"
+            },
+            {
+              "document": "doc-selected-offer"
+            },
+            {
+              "document": "doc-approval-opinion"
+            },
+            {
+              "document": "doc-order-acknowledgement"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "doc-purchase-order",
+              "name": "発注書",
+              "medium": "software"
+            }
+          ]
+        }
+      },
+      {
+        "id": "issue-order-acknowledgement",
+        "lane": "supplier",
+        "label": "注文請書を発行",
+        "column": 10,
+        "sheet": {
+          "purpose": "仕入先は注文を受け付け、履行を約束する数量、価格、納期を記載した注文請書を返送します。注文請書は、契約の成立を示す文書になります。",
+          "uses": [
+            {
+              "document": "doc-purchase-order"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "doc-order-acknowledgement",
+              "name": "注文請書",
+              "medium": "email"
+            }
+          ]
+        }
+      },
+      {
+        "id": "acknowledgement-match-order",
+        "lane": "buyer",
+        "label": "注文請書の内容は発注書と一致していますか？",
+        "type": "decision",
+        "column": 11,
+        "sheet": {
+          "uses": [
+            {
+              "document": "doc-purchase-order"
+            },
+            {
+              "document": "doc-order-acknowledgement"
+            }
+          ]
+        }
+      },
+      {
+        "id": "can-difference-resolved-supplier",
+        "lane": "buyer",
+        "label": "差異は仕入先との調整で解消できますか？",
+        "type": "decision",
+        "column": 12,
+        "sheet": {
+          "uses": [
+            {
+              "document": "doc-purchase-order"
+            },
+            {
+              "document": "doc-order-acknowledgement"
+            }
+          ]
+        }
+      },
+      {
+        "id": "order-confirmed",
+        "lane": "buyer",
+        "label": "発注の確定",
+        "type": "end",
+        "column": 12,
+        "row": 1
+      },
+      {
+        "id": "purchase-refused-abandoned",
+        "lane": "buyer",
+        "label": "購入の却下または中止",
+        "type": "end",
+        "column": 13
+      }
+    ],
+    "flows": [
+      {
+        "source": "purchase-need-identified",
+        "target": "draft-purchase-request"
+      },
+      {
+        "source": "draft-purchase-request",
+        "target": "check-supplier-listing-prices"
+      },
+      {
+        "source": "check-supplier-listing-prices",
+        "target": "listed-supplier-price-exist"
+      },
+      {
+        "source": "listed-supplier-price-exist",
+        "target": "review-costed-request-budget",
+        "label": "はい"
+      },
+      {
+        "source": "listed-supplier-price-exist",
+        "target": "consult-suppliers",
+        "label": "いいえ"
+      },
+      {
+        "source": "consult-suppliers",
+        "target": "submit-quotation"
+      },
+      {
+        "source": "submit-quotation",
+        "target": "satisfactory-offer-selected"
+      },
+      {
+        "source": "satisfactory-offer-selected",
+        "target": "review-costed-request-budget",
+        "label": "はい"
+      },
+      {
+        "source": "satisfactory-offer-selected",
+        "target": "purchase-refused-abandoned",
+        "label": "いいえ"
+      },
+      {
+        "source": "review-costed-request-budget",
+        "target": "costed-purchase-request-approved"
+      },
+      {
+        "source": "costed-purchase-request-approved",
+        "target": "issue-revise-purchase-order",
+        "label": "はい"
+      },
+      {
+        "source": "costed-purchase-request-approved",
+        "target": "purchase-refused-abandoned",
+        "label": "いいえ"
+      },
+      {
+        "source": "issue-revise-purchase-order",
+        "target": "issue-order-acknowledgement"
+      },
+      {
+        "source": "issue-order-acknowledgement",
+        "target": "acknowledgement-match-order"
+      },
+      {
+        "source": "acknowledgement-match-order",
+        "target": "order-confirmed",
+        "label": "はい"
+      },
+      {
+        "source": "acknowledgement-match-order",
+        "target": "can-difference-resolved-supplier",
+        "label": "いいえ"
+      },
+      {
+        "source": "can-difference-resolved-supplier",
+        "target": "review-costed-request-budget",
+        "label": "はい"
+      },
+      {
+        "source": "can-difference-resolved-supplier",
+        "target": "purchase-refused-abandoned",
+        "label": "いいえ"
+      }
+    ]
+  },
+  "uncertainties": [
+    "汎用のテンプレート：担当、文書とその媒体を、自組織のものに置き換えてください。",
+    "各ステップの作業時間とリードタイム：自組織で測定してください。このテンプレートには記載がありません。",
+    "事前の内諾：予算外の購入では、見積依頼の前に上長の内諾を求める組織もあります。実際の金額による決裁とは別に行います。",
+    "多段階の決裁：金額や購入の内容に応じて、上長、財務部門、経営層の順に稟議を回付することがあります。各職位が決裁できる金額の上限は、社内の決裁権限の規程で確認してください。",
+    "定常的な購入の自動化：カタログ品、取引基本契約による購入、生産の所要量計算から生じる購入では、発注や納入指示への変換が自動化されていることが多くあります。",
+    "新規の仕入先：選定した仕入先が仕入先マスタに未登録の場合は、発注の前に、登録と評価の手続き（法令、銀行口座、品質の確認）が入ります。取引基本契約を結ぶこともあります。",
+    "取消しと再見積：差異が解消せずに中止する場合、購買担当は仕入先に発注の取消しを伝え、必要が続くときは改めて見積を依頼します。",
+    "各文書の媒体（紙、メール、表計算、ファイル、ソフトウェア）：このテンプレートでは仮に設定しています。自組織に合わせて調整してください。注文請書は契約の成立を示す文書となり、紙で交付する場合は内容によって印紙税の対象となります。"
+  ]
+}
+</code></pre>
+        </details>
+      </section>
+    </article>
+  </main>
+
+  <footer class="footer legal-foot">
+    <p class="foot-copy">Web サイト © 2026 Peter Barcauti · <a href="/ja/about/">Topogenia について</a> · <a href="/mentions-legales.html?lang=ja">法的情報</a> · <a href="/ja/versions/">バージョン</a> · <a href="/ja/it-departments/">IT 部門の方へ</a></p>
+    <p class="foot-copy foot-translation">このサイトの日本語テキストは、AI が翻訳して確認したものです。日本語を母語とする人による校正は受けていません。<a href="https://github.com/PeterBarcauti/topogenia/issues">誤った表現を報告する</a></p>
+  </footer>
+</body>
+</html>

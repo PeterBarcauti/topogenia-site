@@ -464,6 +464,22 @@ svg { display: block; }
 .foot-copy a { text-underline-offset: 3px; }
 .foot-copy a:hover { color: var(--text); }
 
+/* Writings without spaces between their words (decision 150): no tightened letters, taller lines, strict line
+   breaking, the fonts of the system for the language before the generic ones. Nothing changes outside these selectors. */
+:lang(ja), :lang(zh), :lang(ko) { line-break: strict; overflow-wrap: anywhere; }
+:lang(ja) { --font-sans: 'Inter Variable', 'Yu Gothic UI', 'Hiragino Sans', 'Noto Sans JP', Meiryo, 'Segoe UI Variable', system-ui, sans-serif; }
+:lang(zh) { --font-sans: 'Inter Variable', 'Microsoft YaHei UI', 'PingFang SC', 'Noto Sans SC', 'Segoe UI Variable', system-ui, sans-serif; }
+:lang(ko) { --font-sans: 'Inter Variable', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI Variable', system-ui, sans-serif; }
+:is(:lang(ja), :lang(zh), :lang(ko)) body { line-height: 1.8; }
+:is(:lang(ja), :lang(zh), :lang(ko)) :is(h1, h2, h3) { line-height: 1.35; letter-spacing: 0; text-wrap: wrap; }
+:is(:lang(ja), :lang(zh), :lang(ko)) .hero-title { font-size: clamp(38px, 6.6vw, 84px); letter-spacing: 0; line-height: 1.2; }
+:is(:lang(ja), :lang(zh), :lang(ko)) :is(.brand, .kicker, .as-kind, .lang-word, .num, .tv-bubble b, .section h2, .gesture h3, .card h3, .hook h3) { letter-spacing: 0; }
+:is(:lang(ja), :lang(zh), :lang(ko)) :is(.hero-sub, .lead, .card p) { line-height: 1.75; }
+:is(:lang(ja), :lang(zh), :lang(ko)) :is(.legal section p, .legal address, .legal li) { line-height: 1.85; }
+:is(:lang(ja), :lang(zh), :lang(ko)) .legal :is(h1, h2, section h3) { letter-spacing: 0; }
+:is(:lang(ja), :lang(zh), :lang(ko)) .foot-translation { margin-top: 8px; }
+.lang-notice:lang(ja), .lang-notice:lang(zh), .lang-notice:lang(ko) { margin: 0 0 18px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px; color: var(--text-muted); font-size: 14px; }
+
 /* legal notice page */
 .legal-page .nav { animation: none; background: rgba(251, 251, 252, .86); border-color: var(--border);
   -webkit-backdrop-filter: saturate(1.6) blur(14px); backdrop-filter: saturate(1.6) blur(14px); }

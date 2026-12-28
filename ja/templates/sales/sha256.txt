@@ -1,0 +1,2 @@
+c828674b183f5fcf570c965f3ec380065246faab2ddf94eccae4a70d870d5784  customer-order-to-delivery.ja.pmap
+1b3198e999d9cc0b3cce4f2c86b6196987888bc2320990c23f6cbe03e4f010d0  sales.ja.pmaps

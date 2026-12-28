@@ -27,6 +27,7 @@ test('the_two_it_pages_exist_with_lf_headers_and_strict_csp', () => {
   const pages = [
     ['services-informatiques/index.html', 'fr', 'https://topogenia.com/services-informatiques/'],
     ['en/it-departments/index.html', 'en', 'https://topogenia.com/en/it-departments/'],
+    ['ja/it-departments/index.html', 'ja', 'https://topogenia.com/ja/it-departments/'],
   ];
   for (const [relative, lang, canonical] of pages) {
     const html = read(relative);
@@ -41,6 +42,7 @@ test('the_two_it_pages_exist_with_lf_headers_and_strict_csp', () => {
     assert.ok(html.includes(`<link rel="canonical" href="${canonical}">`), relative);
     assert.ok(html.includes('<link rel="alternate" hreflang="fr" href="https://topogenia.com/services-informatiques/">'), relative);
     assert.ok(html.includes('<link rel="alternate" hreflang="en" href="https://topogenia.com/en/it-departments/">'), relative);
+    assert.ok(html.includes('<link rel="alternate" hreflang="ja" href="https://topogenia.com/ja/it-departments/">'), relative);
     assert.ok(html.includes('<link rel="alternate" hreflang="x-default" href="https://topogenia.com/en/it-departments/">'), relative);
     assert.doesNotMatch(html, /<(script|style|iframe|object|embed|form|base)\b/i, relative);
     assert.doesNotMatch(html, /\son[a-z]+=|\sstyle=|javascript:/i, relative);
@@ -56,7 +58,7 @@ test('the_two_it_pages_cover_plan_iv_h_and_promise_no_duration', () => {
     'SharePoint',
     'Microsoft Graph',
     'SQLite',
-    'En 3.4, l\'hôte lit ou écrit déjà un chemin donné par une personne dans trois cas : la ligne de commande d\'échange, le réglage du fichier de données, et « Ouvrir le dossier » d\'un document. La 3.5 n\'en ajoute aucun : le fichier partagé passe par le navigateur.',
+    'Depuis la 3.4, l\'hôte lit ou écrit un chemin donné par une personne dans trois cas : la ligne de commande d\'échange, le réglage du fichier de données, et « Ouvrir le dossier » d\'un document. Ni la 3.5 ni la 3.6 n\'en ajoutent : le fichier partagé passe par le navigateur,',
     'Aucun nouveau chemin lu ou écrit par l\'hôte.',
     'jalons nommés',
     'visite guidée',
@@ -90,7 +92,7 @@ test('the_two_it_pages_cover_plan_iv_h_and_promise_no_duration', () => {
     'SharePoint',
     'Microsoft Graph',
     'SQLite',
-    'In 3.4, the host already reads or writes a path given by a person in three cases: the exchange command line, the data file setting, and “Open the folder” of a document. 3.5 adds none: the shared file goes through the browser.',
+    'Since 3.4, the host reads or writes a path given by a person in three cases: the exchange command line, the data file setting, and “Open the folder” of a document. Neither 3.5 nor 3.6 adds one: the shared file goes through the browser,',
     'No new path read or written by the host.',
     'named milestones',
     'guided tour',
@@ -158,6 +160,7 @@ test('the_sitemap_lists_both_it_pages_once', () => {
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   assert.equal(locs.filter((u) => u === 'https://topogenia.com/services-informatiques/').length, 1);
   assert.equal(locs.filter((u) => u === 'https://topogenia.com/en/it-departments/').length, 1);
+  assert.equal(locs.filter((u) => u === 'https://topogenia.com/ja/it-departments/').length, 1);
 });
 
 test('every_page_footer_links_to_the_it_page_in_its_language', () => {
@@ -168,6 +171,12 @@ test('every_page_footer_links_to_the_it_page_in_its_language', () => {
     ['en/versions/index.html', 'href="/en/it-departments/"'],
     ['confidentialite.html', 'href="services-informatiques/"'],
     ['confidentialite.html', 'href="en/it-departments/"'],
+    ['confidentialite.html', 'href="ja/it-departments/"'],
+    ['mentions-legales.html', 'href="ja/it-departments/"'],
+    ['ja/index.html', 'href="it-departments/"'],
+    ['ja/about/index.html', 'href="../it-departments/"'],
+    ['ja/versions/index.html', 'href="/ja/it-departments/"'],
+    ['ja/templates/index.html', 'href="/ja/it-departments/"'],
     ['mentions-legales.html', 'href="services-informatiques/"'],
     ['mentions-legales.html', 'href="en/it-departments/"'],
     ['logiciel-diagramme-couloirs-gratuit-hors-ligne/index.html', 'href="../services-informatiques/"'],
@@ -189,7 +198,7 @@ test('every_page_footer_links_to_the_it_page_in_its_language', () => {
 });
 
 test('all_relative_links_on_both_it_pages_resolve_to_existing_files', () => {
-  for (const relative of ['services-informatiques/index.html', 'en/it-departments/index.html']) {
+  for (const relative of ['services-informatiques/index.html', 'en/it-departments/index.html', 'ja/it-departments/index.html']) {
     const html = read(relative);
     const dir = path.dirname(path.join(site, ...relative.split('/')));
     for (const [, raw] of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
@@ -206,6 +215,7 @@ test('no_em_dash_in_it_pages', () => {
   for (const relative of [
     'services-informatiques/index.html',
     'en/it-departments/index.html',
+    'ja/it-departments/index.html',
     'outils/services-informatiques.test.cjs',
   ]) {
     assert.ok(!read(relative).includes('\u2014'), `${relative}: no em dash (U+2014)`);
@@ -217,6 +227,7 @@ test('no_machine_path_or_crlf_in_it_files', () => {
   for (const relative of [
     'services-informatiques/index.html',
     'en/it-departments/index.html',
+    'ja/it-departments/index.html',
     'index.html',
     'en/index.html',
     'assets/i18n.js',

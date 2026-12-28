@@ -1,0 +1,95 @@
+<!doctype html>
+<!-- ja/versions/index.html -->
+<!-- Page fabriquée par outils/versions.cjs à partir de outils/versions.json : ne pas la modifier à la main -->
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>バージョン · Topogenia</title>
+  <meta name="description" content="Topogenia の公開済みバージョンです。最新バージョン、そのダウンロードと SHA-256 ハッシュ値、履歴、Atom フィードを掲載しています。">
+  <meta name="theme-color" content="#5B5BD6">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="バージョン · Topogenia">
+  <meta property="og:description" content="Topogenia の公開済みバージョンです。最新バージョン、そのダウンロードと SHA-256 ハッシュ値、履歴、Atom フィードを掲載しています。">
+  <meta property="og:url" content="https://topogenia.com/ja/versions/">
+  <meta property="og:image" content="https://topogenia.com/og-image.png">
+  <meta property="og:locale" content="ja_JP">
+  <link rel="canonical" href="https://topogenia.com/ja/versions/">
+  <link rel="alternate" hreflang="fr" href="https://topogenia.com/versions/">
+  <link rel="alternate" hreflang="en" href="https://topogenia.com/en/versions/">
+  <link rel="alternate" hreflang="ja" href="https://topogenia.com/ja/versions/">
+  <link rel="alternate" hreflang="x-default" href="https://topogenia.com/en/versions/">
+  <link rel="alternate" type="application/atom+xml" title="Topogenia · バージョン" href="https://topogenia.com/ja/versions/feed.xml">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/versions.css">
+  <script type="application/json" id="versions-data">{"store":"https://apps.microsoft.com/detail/9NZ56VV4N6QR","texts":{"latest":"お使いのバージョンは最新の {version}（{dated}）です。","update":"バージョン {version}（{dated}）を利用できます。","yours":"お使いのバージョン：{read}。","newer":"お使いのバージョン（{read}）は、公開済みの最新バージョン {version}（{dated}）より新しいものです。","none":"最新バージョン：{version}（{dated}）。","portable":"ポータブル版（ZIP）をダウンロード","server":"サーバー用 ZIP をダウンロード","noServer":"このバージョンのサーバー用 ZIP は、この Web サイトでは提供していません。","sha":"SHA-256 ハッシュ値：","pending":"公開時に記載","store":"Microsoft Store からインストール"},"versions":[{"version":"3.6.0","dated":"2026年12月29日公開","portable":{"url":"https://github.com/PeterBarcauti/topogenia-site/releases/download/v3.6.0/Topogenia-3.6.0-portable.zip","sha256":"b424144bffba8204707a73864097d09dad0743c1336ee82c62124f0700d14f37"}},{"version":"3.5.0","dated":"2026年11月30日公開","portable":{"url":"https://github.com/PeterBarcauti/topogenia-site/releases/download/v3.5.0/Topogenia-3.5.0-portable.zip","sha256":"7c3e3a6b9737ba651b3bd26de4e167747beb2465f14a2b15cc1742384a258b0d"}},{"version":"3.4.0","dated":"2026年11月23日公開","portable":{"url":"https://github.com/PeterBarcauti/topogenia-site/releases/download/v3.4.0/Topogenia-3.4.0-portable.zip","sha256":"7236eb085dcbce4f6b720123da9ca0757fc25403a2a7295b8d1b79b390d4387f"}}]}</script>
+  <script src="/assets/versions.js" defer></script>
+</head>
+<body class="legal-page versions-page">
+  <header class="nav">
+    <a class="brand" href="/ja/" aria-label="Topogenia">
+      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="6.5" fill="#5B5BD6"/><rect x=".5" y=".5" width="23" height="11.5" rx="6.5" fill="#4343B8" opacity=".35"/><path d="M6 8h4.5a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2H18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="6" cy="8" r="1.8" fill="#fff"/><circle cx="18" cy="16" r="1.8" fill="#fff"/></svg>
+      <span>Topogenia</span>
+    </a>
+    <div class="nav-end">
+      <div class="lang" role="group" aria-label="言語 / Language">
+        <a href="/versions/" hreflang="fr">FR</a>
+        <a href="/en/versions/" hreflang="en">EN</a>
+        <a href="/ja/versions/" hreflang="ja" aria-current="page">JA</a>
+      </div>
+      <a class="btn btn-ghost btn-small" href="/ja/">Web サイトに戻る</a>
+    </div>
+  </header>
+
+  <main id="main" class="legal">
+    <article>
+      <p class="kicker">Topogenia</p>
+      <h1>バージョン</h1>
+      <p class="lead">Topogenia の最新バージョンと、そのダウンロードおよび SHA-256 ハッシュ値です。</p>
+      <div id="versions-verdict" class="versions-verdict" aria-live="polite"></div>
+
+      <section aria-labelledby="historique">
+        <h2 id="historique">履歴</h2>
+        <ol class="versions-list">
+        <li id="version-3.6.0">
+          <h3>3.6.0 · 2026年12月29日</h3>
+          <p>画面・ヘルプ・ユーザーマニュアルの日本語対応（18 言語、2 言語対応のサンプル 3 件）、PC モードに同梱のオフラインのテキスト読み上げ用ローカル音声 3 種（フランス語・英語・日本語、AVX2 対応プロセッサー）、ワークショップのメモ、「要確認」マーク、マップへの画像添付、ホワイトボードの 1～4 枚の写真からのプロジェクト作成、シートと各種出力（発表、動画、PowerPoint スライド、日本語を検索できる PDF、改善報告書、Excel、Markdown、BPMN 2.0）の翻訳、停止・再開対応のバッチ翻訳、および「3.5 互換」エクスポート。</p>
+          <p><a href="/ja/version-3-6/">このバージョンの紹介</a></p>
+          <ul class="versions-files">
+            <li><a href="https://github.com/PeterBarcauti/topogenia-site/releases/download/v3.6.0/Topogenia-3.6.0-portable.zip">ポータブル版（ZIP）</a><br><span class="versions-sha">SHA-256 <code>b424144bffba8204707a73864097d09dad0743c1336ee82c62124f0700d14f37</code></span></li>
+          </ul>
+        </li>
+        <li id="version-3.5.0">
+          <h3>3.5.0 · 2026年11月30日</h3>
+          <p><span lang="en">Presentation exported as a subtitled video, optionally with the Windows voice, a project linked to a file in a shared folder, named milestones and “Before and after”, a rule set cited on the steps, external files opened as Confidential, an arrow reconnected without losing its label and a guided tour on first launch.</span>（英語）</p>
+          <ul class="versions-files">
+            <li><a href="https://github.com/PeterBarcauti/topogenia-site/releases/download/v3.5.0/Topogenia-3.5.0-portable.zip">ポータブル版（ZIP）</a><br><span class="versions-sha">SHA-256 <code>7c3e3a6b9737ba651b3bd26de4e167747beb2465f14a2b15cc1742384a258b0d</code></span></li>
+          </ul>
+        </li>
+        <li id="version-3.4.0">
+          <h3>3.4.0 · 2026年11月23日</h3>
+          <p><span lang="en">Search across projects, template gallery and collections (.pmaps), action plan on screen, a project as a single document, a new home page and the versions page.</span>（英語）</p>
+          <ul class="versions-files">
+            <li><a href="https://github.com/PeterBarcauti/topogenia-site/releases/download/v3.4.0/Topogenia-3.4.0-portable.zip">ポータブル版（ZIP）</a><br><span class="versions-sha">SHA-256 <code>7236eb085dcbce4f6b720123da9ca0757fc25403a2a7295b8d1b79b390d4387f</code></span></li>
+          </ul>
+        </li>
+        </ol>
+        <p><a href="/ja/versions/feed.xml">バージョンの Atom フィード</a></p>
+      </section>
+
+      <section>
+        <p>Topogenia から開いた場合、このページは、インストールされているバージョンを、お使いの PC 上でアドレスから読み取ります。ブラウザーはアドレスのこの部分を送信せず、ページも何も送信しません。アクセスしたほかのアドレスと同じく、ブラウザーの履歴には残ります。 <a href="/confidentialite.html?lang=ja">プライバシーポリシー</a></p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="footer legal-foot">
+    <p class="foot-copy">© 2026 Peter Barcauti · <a href="/ja/about/">Topogenia について</a> · <a href="/mentions-legales.html?lang=ja">法的情報</a> · <a href="/ja/templates/">テンプレート</a> · <a href="/ja/it-departments/">IT 部門の方へ</a> · <a href="/ja/versions/feed.xml">バージョンの Atom フィード</a></p>
+    <p class="foot-copy foot-translation">このサイトの日本語テキストは、AI が翻訳して確認したものです。日本語を母語とする人による校正は受けていません。<a href="https://github.com/PeterBarcauti/topogenia/issues">誤った表現を報告する</a></p>
+  </footer>
+</body>
+</html>

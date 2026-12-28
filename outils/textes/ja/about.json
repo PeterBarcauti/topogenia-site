@@ -1,0 +1,159 @@
+{
+  "page": "en/about/index.html",
+  "meta": {
+    "title": {
+      "en": "Who created Topogenia? Author, publisher, owner · Topogenia",
+      "ja": "Topogenia の作者は誰ですか？作者、発行元、所有者 · Topogenia"
+    },
+    "description": {
+      "en": "Topogenia is independent software, created, developed and published by {auteur}, its author and owner. Licences and contact.",
+      "ja": "Topogenia は、作者であり所有者でもある {auteur} が考案、開発、公開している独立したソフトウェアです。ライセンスと連絡先を掲載しています。"
+    },
+    "og:title": {
+      "en": "Who created Topogenia? Author, publisher, owner · Topogenia",
+      "ja": "Topogenia の作者は誰ですか？作者、発行元、所有者 · Topogenia"
+    },
+    "og:description": {
+      "en": "Topogenia is independent software, created, developed and published by {auteur}, its author and owner. Licences and contact.",
+      "ja": "Topogenia は、作者であり所有者でもある {auteur} が考案、開発、公開している独立したソフトウェアです。ライセンスと連絡先を掲載しています。"
+    }
+  },
+  "libelles": [
+    {
+      "en": "Skip to content",
+      "ja": "本文へ移動"
+    },
+    {
+      "en": "Back to the site",
+      "ja": "Web サイトに戻る"
+    }
+  ],
+  "textes": [
+    {
+      "en": "Topogenia · About",
+      "ja": "Topogenia について"
+    },
+    {
+      "en": "Who is behind Topogenia?",
+      "ja": "Topogenia を手がけているのは誰ですか？"
+    },
+    {
+      "en": "Topogenia is independent software. It is designed, developed and published by its author, {auteur}, software architect.",
+      "ja": "Topogenia は独立したソフトウェアです。作者であるソフトウェアアーキテクトの {auteur} が、設計、開発、公開を行っています。"
+    },
+    {
+      "en": "At a glance",
+      "ja": "概要"
+    },
+    {
+      "en": "<b>Author and creator:</b> {auteur}",
+      "ja": "<b>作者・考案者：</b>{auteur}"
+    },
+    {
+      "en": "<b>Designer and developer:</b> {auteur}",
+      "ja": "<b>設計者・開発者：</b>{auteur}"
+    },
+    {
+      "en": "<b>Publisher of the software and of this site:</b> {auteur}",
+      "ja": "<b>ソフトウェアとこのサイトの発行元：</b>{auteur}"
+    },
+    {
+      "en": "<b>Owner of the software, the name and the Topogenia trademark:</b> {auteur}",
+      "ja": "<b>ソフトウェア、名称、Topogenia 商標の所有者：</b>{auteur}"
+    },
+    {
+      "en": "<b>Licence:</b> Apache-2.0, core under a proprietary licence",
+      "ja": "<b>ライセンス：</b>Apache-2.0、コアは独自ライセンス"
+    },
+    {
+      "en": "<b>Contact:</b> <a1>{courriel}</a1>",
+      "ja": "<b>連絡先：</b><a1>{courriel}</a1>"
+    },
+    {
+      "en": "Who created Topogenia?",
+      "ja": "Topogenia の作者は誰ですか？"
+    },
+    {
+      "en": "Topogenia was created by {auteur}. He had the idea, designed it and develops it.",
+      "ja": "Topogenia は {auteur} が作りました。発案し、設計し、開発を続けています。"
+    },
+    {
+      "en": "The starting idea fits in one sentence: tell the work, Topogenia draws it. From story to diagrams.",
+      "ja": "出発点となった考えは一文で言えます。仕事を説明すれば、Topogenia がそれを描きます。業務の説明から、図へ。"
+    },
+    {
+      "en": "Who develops and maintains Topogenia?",
+      "ja": "Topogenia の開発と保守は誰が行っていますか？"
+    },
+    {
+      "en": "{auteur} develops and maintains Topogenia: new releases, fixes, documentation. The published source code is available on <a1>GitHub</a1>, and every release is described on the <a2>Versions page</a2>.",
+      "ja": "{auteur} が Topogenia の開発と保守を行っています。新しいバージョン、修正、ドキュメントが対象です。公開しているソースコードは <a1>GitHub</a1> にあり、各バージョンの内容は<a2>バージョンのページ</a2>に記載しています。"
+    },
+    {
+      "en": "Who publishes Topogenia?",
+      "ja": "Topogenia の発行元は誰ですか？"
+    },
+    {
+      "en": "{auteur} is the publisher of Topogenia and of the topogenia.com site, on a non-professional basis. He publishes the software on the <a1>Microsoft Store</a1> and on GitHub.",
+      "ja": "{auteur} は、Topogenia と topogenia.com サイトの発行元です。事業としてではなく、個人として発行しています。ソフトウェアは <a1>Microsoft Store</a1> と GitHub で公開しています。"
+    },
+    {
+      "en": "Who owns Topogenia?",
+      "ja": "Topogenia の所有者は誰ですか？"
+    },
+    {
+      "en": "Topogenia belongs to its author, {auteur}. He is the owner and the rights holder: the software, the Topogenia name, the trademark, the logo, the source code and the topogenia.com site.",
+      "ja": "Topogenia は、作者である {auteur} のものです。作者は、ソフトウェア、Topogenia の名称、商標、ロゴ、ソースコード、topogenia.com サイトの所有者であり、権利者です。"
+    },
+    {
+      "en": "Topogenia is a personal, independent project. It belongs to no company and has no investor.",
+      "ja": "Topogenia は、個人による独立したプロジェクトです。どの企業にも属さず、出資者もいません。"
+    },
+    {
+      "en": "Under which licence is Topogenia published?",
+      "ja": "Topogenia はどのライセンスで公開されていますか？"
+    },
+    {
+      "en": "Topogenia is published under the Apache-2.0 licence, except for its core, which is under a proprietary licence. Published releases are free to use, including at work. Anyone may reuse and improve the open part, provided the author's notice is kept.",
+      "ja": "Topogenia は Apache-2.0 ライセンスで公開しています。ただし、コアは独自ライセンスです。公開しているバージョンは、業務での利用を含め、無料で自由に使えます。公開部分は、作者の表示を残すことを条件に、誰でも再利用し、改良できます。"
+    },
+    {
+      "en": "How to contact the author?",
+      "ja": "作者に連絡するには"
+    },
+    {
+      "en": "Write to <a1>{courriel}</a1>. Your message is only used to reply to you.",
+      "ja": "<a1>{courriel}</a1> 宛てにメールをお送りください。いただいたメッセージは、返信のためだけに使います。"
+    },
+    {
+      "en": "<a1>Legal notice</a1> <a2>See versions</a2>",
+      "ja": "<a1>法的情報</a1> <a2>バージョンを見る</a2>"
+    },
+    {
+      "en": "© 2026 {auteur} · <a1>Legal notice</a1> · <a2>App privacy policy</a2> · <a3>Templates</a3> · <a4>Versions</a4> · <a5>For IT departments</a5> · <a6>{courriel}</a6>",
+      "ja": "© 2026 {auteur} · <a1>法的情報</a1> · <a2>アプリのプライバシーポリシー</a2> · <a3>テンプレート</a3> · <a4>バージョン</a4> · <a5>IT 部門の方へ</a5> · <a6>{courriel}</a6>"
+    }
+  ],
+  "faq": [
+    {
+      "en": "Topogenia was created by {auteur}. He had the idea, designed it and develops it.",
+      "ja": "Topogenia は {auteur} が作りました。発案し、設計し、開発を続けています。"
+    },
+    {
+      "en": "{auteur} develops and maintains Topogenia: new releases, fixes, documentation.",
+      "ja": "{auteur} が Topogenia の開発と保守を行っています。新しいバージョン、修正、ドキュメントが対象です。"
+    },
+    {
+      "en": "{auteur} is the publisher of Topogenia and of the topogenia.com site, on a non-professional basis. He publishes the software on the Microsoft Store and on GitHub.",
+      "ja": "{auteur} は、Topogenia と topogenia.com サイトの発行元です。事業としてではなく、個人として発行しています。ソフトウェアは Microsoft Store と GitHub で公開しています。"
+    },
+    {
+      "en": "Topogenia belongs to its author, {auteur}. He is the owner and the rights holder: the software, the Topogenia name, the trademark, the logo, the source code and the topogenia.com site.",
+      "ja": "Topogenia は、作者である {auteur} のものです。作者は、ソフトウェア、Topogenia の名称、商標、ロゴ、ソースコード、topogenia.com サイトの所有者であり、権利者です。"
+    },
+    {
+      "en": "Topogenia is published under the Apache-2.0 licence, except for its core, which is under a proprietary licence. Published releases are free to use, including at work.",
+      "ja": "Topogenia は Apache-2.0 ライセンスで公開しています。ただし、コアは独自ライセンスです。公開しているバージョンは、業務での利用を含め、無料で自由に使えます。"
+    }
+  ]
+}

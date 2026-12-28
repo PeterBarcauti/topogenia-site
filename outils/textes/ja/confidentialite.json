@@ -1,0 +1,221 @@
+{
+  "page": "confidentialite.html (bloc en)",
+  "textes": [
+    {
+      "en": "Topogenia app",
+      "ja": "Topogenia アプリ"
+    },
+    {
+      "en": "Privacy policy",
+      "ja": "プライバシーポリシー"
+    },
+    {
+      "en": "Topogenia runs on your computer. The publisher receives none of your data.",
+      "ja": "Topogenia はお使いの PC で動作します。発行元がお客様のデータを受け取ることはありません。"
+    },
+    {
+      "en": "Version of 29 December 2026. It covers the portable release and the Microsoft Store release, in desktop mode. The topogenia.com website has its own rules, in the <a1>legal notice</a1>.",
+      "ja": "2026年12月29日版。ポータブル版と Microsoft Store 版の PC モードに適用されます。Web サイト topogenia.com には別の規則があり、<a1>法的情報</a1>に記載しています。"
+    },
+    {
+      "en": "In short",
+      "ja": "概要"
+    },
+    {
+      "en": "No account, no analytics, no advertising.",
+      "ja": "アカウントも、アクセス解析も、広告もありません。"
+    },
+    {
+      "en": "Your projects stay in a data file, on your computer. A project is copied to a shared folder only if you save it there yourself.",
+      "ja": "プロジェクトは、お使いの PC 上のデータファイルに保存されます。共有フォルダーにプロジェクトがコピーされるのは、お客様自身がそこに保存した場合だけです。"
+    },
+    {
+      "en": "The AI assistant is optional and turned off by default. With a model installed on your computer, nothing leaves the computer. With an online provider, what you ask goes straight from your computer to that provider, under your own account.",
+      "ja": "AI アシスタントはオプションの機能で、既定では無効です。お使いの PC にインストールしたモデルを使う場合、PC の外には何も送られません。オンラインのプロバイダーを使う場合は、依頼した内容が、お客様自身のアカウントで、お使いの PC からそのプロバイダーへ直接送られます。"
+    },
+    {
+      "en": "The app never goes to the internet to see whether a newer version exists, nor to look for templates: it is your browser that opens a page of the website, when you ask.",
+      "ja": "アプリが、新しいバージョンの有無を確認したりテンプレートを探したりするためにインターネットへ接続することはありません。お客様が操作したときに、ブラウザーが Web サイトのページを開くだけです。"
+    },
+    {
+      "en": "The presentation reads its sentences with a voice of your computer. A natural online voice, a voice of your browser, is optional: if you allow it and then choose it, your browser sends the text read aloud to the service of its maker (Microsoft for Edge, Google for Chrome).",
+      "ja": "発表では、お使いの PC の音声で文を読み上げます。ブラウザーの音声である自然なオンライン音声は任意です。許可したうえで選択した場合は、読み上げるテキストを、ブラウザーがその提供元のサービス（Edge は Microsoft、Chrome は Google）に送信します。"
+    },
+    {
+      "en": "What the app keeps on your computer",
+      "ja": "アプリがお使いの PC に保存するもの"
+    },
+    {
+      "en": "Your projects and the history of their changes: maps, steps, sheets, RACI roles, workshop notes, images attached to maps (rewritten in the browser without their location, date or device metadata), documents referred to, and whatever you write in them, including names of people if you enter any. The name of your Windows account, which signs your changes. Backup copies of the database, and a technical log that records operations without their content.",
+      "ja": "プロジェクトとその変更履歴。マップ、ステップ、シート、RACI 役割、ワークショップのメモ、マップの添付画像（場所、日時、撮影機器などの情報をブラウザー上で取り除いて書き直したもの）、引用した文書のほか、お客様が入力したすべての内容を含みます。人の名前を入力した場合は、その名前も含みます。変更の記録に付く、お使いの Windows アカウントの名前。データベースのバックアップと、操作を内容抜きで記録する技術ログ。"
+    },
+    {
+      "en": "The milestones you set keep, in that same data file, the state of the project at the moment you set them. What you later remove from the project, including a name you had entered, stays readable in a milestone until you delete that milestone.",
+      "ja": "設定したマイルストーンは、設定した時点のプロジェクトの状態を、同じデータファイルに保持します。その後にプロジェクトから削除した内容は、入力していた名前も含め、そのマイルストーンを削除するまでマイルストーンの中で読める状態のまま残ります。"
+    },
+    {
+      "en": "Microsoft Store release: these files are in the app's data folder, which Windows deletes when you uninstall the app. Portable release: they are in the <code>%LOCALAPPDATA%\\Topogenia</code> folder, which you may delete yourself.",
+      "ja": "Microsoft Store 版：これらのファイルはアプリのデータフォルダーにあり、アプリをアンインストールすると Windows が削除します。ポータブル版：<code>%LOCALAPPDATA%\\Topogenia</code> フォルダーにあり、必要に応じてお客様自身で削除できます。"
+    },
+    {
+      "en": "The app opens its interface in your browser, at an address that can only be reached from your computer. Nothing is sent to the publisher.",
+      "ja": "アプリは、お使いの PC からしかアクセスできないアドレスで、ブラウザーに画面を表示します。発行元には何も送信されません。"
+    },
+    {
+      "en": "Your browser keeps, for that local address, your display and presentation preferences and, if you link a project to a shared file, the link to that file: the code and the identifier of the project, the name of the file, the access you granted to it and the marks of the last exchange (a fingerprint of the content, a version number, the time, the date and the size of the file). It keeps neither the content of the project nor an account. This data is erased with the site data of the browser, not by uninstalling the app.",
+      "ja": "ブラウザーは、このローカルアドレスについて、表示と発表の設定を保持します。プロジェクトを共有ファイルに関連付けた場合は、そのファイルとの関連付けも保持します。内容は、プロジェクトのコードと識別子、ファイルの名前、お客様がファイルに与えたアクセス許可、最後のやり取りの記録（内容のハッシュ値、バージョン番号、ファイルの時刻、日付、サイズ）です。プロジェクトの内容やアカウントは保持しません。これらのデータは、ブラウザーのサイトデータを消去すると消えます。アプリをアンインストールしても消えません。"
+    },
+    {
+      "en": "“Open the folder” of a document opens Windows Explorer on the folder you entered. If that folder is on a network share, Windows contacts the server of that share with your account, as when you open it yourself. Nothing is sent to the publisher.",
+      "ja": "文書の「フォルダーを開く」を使うと、お客様が指定したフォルダーが Windows のエクスプローラーで開きます。そのフォルダーがネットワーク共有上にある場合、お客様自身が開くときと同じく、Windows がお客様のアカウントでその共有のサーバーに接続します。発行元には何も送信されません。"
+    },
+    {
+      "en": "The address of a business rule, when it starts with https://, is a link: your browser opens it in a new tab only if you click it, without passing the local address of the app to the site visited. Topogenia never opens that address by itself.",
+      "ja": "業務ルールのアドレスが https:// で始まる場合、そのアドレスはリンクになります。お客様がクリックしたときにだけ、ブラウザーが新しいタブで開きます。開いた先のサイトに、アプリのローカルアドレスが伝わることはありません。Topogenia がこのアドレスを自動的に開くことはありません。"
+    },
+    {
+      "en": "The AI assistant, if you use it",
+      "ja": "AI アシスタントを使う場合"
+    },
+    {
+      "en": "It is set up in the app, in the AI settings, and it is turned off by default. Its connectors are grouped by where the data goes:",
+      "ja": "AI アシスタントは、アプリの「AI の設定」で設定します。既定では無効です。コネクターは、データの送り先ごとに分かれています。"
+    },
+    {
+      "en": "<b>None</b>, the default choice: the app sends nothing. It prepares a prompt, which you copy yourself into the AI of your choice, under your own responsibility.",
+      "ja": "<b>なし</b>（既定の選択）：アプリは何も送信しません。プロンプトを用意するだけです。お客様自身がそれをコピーし、ご自身の責任で、お好みの AI に渡します。"
+    },
+    {
+      "en": "<b>On your computer</b>, Ollama and LM Studio: the app calls the program installed on your computer, at its local address. Nothing leaves the computer, provided the model chosen is installed on it: a “cloud” model offered by Ollama is computed online, by the maker of Ollama.",
+      "ja": "<b>お使いの PC 上</b>（Ollama、LM Studio）：アプリは、お使いの PC にインストールされたプログラムを、そのローカルアドレスで呼び出します。選択したモデルが PC にインストールされている限り、PC の外には何も送られません。Ollama が提供する「cloud」モデルは、Ollama の提供元のもとで、オンラインで処理されます。"
+    },
+    {
+      "en": "<b>Online</b>, Anthropic, AWS Bedrock, Microsoft Azure OpenAI, OpenAI, Google (Gemini), xAI (Grok), Mistral AI, DeepSeek, Moonshot AI (Kimi) and Alibaba Cloud (Qwen): when you send a request, run a batch translation, or send photos of a whiteboard (resized and rewritten on your computer without their file name or shooting metadata), the app sends, from your computer and to the chosen provider only, your request, the files or photos you attach to it, and the content of the project needed to answer. The processing is governed by your agreement with that provider and its privacy policy. Some of these providers process data outside the European Union: choose one knowingly. The publisher receives nothing.",
+      "ja": "<b>オンライン</b>（Anthropic、AWS Bedrock、Microsoft Azure OpenAI、OpenAI、Google（Gemini）、xAI（Grok）、Mistral AI、DeepSeek、Moonshot AI（Kimi）、Alibaba Cloud（Qwen））：依頼を送信するとき、バッチ翻訳を実行するとき、またはホワイトボードの写真（お使いの PC 上で縮小し、ファイル名と撮影時のメタデータを取り除いて書き直したもの）を送信するとき、アプリは、依頼の内容、添付したファイルや写真、回答に必要なプロジェクトの内容を、お使いの PC から、選択したプロバイダーだけに送信します。その処理には、お客様とそのプロバイダーとの契約と、そのプロバイダーのプライバシーポリシーが適用されます。これらのプロバイダーの中には、欧州連合の外でデータを処理するものがあります。そのことを理解したうえで選択してください。発行元は何も受け取りません。"
+    },
+    {
+      "en": "What is sent does not carry the accounts of the project members. What you wrote is sent as it is: it may include names of people you entered, for example the owner of an action. The business rules of the project, the rule numbers cited by its sheets, its attached images and its milestones are never sent to the assistant. Workshop notes are sent only to be translated; a note filed into a sheet becomes part of the text of that sheet.",
+      "ja": "送信される内容に、プロジェクトのメンバーのアカウントは含まれません。お客様が入力した内容はそのまま送信されます。対策の担当者など、入力した人の名前が含まれることがあります。プロジェクトの業務ルール、シートが引用するルールの番号、マップの添付画像、マイルストーンが、アシスタントに送信されることはありません。ワークショップのメモが送信されるのは、翻訳するときだけです。シートに転記したメモは、シートの内容として扱われます。"
+    },
+    {
+      "en": "By default, only projects classified as “Internal” can be sent to the AI. Projects classified as “Confidential” or “Strictly confidential” are only sent if you allow their level in the AI settings.",
+      "ja": "既定では、機密区分が「社内限り」のプロジェクトだけを AI に送信できます。機密区分が「機密」または「極秘」のプロジェクトは、「AI の設定」でお客様がその区分を許可した場合にだけ送信されます。"
+    },
+    {
+      "en": "If the chosen provider asks for an API key, it is stored encrypted on your computer, for your Windows account only, and sent to that provider only. Ollama and LM Studio ask for none. A connector that relies on a connection already set up on your computer, such as AWS Bedrock, stores no key.",
+      "ja": "選択したプロバイダーが API キーを必要とする場合、キーは暗号化してお使いの PC に保存されます。お客様の Windows アカウントだけが使用でき、そのプロバイダーにしか送信されません。Ollama と LM Studio は API キーを必要としません。AWS Bedrock のように、お使いの PC ですでに設定済みの接続を利用するコネクターは、キーを一切保存しません。"
+    },
+    {
+      "en": "Content produced by an AI may be inaccurate. You see each proposal before you apply it.",
+      "ja": "AI が生成した内容は、正確でないことがあります。提案は、適用する前に必ず確認できます。"
+    },
+    {
+      "en": "Reporting an AI reply",
+      "ja": "AI の回答を報告する"
+    },
+    {
+      "en": "The flag at the top of each reply of a model (“Report inappropriate content to the publisher”) opens your email app, with the publisher's address and a subject filled in. Nothing is attached automatically: you choose what you quote. The message is only used to handle your report.",
+      "ja": "モデルの各回答の上部にある旗（「不適切な内容を発行元に報告」）を選ぶと、発行元のアドレスと件名が入力された状態で、メールアプリが開きます。自動的に添付されるものはありません。何を引用するかは、お客様が決めます。メッセージは、報告への対応にのみ使用します。"
+    },
+    {
+      "en": "The presentation voice",
+      "ja": "発表の音声"
+    },
+    {
+      "en": "The presentation can read its sentences aloud, with a local voice on your computer or through the speech synthesis of your browser. The voice is off by default.",
+      "ja": "発表では、お使いの PC 上のローカル音声、またはブラウザーの音声合成を使って、文を声に出して読み上げることができます。音声は既定でオフです。"
+    },
+    {
+      "en": "<b>Voices of the computer</b>: they are the only ones offered by default. Nothing leaves the computer.",
+      "ja": "<b>この PC の音声</b>：既定で選べるのはこの音声だけです。PC の外には何も送られません。"
+    },
+    {
+      "en": "<b>Natural online voice</b>: it is only offered after a question that says where the text goes, and only for a project whose classification is allowed in the AI settings, the same rule as for the assistant. If you choose it, it is not Topogenia but your browser that sends the text read aloud to its maker, Microsoft for Edge, Google for Chrome, under its own privacy policy. This text is everything the presentation says: the steps, the lanes, the pain points, the names of the documents and the presentation comments. Workshop notes are never read aloud or written into the subtitles.",
+      "ja": "<b>自然なオンライン音声</b>：テキストの送り先を示す確認のあとにだけ、選べるようになります。また、「AI の設定」で機密区分が許可されているプロジェクトに限られます。これはアシスタントと同じ規則です。この音声を選択した場合、読み上げるテキストを送信するのは Topogenia ではなく、お使いのブラウザーです。送信先はブラウザーの提供元（Edge は Microsoft、Chrome は Google）で、その提供元のプライバシーポリシーが適用されます。このテキストは、発表が読み上げるすべての内容です。ステップ、レーン、問題点、文書の名前、発表用コメントを含みます。ワークショップのメモが声に出して読み上げられたり、字幕に書き出されたりすることはありません。"
+    },
+    {
+      "en": "You can change your choice at any time, next to the Voice button, with the “Allow online voices” box.",
+      "ja": "選択は、「読み上げ」ボタンの隣にある「オンライン音声を許可」チェックボックスで、いつでも変更できます。"
+    },
+    {
+      "en": "The video of the presentation never uses an online voice (see “Files you export”).",
+      "ja": "発表の動画では、オンライン音声は一切使用しません（「エクスポートするファイル」を参照）。"
+    },
+    {
+      "en": "A company can turn these voices off in Microsoft Edge with the <code>ConfigureOnlineTextToSpeech</code> policy: Edge then offers only the voices of the computer. Chrome has no equivalent policy.",
+      "ja": "企業は、Microsoft Edge のポリシー <code>ConfigureOnlineTextToSpeech</code> で、これらの音声を無効にできます。その場合、Edge で選べるのはこの PC の音声だけになります。Chrome には同等のポリシーはありません。"
+    },
+    {
+      "en": "Files you export",
+      "ja": "エクスポートするファイル"
+    },
+    {
+      "en": "PDFs, PNG and SVG images, PowerPoint slides (.pptx), Excel workbooks, Markdown files, BPMN 2.0 (.bpmn) files, .pmap files, exchange packages (which also carry workshop notes and attached images) and videos of the presentation are saved where you decide. An exchange package leaves out the accounts of the project members, unless you choose to include them; what you wrote stays in it as it is, including the owner of an action. It also carries the milestones of the project, so past states and what has since been removed from them, unless you untick “With the milestones”.",
+      "ja": "PDF、PNG 画像と SVG 画像、PowerPoint スライド（.pptx）、Excel ブック、Markdown ファイル、BPMN 2.0 ファイル（.bpmn）、.pmap ファイル、交換パッケージ（ワークショップのメモと添付画像も含みます）、発表の動画は、お客様が指定した場所に保存されます。交換パッケージには、お客様が含めることを選択しない限り、プロジェクトのメンバーのアカウントは入りません。お客様が入力した内容は、対策の担当者も含め、そのまま入ります。プロジェクトのマイルストーンも入ります。つまり、過去の状態と、そのあとに削除された内容も入ります。入れない場合は、「マイルストーンを含める」のチェックを外してください。"
+    },
+    {
+      "en": "The video of the presentation is made on your computer, by your browser and by the app: nothing leaves the computer to produce it. It is silent unless you tick “With the voice”, a box offered only with a local voice on your computer: the video then carries that voice (a voice shipped with the app, a voice installed in Windows, or a voice pack deposited on the computer), which the app produces on the spot. An online voice is never used for the video. Its subtitles, burned into the picture and copied into a .vtt file, repeat what the presentation says: the steps, the lanes, the pain points, the names of the documents and the presentation comments. The classification of the project stays on every frame. Workshop notes are never read aloud or written into the subtitles.",
+      "ja": "発表の動画は、お使いの PC 上で、ブラウザーとアプリが作成します。作成のために PC の外へ送られるものはありません。「音声を含める」にチェックを入れない限り、動画は無音です。このチェックボックスは、お使いの PC 上のローカル音声を使うときにだけ選べます。その場合、動画にはその音声（アプリに同梱された音声、Windows にインストールされた音声、または PC に配置した音声パック）が入り、音声はアプリがその場で作成します。動画にオンライン音声を使うことはありません。字幕は映像に焼き込まれ、.vtt ファイルにも書き出されます。字幕の内容は、発表が読み上げる内容と同じで、ステップ、レーン、問題点、文書の名前、発表用コメントです。プロジェクトの機密区分は、すべてのフレームに表示されたままになります。ワークショップのメモが声に出して読み上げられたり、字幕に書き出されたりすることはありません。"
+    },
+    {
+      "en": "A project in a shared folder",
+      "ja": "共有フォルダーにあるプロジェクト"
+    },
+    {
+      "en": "If you decide so, a project is also saved in a .topogenia file in a folder you choose, for example a network drive or a folder that the sync tool of your computer copies elsewhere. It is your browser, Chrome or Edge, that reads and writes that file, through the Windows window where you choose it and then with the permission it asks you for. Topogenia connects to no service and does not know where the file is. Nothing is written in that file without an action of yours: “Save as…” or “Save in the shared file” (Ctrl+S).",
+      "ja": "お客様が選択した場合、プロジェクトは、お客様が指定したフォルダーの .topogenia ファイルにも保存されます。たとえば、ネットワークドライブや、お使いの PC の同期ツールが別の場所へコピーするフォルダーです。このファイルを読み書きするのは、お使いのブラウザー（Chrome または Edge）です。ファイルを選ぶ Windows のウィンドウを通じて、そのあとはブラウザーがお客様に求める許可のもとで行います。Topogenia はどのサービスにも接続せず、ファイルの場所も把握しません。「名前を付けて保存…」または「共有ファイルに保存」（Ctrl+S）というお客様の操作なしに、このファイルに何かが書き込まれることはありません。"
+    },
+    {
+      "en": "That file holds the whole project and its milestones, without the accounts of the members or the authors. What you wrote stays in it as it is, including the name of a person you entered. Once in the folder, it is read by whoever has access to that folder, and carried by the file server or by the sync tool that holds that folder, under their own rules. Nothing is sent to the publisher.",
+      "ja": "このファイルには、プロジェクト全体とそのマイルストーンが入ります。メンバーのアカウントと作成者は入りません。お客様が入力した内容は、入力した人の名前も含め、そのまま入ります。フォルダーに置かれたファイルは、そのフォルダーにアクセスできる人が読むことができます。また、そのフォルダーを管理するファイルサーバーや同期ツールが、それぞれの規則に従って転送します。発行元には何も送信されません。"
+    },
+    {
+      "en": "Updates and templates",
+      "ja": "更新プログラムとテンプレート"
+    },
+    {
+      "en": "The app contacts neither the website nor the Microsoft Store to see whether a version exists or to look for templates: it downloads or installs nothing. It only knows the number of its version and the day it was published.",
+      "ja": "アプリは、バージョンの有無を確認したりテンプレートを探したりするために、Web サイトにも Microsoft Store にも接続しません。何もダウンロードせず、何もインストールしません。アプリが把握しているのは、自身のバージョン番号と公開日だけです。"
+    },
+    {
+      "en": "“Check for updates” (Help menu, account menu, reminder on the home page) and “Template gallery” (home page) open a page of topogenia.com in a new tab of your browser, only when you click. In the Microsoft Store release, “Check for updates” opens the app's page in the Store.",
+      "ja": "「更新プログラムを確認」（「ヘルプ」メニュー、アカウントメニュー、ホームのリマインダー）と「テンプレートギャラリー」（ホーム）は、お客様がクリックしたときにだけ、ブラウザーの新しいタブで topogenia.com のページを開きます。Microsoft Store 版では、「更新プログラムを確認」は Store のアプリのページを開きます。"
+    },
+    {
+      "en": "The number of your version is written in the address of the versions page, after the # sign. The browser never sends that part of the address to the website: the website receives an ordinary visit to the page, without that number and without the local address of your computer. The full address, number included, does stay in your browser history, and if you have turned on the synchronisation of your account (Edge, Chrome, Firefox…), that history is copied to the browser's publisher. The page reads the number on the spot, in your browser, and compares it with its own list of versions. It does not send it to anyone, does not keep it, does not measure audience (no analytics) and loads nothing from third parties. As with any page of the website, the host logs the IP address of visitors (see the <a1>legal notice</a1>).",
+      "ja": "お使いのバージョンの番号は、バージョンページのアドレスの # 記号のあとに書かれています。ブラウザーは、アドレスのこの部分を Web サイトに送信しません。Web サイトが受け取るのは通常のページ閲覧だけで、この番号も、お使いの PC のローカルアドレスも含まれません。ただし、番号を含む完全なアドレスは、ブラウザーの履歴に残ります。アカウントの同期（Edge、Chrome、Firefox…）を有効にしている場合、この履歴はブラウザーの提供元にコピーされます。ページは、お使いのブラウザーの中でその番号を読み取り、ページ自身のバージョン一覧と比較します。番号をだれにも送信せず、保持せず、アクセス解析を行わず、第三者のものを何も読み込みません。Web サイトのどのページでも同じですが、ホスティング事業者は閲覧者の IP アドレスを記録します（<a1>法的情報</a1>を参照）。"
+    },
+    {
+      "en": "The templates of the gallery are files that your browser downloads, like any file from a website: you then open them in the app, from your computer. The app fetches nothing from the website.",
+      "ja": "ギャラリーのテンプレートは、Web サイトのほかのファイルと同じように、ブラウザーがダウンロードするファイルです。ダウンロードしたあと、お使いの PC からアプリで開きます。アプリが Web サイトから何かを取得することはありません。"
+    },
+    {
+      "en": "A company can hide all these links (the “Check for updates” line, the reminder and the “Template gallery”) with the <code>SiteLinks</code> operating setting; the rest of the app does not change.",
+      "ja": "企業は、運用設定 <code>SiteLinks</code> で、これらのリンク（「更新プログラムを確認」の行、リマインダー、「テンプレートギャラリー」）をすべて非表示にできます。アプリのそれ以外の部分は変わりません。"
+    },
+    {
+      "en": "Microsoft Store",
+      "ja": "Microsoft Store"
+    },
+    {
+      "en": "Microsoft processes data related to installation and updates under its own <a1>privacy statement</a1>. Topogenia adds no analytics service to it.",
+      "ja": "インストールと更新プログラムに関するデータは、Microsoft が自社の<a1>プライバシーに関する声明</a1>に従って処理します。Topogenia がそこにアクセス解析のサービスを加えることはありません。"
+    },
+    {
+      "en": "Your rights and contact",
+      "ja": "お客様の権利とお問い合わせ"
+    },
+    {
+      "en": "The publisher holds none of your data: there is nothing to give you or to erase. Your local data is erased by uninstalling the app, or, for the portable release, by deleting the folder where it is stored. A file saved in a shared folder, like any exported file, stays where it is: delete it yourself, or contact whoever holds that folder. For anything sent to an AI provider, contact that provider; for the text read by an online voice, the maker of your browser.",
+      "ja": "発行元は、お客様のデータを一切保有していません。そのため、開示するものも消去するものもありません。ローカルのデータは、アプリをアンインストールすると消えます。ポータブル版では、データが保存されているフォルダーを削除すると消えます。共有フォルダーに保存したファイルは、エクスポートしたほかのファイルと同じく、その場所に残ります。お客様自身で削除するか、そのフォルダーの管理者にお問い合わせください。AI プロバイダーに送信した内容については、そのプロバイダーにお問い合わせください。オンライン音声が読み上げたテキストについては、お使いのブラウザーの提供元にお問い合わせください。"
+    },
+    {
+      "en": "Topogenia is not directed at children.",
+      "ja": "Topogenia は、子どもを対象としていません。"
+    },
+    {
+      "en": "Any question: <a1>{courriel}</a1>. Any change to this policy is published on this page, with its date.",
+      "ja": "ご質問は <a1>{courriel}</a1> までお寄せください。このポリシーの変更は、日付を付けてこのページで公開します。"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- confidentialite.html -->
-<!-- Politique de confidentialité de l'application Topogenia (version portable et Microsoft Store), en français et en anglais -->
-<html lang="fr" data-title-en="Privacy policy · Topogenia" data-lang-default="browser">
+<!-- Politique de confidentialité de l'application Topogenia (version portable et Microsoft Store), en français et en anglais ; le bloc d'une autre langue (japonais) est fabriqué par outils/page-en.cjs à partir du bloc anglais : ne pas le modifier à la main -->
+<html lang="fr" data-title-en="Privacy policy · Topogenia" data-title-ja="プライバシーポリシー · Topogenia" data-lang-default="browser" data-lang-fallback="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,10 +22,11 @@
     </a>
     <div class="nav-end">
       <div class="lang" role="group" aria-label="Langue / Language">
-        <button type="button" data-lang="fr" aria-pressed="true">FR</button>
-        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="fr" data-home="./" aria-pressed="true">FR</button>
+        <button type="button" data-lang="en" data-home="en/" aria-pressed="false">EN</button>
+        <button type="button" data-lang="ja" data-home="ja/" aria-pressed="false">JA</button>
       </div>
-      <a class="btn btn-ghost btn-small" id="back-link" href="./"><span data-lang-block="fr">Retour au site</span><span data-lang-block="en" hidden>Back to the site</span></a>
+      <a class="btn btn-ghost btn-small" id="back-link" href="./"><span data-lang-block="fr">Retour au site</span><span data-lang-block="en" hidden>Back to the site</span><span data-lang-block="ja" hidden>Web サイトに戻る</span></a>
     </div>
   </header>
 
@@ -34,7 +35,7 @@
       <p class="kicker">Application Topogenia</p>
       <h1>Confidentialité</h1>
       <p class="lead">Topogenia fonctionne sur votre ordinateur. L'éditeur ne reçoit aucune de vos données.</p>
-      <p>Version du 30 novembre 2026. Elle vaut pour la version portable et pour la version du Microsoft Store, en mode Poste. Le site topogenia.com a ses propres règles, dans les <a href="mentions-legales.html">mentions légales</a>.</p>
+      <p>Version du 29 décembre 2026. Elle vaut pour la version portable et pour la version du Microsoft Store, en mode Poste. Le site topogenia.com a ses propres règles, dans les <a href="mentions-legales.html">mentions légales</a>.</p>
 
       <section>
         <h2>En bref</h2>
@@ -49,7 +50,7 @@
 
       <section>
         <h2>Ce que l'application garde sur votre ordinateur</h2>
-        <p>Vos projets et l'historique de leurs modifications : cartes, étapes, fiches, rôles RACI, documents cités, et tout ce que vous y écrivez, y compris des noms de personnes si vous en saisissez. Le nom de votre compte Windows, qui signe vos modifications. Des copies de sauvegarde de la base, et un journal technique qui note les opérations sans leur contenu.</p>
+        <p>Vos projets et l'historique de leurs modifications : cartes, étapes, fiches, rôles RACI, notes d'atelier, images jointes aux cartes (réécrites dans le navigateur sans leurs informations de lieu, de date ni d'appareil), documents cités, et tout ce que vous y écrivez, y compris des noms de personnes si vous en saisissez. Le nom de votre compte Windows, qui signe vos modifications. Des copies de sauvegarde de la base, et un journal technique qui note les opérations sans leur contenu.</p>
         <p>Les jalons que vous posez gardent, dans ce même fichier de données, l'état du projet au moment où vous les posez. Ce que vous retirez ensuite du projet, y compris un nom que vous aviez saisi, reste lisible dans un jalon jusqu'à ce que vous supprimiez ce jalon.</p>
         <p>Version du Microsoft Store : ces fichiers sont dans le dossier de données de l'application, que Windows efface quand vous la désinstallez. Version portable : ils sont dans le dossier <code>%LOCALAPPDATA%\Topogenia</code>, à supprimer vous-même si vous le souhaitez.</p>
         <p>L'application ouvre son interface dans votre navigateur, à une adresse qui n'est joignable que depuis votre ordinateur. Rien n'est envoyé à l'éditeur.</p>
@@ -64,10 +65,10 @@
         <ul>
           <li><b>Aucun</b>, le choix par défaut : l'application ne transmet rien. Elle prépare une consigne, que vous copiez vous-même vers l'IA de votre choix, sous votre responsabilité.</li>
           <li><b>Sur votre ordinateur</b>, Ollama et LM Studio : l'application appelle le programme installé sur votre ordinateur, à son adresse locale. Rien ne quitte l'ordinateur, à condition que le modèle choisi y soit installé : un modèle « cloud » proposé par Ollama est calculé en ligne, chez l'éditeur d'Ollama.</li>
-          <li><b>En ligne</b>, Anthropic, AWS Bedrock, Microsoft Azure OpenAI, OpenAI, Google (Gemini), xAI (Grok), Mistral AI, DeepSeek, Moonshot AI (Kimi) et Alibaba Cloud (Qwen) : quand vous envoyez une demande, l'application transmet, depuis votre ordinateur et vers le seul fournisseur choisi, votre demande, les fichiers que vous y joignez, et le contenu du projet utile à la réponse. Le traitement relève de votre contrat avec ce fournisseur et de sa politique de confidentialité. Certains de ces fournisseurs traitent les données hors de l'Union européenne : choisissez-le en connaissance de cause. L'éditeur ne reçoit rien.</li>
+          <li><b>En ligne</b>, Anthropic, AWS Bedrock, Microsoft Azure OpenAI, OpenAI, Google (Gemini), xAI (Grok), Mistral AI, DeepSeek, Moonshot AI (Kimi) et Alibaba Cloud (Qwen) : quand vous envoyez une demande, lancez une traduction par lots ou envoyez les photos d'un tableau blanc (réduites et réécrites sur votre ordinateur sans nom de fichier ni métadonnées de prise de vue), l'application transmet, depuis votre ordinateur et vers le seul fournisseur choisi, votre demande, les fichiers ou photos que vous y joignez, et le contenu du projet utile à la réponse. Le traitement relève de votre contrat avec ce fournisseur et de sa politique de confidentialité. Certains de ces fournisseurs traitent les données hors de l'Union européenne : choisissez-le en connaissance de cause. L'éditeur ne reçoit rien.</li>
         </ul>
-        <p>Ce qui part ne porte pas les comptes des membres du projet. Ce que vous avez écrit part tel quel : il peut comprendre des noms de personnes que vous avez saisis, par exemple le responsable d'une action. Les règles de gestion du projet, les numéros de règles cités par ses fiches et ses jalons ne sont jamais envoyés à l'assistant.</p>
-        <p>Par défaut, seuls les projets classés « Interne » peuvent être envoyés à l'IA. Les projets confidentiels ne partent que si vous l'autorisez dans les paramètres de l'IA.</p>
+        <p>Ce qui part ne porte pas les comptes des membres du projet. Ce que vous avez écrit part tel quel : il peut comprendre des noms de personnes que vous avez saisis, par exemple le responsable d'une action. Les règles de gestion du projet, les numéros de règles cités par ses fiches, ses images jointes et ses jalons ne sont jamais envoyés à l'assistant. Les notes d'atelier ne partent que pour être traduites ; une note rangée dans une fiche devient du texte de cette fiche.</p>
+        <p>Par défaut, seuls les projets classés « Interne » peuvent être envoyés à l'IA. Les projets classés « Confidentiel » ou « Strictement confidentiel » ne partent que si vous autorisez leur niveau dans les paramètres de l'IA.</p>
         <p>Si le fournisseur choisi demande une clé d'API, elle est enregistrée chiffrée sur votre ordinateur, pour votre seul compte Windows, et n'est transmise qu'à ce fournisseur. Ollama et LM Studio n'en demandent pas. Un connecteur qui s'appuie sur une connexion déjà configurée sur votre ordinateur, comme AWS Bedrock, n'enregistre aucune clé.</p>
         <p>Le contenu produit par une IA peut être inexact. Vous voyez chaque proposition avant de l'appliquer.</p>
       </section>
@@ -79,10 +80,10 @@
 
       <section>
         <h2>La voix de la présentation</h2>
-        <p>La présentation peut lire ses phrases à voix haute, par la synthèse vocale de votre navigateur. La voix est éteinte par défaut.</p>
+        <p>La présentation peut lire ses phrases à voix haute, avec une voix locale de votre ordinateur ou par la synthèse vocale de votre navigateur. La voix est éteinte par défaut.</p>
         <ul>
           <li><b>Voix de l'ordinateur</b> : elles sont les seules proposées par défaut. Rien ne quitte l'ordinateur.</li>
-          <li><b>Voix naturelle en ligne</b> : elle n'est proposée qu'après une question qui dit où part le texte, et seulement pour un projet dont la classification est autorisée dans les paramètres de l'IA, la même règle que pour l'assistant. Si vous la choisissez, ce n'est pas Topogenia mais votre navigateur qui envoie le texte lu à son éditeur, Microsoft pour Edge, Google pour Chrome, sous sa propre politique de confidentialité. Ce texte est tout ce que la présentation dit : les étapes, les couloirs, les irritants, les noms des documents et les commentaires de présentation.</li>
+          <li><b>Voix naturelle en ligne</b> : elle n'est proposée qu'après une question qui dit où part le texte, et seulement pour un projet dont la classification est autorisée dans les paramètres de l'IA, la même règle que pour l'assistant. Si vous la choisissez, ce n'est pas Topogenia mais votre navigateur qui envoie le texte lu à son éditeur, Microsoft pour Edge, Google pour Chrome, sous sa propre politique de confidentialité. Ce texte est tout ce que la présentation dit : les étapes, les couloirs, les irritants, les noms des documents et les commentaires de présentation. Les notes d'atelier ne sont jamais lues à voix haute ni écrites dans les sous-titres.</li>
         </ul>
         <p>Votre choix se change à tout moment, à côté du bouton Voix, par la case « Autoriser les voix en ligne ».</p>
         <p>La vidéo de la présentation n'emploie jamais une voix en ligne (voir « Fichiers que vous exportez »).</p>
@@ -91,8 +92,8 @@
 
       <section>
         <h2>Fichiers que vous exportez</h2>
-        <p>PDF, images PNG et SVG, classeurs Excel, fichiers Markdown, fichiers BPMN 2.0 (.bpmn), fichiers .pmap, paquets d'échange et vidéos de la présentation sont enregistrés là où vous le décidez. Un paquet d'échange laisse de côté les comptes des membres du projet, sauf si vous choisissez de les inclure ; ce que vous avez écrit y reste tel quel, y compris le responsable d'une action. Il emporte aussi les jalons du projet, donc des états passés et ce qui en a été retiré depuis, sauf si vous décochez « Avec les jalons ».</p>
-        <p>La vidéo de la présentation est fabriquée sur votre ordinateur, par votre navigateur et par l'application : rien ne quitte l'ordinateur pour la produire. Elle est muette, sauf si vous cochez « Avec la voix », case proposée seulement quand la présentation lit avec une voix de votre ordinateur : la vidéo porte alors cette voix installée dans Windows, que l'application fabrique sur place. Une voix en ligne n'est jamais employée pour la vidéo. Ses sous-titres, incrustés dans l'image et recopiés dans un fichier .vtt, reprennent ce que la présentation dit : les étapes, les couloirs, les irritants, les noms des documents et les commentaires de présentation. La classification du projet reste affichée sur chaque image.</p>
+        <p>PDF, images PNG et SVG, diapositives PowerPoint (.pptx), classeurs Excel, fichiers Markdown, fichiers BPMN 2.0 (.bpmn), fichiers .pmap, paquets d'échange (qui incluent aussi les notes d'atelier et les images jointes) et vidéos de la présentation sont enregistrés là où vous le décidez. Un paquet d'échange laisse de côté les comptes des membres du projet, sauf si vous choisissez de les inclure ; ce que vous avez écrit y reste tel quel, y compris le responsable d'une action. Il emporte aussi les jalons du projet, donc des états passés et ce qui en a été retiré depuis, sauf si vous décochez « Avec les jalons ».</p>
+        <p>La vidéo de la présentation est fabriquée sur votre ordinateur, par votre navigateur et par l'application : rien ne quitte l'ordinateur pour la produire. Elle est muette, sauf si vous cochez « Avec la voix », case proposée seulement avec une voix locale sur votre ordinateur : la vidéo porte alors cette voix (voix livrée avec l'application, voix de Windows ou pack vocal déposé sur l'ordinateur), que l'application fabrique sur place. Une voix en ligne n'est jamais employée pour la vidéo. Ses sous-titres, incrustés dans l'image et recopiés dans un fichier .vtt, reprennent ce que la présentation dit : les étapes, les couloirs, les irritants, les noms des documents et les commentaires de présentation. La classification du projet reste affichée sur chaque image. Les notes d'atelier ne sont jamais lues à voix haute ni écrites dans les sous-titres.</p>
       </section>
 
       <section>
@@ -117,7 +118,7 @@
 
       <section>
         <h2>Vos droits et le contact</h2>
-        <p>L'éditeur ne détient aucune de vos données : il n'a rien à vous communiquer ni à effacer. Vos données locales s'effacent en désinstallant l'application, ou en supprimant son dossier pour la version portable. Un fichier enregistré dans un dossier partagé, comme tout fichier exporté, reste là où il est : supprimez-le vous-même, ou adressez-vous à ceux qui tiennent ce dossier. Pour ce qui a été envoyé à un fournisseur d'IA, adressez-vous à lui ; pour le texte lu par une voix en ligne, à l'éditeur de votre navigateur.</p>
+        <p>L'éditeur ne détient aucune de vos données : il n'a rien à vous communiquer ni à effacer. Vos données locales s'effacent en désinstallant l'application, ou, pour la version portable, en supprimant le dossier où elles sont enregistrées. Un fichier enregistré dans un dossier partagé, comme tout fichier exporté, reste là où il est : supprimez-le vous-même, ou adressez-vous à ceux qui tiennent ce dossier. Pour ce qui a été envoyé à un fournisseur d'IA, adressez-vous à lui ; pour le texte lu par une voix en ligne, à l'éditeur de votre navigateur.</p>
         <p>Topogenia ne s'adresse pas aux enfants.</p>
         <p>Une question : <a href="mailto:Peter.Barcauti@topogenia.com">Peter.Barcauti@topogenia.com</a>. Toute modification de cette politique est publiée sur cette page, avec sa date.</p>
       </section>
@@ -127,7 +128,7 @@
       <p class="kicker">Topogenia app</p>
       <h1>Privacy policy</h1>
       <p class="lead">Topogenia runs on your computer. The publisher receives none of your data.</p>
-      <p>Version of 30 November 2026. It covers the portable release and the Microsoft Store release, in desktop mode. The topogenia.com website has its own rules, in the <a href="mentions-legales.html">legal notice</a>.</p>
+      <p>Version of 29 December 2026. It covers the portable release and the Microsoft Store release, in desktop mode. The topogenia.com website has its own rules, in the <a href="mentions-legales.html">legal notice</a>.</p>
 
       <section>
         <h2>In short</h2>
@@ -142,7 +143,7 @@
 
       <section>
         <h2>What the app keeps on your computer</h2>
-        <p>Your projects and the history of their changes: maps, steps, sheets, RACI roles, documents referred to, and whatever you write in them, including names of people if you enter any. The name of your Windows account, which signs your changes. Backup copies of the database, and a technical log that records operations without their content.</p>
+        <p>Your projects and the history of their changes: maps, steps, sheets, RACI roles, workshop notes, images attached to maps (rewritten in the browser without their location, date or device metadata), documents referred to, and whatever you write in them, including names of people if you enter any. The name of your Windows account, which signs your changes. Backup copies of the database, and a technical log that records operations without their content.</p>
         <p>The milestones you set keep, in that same data file, the state of the project at the moment you set them. What you later remove from the project, including a name you had entered, stays readable in a milestone until you delete that milestone.</p>
         <p>Microsoft Store release: these files are in the app's data folder, which Windows deletes when you uninstall the app. Portable release: they are in the <code>%LOCALAPPDATA%\Topogenia</code> folder, which you may delete yourself.</p>
         <p>The app opens its interface in your browser, at an address that can only be reached from your computer. Nothing is sent to the publisher.</p>
@@ -157,10 +158,10 @@
         <ul>
           <li><b>None</b>, the default choice: the app sends nothing. It prepares a prompt, which you copy yourself into the AI of your choice, under your own responsibility.</li>
           <li><b>On your computer</b>, Ollama and LM Studio: the app calls the program installed on your computer, at its local address. Nothing leaves the computer, provided the model chosen is installed on it: a “cloud” model offered by Ollama is computed online, by the maker of Ollama.</li>
-          <li><b>Online</b>, Anthropic, AWS Bedrock, Microsoft Azure OpenAI, OpenAI, Google (Gemini), xAI (Grok), Mistral AI, DeepSeek, Moonshot AI (Kimi) and Alibaba Cloud (Qwen): when you send a request, the app sends, from your computer and to the chosen provider only, your request, the files you attach to it, and the content of the project needed to answer. The processing is governed by your agreement with that provider and its privacy policy. Some of these providers process data outside the European Union: choose one knowingly. The publisher receives nothing.</li>
+          <li><b>Online</b>, Anthropic, AWS Bedrock, Microsoft Azure OpenAI, OpenAI, Google (Gemini), xAI (Grok), Mistral AI, DeepSeek, Moonshot AI (Kimi) and Alibaba Cloud (Qwen): when you send a request, run a batch translation, or send photos of a whiteboard (resized and rewritten on your computer without their file name or shooting metadata), the app sends, from your computer and to the chosen provider only, your request, the files or photos you attach to it, and the content of the project needed to answer. The processing is governed by your agreement with that provider and its privacy policy. Some of these providers process data outside the European Union: choose one knowingly. The publisher receives nothing.</li>
         </ul>
-        <p>What is sent does not carry the accounts of the project members. What you wrote is sent as it is: it may include names of people you entered, for example the owner of an action. The business rules of the project, the rule numbers cited by its sheets and its milestones are never sent to the assistant.</p>
-        <p>By default, only projects classified as “Internal” can be sent to the AI. Confidential projects are only sent if you allow it in the AI settings.</p>
+        <p>What is sent does not carry the accounts of the project members. What you wrote is sent as it is: it may include names of people you entered, for example the owner of an action. The business rules of the project, the rule numbers cited by its sheets, its attached images and its milestones are never sent to the assistant. Workshop notes are sent only to be translated; a note filed into a sheet becomes part of the text of that sheet.</p>
+        <p>By default, only projects classified as “Internal” can be sent to the AI. Projects classified as “Confidential” or “Strictly confidential” are only sent if you allow their level in the AI settings.</p>
         <p>If the chosen provider asks for an API key, it is stored encrypted on your computer, for your Windows account only, and sent to that provider only. Ollama and LM Studio ask for none. A connector that relies on a connection already set up on your computer, such as AWS Bedrock, stores no key.</p>
         <p>Content produced by an AI may be inaccurate. You see each proposal before you apply it.</p>
       </section>
@@ -172,10 +173,10 @@
 
       <section>
         <h2>The presentation voice</h2>
-        <p>The presentation can read its sentences aloud, through the speech synthesis of your browser. The voice is off by default.</p>
+        <p>The presentation can read its sentences aloud, with a local voice on your computer or through the speech synthesis of your browser. The voice is off by default.</p>
         <ul>
           <li><b>Voices of the computer</b>: they are the only ones offered by default. Nothing leaves the computer.</li>
-          <li><b>Natural online voice</b>: it is only offered after a question that says where the text goes, and only for a project whose classification is allowed in the AI settings, the same rule as for the assistant. If you choose it, it is not Topogenia but your browser that sends the text read aloud to its maker, Microsoft for Edge, Google for Chrome, under its own privacy policy. This text is everything the presentation says: the steps, the lanes, the pain points, the names of the documents and the presentation comments.</li>
+          <li><b>Natural online voice</b>: it is only offered after a question that says where the text goes, and only for a project whose classification is allowed in the AI settings, the same rule as for the assistant. If you choose it, it is not Topogenia but your browser that sends the text read aloud to its maker, Microsoft for Edge, Google for Chrome, under its own privacy policy. This text is everything the presentation says: the steps, the lanes, the pain points, the names of the documents and the presentation comments. Workshop notes are never read aloud or written into the subtitles.</li>
         </ul>
         <p>You can change your choice at any time, next to the Voice button, with the “Allow online voices” box.</p>
         <p>The video of the presentation never uses an online voice (see “Files you export”).</p>
@@ -184,8 +185,8 @@
 
       <section>
         <h2>Files you export</h2>
-        <p>PDFs, PNG and SVG images, Excel workbooks, Markdown files, BPMN 2.0 (.bpmn) files, .pmap files, exchange packages and videos of the presentation are saved where you decide. An exchange package leaves out the accounts of the project members, unless you choose to include them; what you wrote stays in it as it is, including the owner of an action. It also carries the milestones of the project, so past states and what has since been removed from them, unless you untick “With the milestones”.</p>
-        <p>The video of the presentation is made on your computer, by your browser and by the app: nothing leaves the computer to produce it. It is silent unless you tick “With the voice”, a box offered only when the presentation reads with a voice of your computer: the video then carries that voice installed in Windows, which the app produces on the spot. An online voice is never used for the video. Its subtitles, burned into the picture and copied into a .vtt file, repeat what the presentation says: the steps, the lanes, the pain points, the names of the documents and the presentation comments. The classification of the project stays on every frame.</p>
+        <p>PDFs, PNG and SVG images, PowerPoint slides (.pptx), Excel workbooks, Markdown files, BPMN 2.0 (.bpmn) files, .pmap files, exchange packages (which also carry workshop notes and attached images) and videos of the presentation are saved where you decide. An exchange package leaves out the accounts of the project members, unless you choose to include them; what you wrote stays in it as it is, including the owner of an action. It also carries the milestones of the project, so past states and what has since been removed from them, unless you untick “With the milestones”.</p>
+        <p>The video of the presentation is made on your computer, by your browser and by the app: nothing leaves the computer to produce it. It is silent unless you tick “With the voice”, a box offered only with a local voice on your computer: the video then carries that voice (a voice shipped with the app, a voice installed in Windows, or a voice pack deposited on the computer), which the app produces on the spot. An online voice is never used for the video. Its subtitles, burned into the picture and copied into a .vtt file, repeat what the presentation says: the steps, the lanes, the pain points, the names of the documents and the presentation comments. The classification of the project stays on every frame. Workshop notes are never read aloud or written into the subtitles.</p>
       </section>
 
       <section>
@@ -210,15 +211,109 @@
 
       <section>
         <h2>Your rights and contact</h2>
-        <p>The publisher holds none of your data: there is nothing to give you or to erase. Your local data is erased by uninstalling the app, or by deleting its folder for the portable release. A file saved in a shared folder, like any exported file, stays where it is: delete it yourself, or contact whoever holds that folder. For anything sent to an AI provider, contact that provider; for the text read by an online voice, the maker of your browser.</p>
+        <p>The publisher holds none of your data: there is nothing to give you or to erase. Your local data is erased by uninstalling the app, or, for the portable release, by deleting the folder where it is stored. A file saved in a shared folder, like any exported file, stays where it is: delete it yourself, or contact whoever holds that folder. For anything sent to an AI provider, contact that provider; for the text read by an online voice, the maker of your browser.</p>
         <p>Topogenia is not directed at children.</p>
         <p>Any question: <a href="mailto:Peter.Barcauti@topogenia.com">Peter.Barcauti@topogenia.com</a>. Any change to this policy is published on this page, with its date.</p>
+      </section>
+    </article>
+
+    <article lang="ja" data-lang-block="ja" hidden>
+      <p class="kicker">Topogenia アプリ</p>
+      <h1>プライバシーポリシー</h1>
+      <p class="lead">Topogenia はお使いの PC で動作します。発行元がお客様のデータを受け取ることはありません。</p>
+      <p>2026年12月29日版。ポータブル版と Microsoft Store 版の PC モードに適用されます。Web サイト topogenia.com には別の規則があり、<a href="mentions-legales.html">法的情報</a>に記載しています。</p>
+
+      <section>
+        <h2>概要</h2>
+        <ul>
+          <li>アカウントも、アクセス解析も、広告もありません。</li>
+          <li>プロジェクトは、お使いの PC 上のデータファイルに保存されます。共有フォルダーにプロジェクトがコピーされるのは、お客様自身がそこに保存した場合だけです。</li>
+          <li>AI アシスタントはオプションの機能で、既定では無効です。お使いの PC にインストールしたモデルを使う場合、PC の外には何も送られません。オンラインのプロバイダーを使う場合は、依頼した内容が、お客様自身のアカウントで、お使いの PC からそのプロバイダーへ直接送られます。</li>
+          <li>アプリが、新しいバージョンの有無を確認したりテンプレートを探したりするためにインターネットへ接続することはありません。お客様が操作したときに、ブラウザーが Web サイトのページを開くだけです。</li>
+          <li>発表では、お使いの PC の音声で文を読み上げます。ブラウザーの音声である自然なオンライン音声は任意です。許可したうえで選択した場合は、読み上げるテキストを、ブラウザーがその提供元のサービス（Edge は Microsoft、Chrome は Google）に送信します。</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>アプリがお使いの PC に保存するもの</h2>
+        <p>プロジェクトとその変更履歴。マップ、ステップ、シート、RACI 役割、ワークショップのメモ、マップの添付画像（場所、日時、撮影機器などの情報をブラウザー上で取り除いて書き直したもの）、引用した文書のほか、お客様が入力したすべての内容を含みます。人の名前を入力した場合は、その名前も含みます。変更の記録に付く、お使いの Windows アカウントの名前。データベースのバックアップと、操作を内容抜きで記録する技術ログ。</p>
+        <p>設定したマイルストーンは、設定した時点のプロジェクトの状態を、同じデータファイルに保持します。その後にプロジェクトから削除した内容は、入力していた名前も含め、そのマイルストーンを削除するまでマイルストーンの中で読める状態のまま残ります。</p>
+        <p>Microsoft Store 版：これらのファイルはアプリのデータフォルダーにあり、アプリをアンインストールすると Windows が削除します。ポータブル版：<code>%LOCALAPPDATA%\Topogenia</code> フォルダーにあり、必要に応じてお客様自身で削除できます。</p>
+        <p>アプリは、お使いの PC からしかアクセスできないアドレスで、ブラウザーに画面を表示します。発行元には何も送信されません。</p>
+        <p>ブラウザーは、このローカルアドレスについて、表示と発表の設定を保持します。プロジェクトを共有ファイルに関連付けた場合は、そのファイルとの関連付けも保持します。内容は、プロジェクトのコードと識別子、ファイルの名前、お客様がファイルに与えたアクセス許可、最後のやり取りの記録（内容のハッシュ値、バージョン番号、ファイルの時刻、日付、サイズ）です。プロジェクトの内容やアカウントは保持しません。これらのデータは、ブラウザーのサイトデータを消去すると消えます。アプリをアンインストールしても消えません。</p>
+        <p>文書の「フォルダーを開く」を使うと、お客様が指定したフォルダーが Windows のエクスプローラーで開きます。そのフォルダーがネットワーク共有上にある場合、お客様自身が開くときと同じく、Windows がお客様のアカウントでその共有のサーバーに接続します。発行元には何も送信されません。</p>
+        <p>業務ルールのアドレスが https:// で始まる場合、そのアドレスはリンクになります。お客様がクリックしたときにだけ、ブラウザーが新しいタブで開きます。開いた先のサイトに、アプリのローカルアドレスが伝わることはありません。Topogenia がこのアドレスを自動的に開くことはありません。</p>
+      </section>
+
+      <section>
+        <h2>AI アシスタントを使う場合</h2>
+        <p>AI アシスタントは、アプリの「AI の設定」で設定します。既定では無効です。コネクターは、データの送り先ごとに分かれています。</p>
+        <ul>
+          <li><b>なし</b>（既定の選択）：アプリは何も送信しません。プロンプトを用意するだけです。お客様自身がそれをコピーし、ご自身の責任で、お好みの AI に渡します。</li>
+          <li><b>お使いの PC 上</b>（Ollama、LM Studio）：アプリは、お使いの PC にインストールされたプログラムを、そのローカルアドレスで呼び出します。選択したモデルが PC にインストールされている限り、PC の外には何も送られません。Ollama が提供する「cloud」モデルは、Ollama の提供元のもとで、オンラインで処理されます。</li>
+          <li><b>オンライン</b>（Anthropic、AWS Bedrock、Microsoft Azure OpenAI、OpenAI、Google（Gemini）、xAI（Grok）、Mistral AI、DeepSeek、Moonshot AI（Kimi）、Alibaba Cloud（Qwen））：依頼を送信するとき、バッチ翻訳を実行するとき、またはホワイトボードの写真（お使いの PC 上で縮小し、ファイル名と撮影時のメタデータを取り除いて書き直したもの）を送信するとき、アプリは、依頼の内容、添付したファイルや写真、回答に必要なプロジェクトの内容を、お使いの PC から、選択したプロバイダーだけに送信します。その処理には、お客様とそのプロバイダーとの契約と、そのプロバイダーのプライバシーポリシーが適用されます。これらのプロバイダーの中には、欧州連合の外でデータを処理するものがあります。そのことを理解したうえで選択してください。発行元は何も受け取りません。</li>
+        </ul>
+        <p>送信される内容に、プロジェクトのメンバーのアカウントは含まれません。お客様が入力した内容はそのまま送信されます。対策の担当者など、入力した人の名前が含まれることがあります。プロジェクトの業務ルール、シートが引用するルールの番号、マップの添付画像、マイルストーンが、アシスタントに送信されることはありません。ワークショップのメモが送信されるのは、翻訳するときだけです。シートに転記したメモは、シートの内容として扱われます。</p>
+        <p>既定では、機密区分が「社内限り」のプロジェクトだけを AI に送信できます。機密区分が「機密」または「極秘」のプロジェクトは、「AI の設定」でお客様がその区分を許可した場合にだけ送信されます。</p>
+        <p>選択したプロバイダーが API キーを必要とする場合、キーは暗号化してお使いの PC に保存されます。お客様の Windows アカウントだけが使用でき、そのプロバイダーにしか送信されません。Ollama と LM Studio は API キーを必要としません。AWS Bedrock のように、お使いの PC ですでに設定済みの接続を利用するコネクターは、キーを一切保存しません。</p>
+        <p>AI が生成した内容は、正確でないことがあります。提案は、適用する前に必ず確認できます。</p>
+      </section>
+
+      <section>
+        <h2>AI の回答を報告する</h2>
+        <p>モデルの各回答の上部にある旗（「不適切な内容を発行元に報告」）を選ぶと、発行元のアドレスと件名が入力された状態で、メールアプリが開きます。自動的に添付されるものはありません。何を引用するかは、お客様が決めます。メッセージは、報告への対応にのみ使用します。</p>
+      </section>
+
+      <section>
+        <h2>発表の音声</h2>
+        <p>発表では、お使いの PC 上のローカル音声、またはブラウザーの音声合成を使って、文を声に出して読み上げることができます。音声は既定でオフです。</p>
+        <ul>
+          <li><b>この PC の音声</b>：既定で選べるのはこの音声だけです。PC の外には何も送られません。</li>
+          <li><b>自然なオンライン音声</b>：テキストの送り先を示す確認のあとにだけ、選べるようになります。また、「AI の設定」で機密区分が許可されているプロジェクトに限られます。これはアシスタントと同じ規則です。この音声を選択した場合、読み上げるテキストを送信するのは Topogenia ではなく、お使いのブラウザーです。送信先はブラウザーの提供元（Edge は Microsoft、Chrome は Google）で、その提供元のプライバシーポリシーが適用されます。このテキストは、発表が読み上げるすべての内容です。ステップ、レーン、問題点、文書の名前、発表用コメントを含みます。ワークショップのメモが声に出して読み上げられたり、字幕に書き出されたりすることはありません。</li>
+        </ul>
+        <p>選択は、「読み上げ」ボタンの隣にある「オンライン音声を許可」チェックボックスで、いつでも変更できます。</p>
+        <p>発表の動画では、オンライン音声は一切使用しません（「エクスポートするファイル」を参照）。</p>
+        <p>企業は、Microsoft Edge のポリシー <code>ConfigureOnlineTextToSpeech</code> で、これらの音声を無効にできます。その場合、Edge で選べるのはこの PC の音声だけになります。Chrome には同等のポリシーはありません。</p>
+      </section>
+
+      <section>
+        <h2>エクスポートするファイル</h2>
+        <p>PDF、PNG 画像と SVG 画像、PowerPoint スライド（.pptx）、Excel ブック、Markdown ファイル、BPMN 2.0 ファイル（.bpmn）、.pmap ファイル、交換パッケージ（ワークショップのメモと添付画像も含みます）、発表の動画は、お客様が指定した場所に保存されます。交換パッケージには、お客様が含めることを選択しない限り、プロジェクトのメンバーのアカウントは入りません。お客様が入力した内容は、対策の担当者も含め、そのまま入ります。プロジェクトのマイルストーンも入ります。つまり、過去の状態と、そのあとに削除された内容も入ります。入れない場合は、「マイルストーンを含める」のチェックを外してください。</p>
+        <p>発表の動画は、お使いの PC 上で、ブラウザーとアプリが作成します。作成のために PC の外へ送られるものはありません。「音声を含める」にチェックを入れない限り、動画は無音です。このチェックボックスは、お使いの PC 上のローカル音声を使うときにだけ選べます。その場合、動画にはその音声（アプリに同梱された音声、Windows にインストールされた音声、または PC に配置した音声パック）が入り、音声はアプリがその場で作成します。動画にオンライン音声を使うことはありません。字幕は映像に焼き込まれ、.vtt ファイルにも書き出されます。字幕の内容は、発表が読み上げる内容と同じで、ステップ、レーン、問題点、文書の名前、発表用コメントです。プロジェクトの機密区分は、すべてのフレームに表示されたままになります。ワークショップのメモが声に出して読み上げられたり、字幕に書き出されたりすることはありません。</p>
+      </section>
+
+      <section>
+        <h2>共有フォルダーにあるプロジェクト</h2>
+        <p>お客様が選択した場合、プロジェクトは、お客様が指定したフォルダーの .topogenia ファイルにも保存されます。たとえば、ネットワークドライブや、お使いの PC の同期ツールが別の場所へコピーするフォルダーです。このファイルを読み書きするのは、お使いのブラウザー（Chrome または Edge）です。ファイルを選ぶ Windows のウィンドウを通じて、そのあとはブラウザーがお客様に求める許可のもとで行います。Topogenia はどのサービスにも接続せず、ファイルの場所も把握しません。「名前を付けて保存…」または「共有ファイルに保存」（Ctrl+S）というお客様の操作なしに、このファイルに何かが書き込まれることはありません。</p>
+        <p>このファイルには、プロジェクト全体とそのマイルストーンが入ります。メンバーのアカウントと作成者は入りません。お客様が入力した内容は、入力した人の名前も含め、そのまま入ります。フォルダーに置かれたファイルは、そのフォルダーにアクセスできる人が読むことができます。また、そのフォルダーを管理するファイルサーバーや同期ツールが、それぞれの規則に従って転送します。発行元には何も送信されません。</p>
+      </section>
+
+      <section>
+        <h2>更新プログラムとテンプレート</h2>
+        <p>アプリは、バージョンの有無を確認したりテンプレートを探したりするために、Web サイトにも Microsoft Store にも接続しません。何もダウンロードせず、何もインストールしません。アプリが把握しているのは、自身のバージョン番号と公開日だけです。</p>
+        <p>「更新プログラムを確認」（「ヘルプ」メニュー、アカウントメニュー、ホームのリマインダー）と「テンプレートギャラリー」（ホーム）は、お客様がクリックしたときにだけ、ブラウザーの新しいタブで topogenia.com のページを開きます。Microsoft Store 版では、「更新プログラムを確認」は Store のアプリのページを開きます。</p>
+        <p>お使いのバージョンの番号は、バージョンページのアドレスの # 記号のあとに書かれています。ブラウザーは、アドレスのこの部分を Web サイトに送信しません。Web サイトが受け取るのは通常のページ閲覧だけで、この番号も、お使いの PC のローカルアドレスも含まれません。ただし、番号を含む完全なアドレスは、ブラウザーの履歴に残ります。アカウントの同期（Edge、Chrome、Firefox…）を有効にしている場合、この履歴はブラウザーの提供元にコピーされます。ページは、お使いのブラウザーの中でその番号を読み取り、ページ自身のバージョン一覧と比較します。番号をだれにも送信せず、保持せず、アクセス解析を行わず、第三者のものを何も読み込みません。Web サイトのどのページでも同じですが、ホスティング事業者は閲覧者の IP アドレスを記録します（<a href="mentions-legales.html">法的情報</a>を参照）。</p>
+        <p>ギャラリーのテンプレートは、Web サイトのほかのファイルと同じように、ブラウザーがダウンロードするファイルです。ダウンロードしたあと、お使いの PC からアプリで開きます。アプリが Web サイトから何かを取得することはありません。</p>
+        <p>企業は、運用設定 <code>SiteLinks</code> で、これらのリンク（「更新プログラムを確認」の行、リマインダー、「テンプレートギャラリー」）をすべて非表示にできます。アプリのそれ以外の部分は変わりません。</p>
+      </section>
+
+      <section>
+        <h2>Microsoft Store</h2>
+        <p>インストールと更新プログラムに関するデータは、Microsoft が自社の<a href="https://privacy.microsoft.com/">プライバシーに関する声明</a>に従って処理します。Topogenia がそこにアクセス解析のサービスを加えることはありません。</p>
+      </section>
+
+      <section>
+        <h2>お客様の権利とお問い合わせ</h2>
+        <p>発行元は、お客様のデータを一切保有していません。そのため、開示するものも消去するものもありません。ローカルのデータは、アプリをアンインストールすると消えます。ポータブル版では、データが保存されているフォルダーを削除すると消えます。共有フォルダーに保存したファイルは、エクスポートしたほかのファイルと同じく、その場所に残ります。お客様自身で削除するか、そのフォルダーの管理者にお問い合わせください。AI プロバイダーに送信した内容については、そのプロバイダーにお問い合わせください。オンライン音声が読み上げたテキストについては、お使いのブラウザーの提供元にお問い合わせください。</p>
+        <p>Topogenia は、子どもを対象としていません。</p>
+        <p>ご質問は <a href="mailto:Peter.Barcauti@topogenia.com">Peter.Barcauti@topogenia.com</a> までお寄せください。このポリシーの変更は、日付を付けてこのページで公開します。</p>
       </section>
     </article>
   </main>
 
   <footer class="footer legal-foot">
-    <p class="foot-copy">© 2026 Peter Barcauti<span data-lang-block="fr"> · <a href="a-propos/">À propos</a></span><span data-lang-block="en" hidden> · <a href="en/about/">About</a></span> · <a href="mentions-legales.html"><span data-lang-block="fr">Mentions légales</span><span data-lang-block="en" hidden>Legal notice</span></a><span data-lang-block="fr"> · <a href="services-informatiques/">Pour les services informatiques</a></span><span data-lang-block="en" hidden> · <a href="en/it-departments/">For IT departments</a></span></p>
+    <p class="foot-copy">© 2026 Peter Barcauti<span data-lang-block="fr"> · <a href="a-propos/">À propos</a></span><span data-lang-block="en" hidden> · <a href="en/about/">About</a></span><span data-lang-block="ja" hidden> · <a href="ja/about/">Topogenia について</a></span> · <a href="mentions-legales.html"><span data-lang-block="fr">Mentions légales</span><span data-lang-block="en" hidden>Legal notice</span><span data-lang-block="ja" hidden>法的情報</span></a><span data-lang-block="fr"> · <a href="services-informatiques/">Pour les services informatiques</a></span><span data-lang-block="en" hidden> · <a href="en/it-departments/">For IT departments</a></span><span data-lang-block="ja" hidden> · <a href="ja/it-departments/">IT 部門の方へ</a></span></p>
+    <p class="foot-copy foot-translation" data-lang-block="ja" hidden>このサイトの日本語テキストは、AI が翻訳して確認したものです。日本語を母語とする人による校正は受けていません。<a href="https://github.com/PeterBarcauti/topogenia/issues">誤った表現を報告する</a></p>
   </footer>
 </body>
 </html>

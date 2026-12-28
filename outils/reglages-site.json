@@ -1,3 +1,4 @@
 {
-  "blog": false
+  "blog": false,
+  "issues": "https://github.com/PeterBarcauti/topogenia/issues"
 }

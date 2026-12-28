@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- mentions-legales.html -->
 <!-- Mentions légales et confidentialité de topogenia.com, en français et en anglais -->
-<html lang="fr">
+<html lang="fr" data-title-en="Legal notice · Topogenia" data-lang-fallback="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,14 +22,16 @@
     </a>
     <div class="nav-end">
       <div class="lang" role="group" aria-label="Langue / Language">
-        <button type="button" data-lang="fr" aria-pressed="true">FR</button>
-        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="fr" data-home="./" aria-pressed="true">FR</button>
+        <button type="button" data-lang="en" data-home="en/" aria-pressed="false">EN</button>
+        <button type="button" data-lang="ja" data-home="ja/" aria-pressed="false">JA</button>
       </div>
-      <a class="btn btn-ghost btn-small" id="back-link" href="./"><span data-lang-block="fr">Retour au site</span><span data-lang-block="en" hidden>Back to the site</span></a>
+      <a class="btn btn-ghost btn-small" id="back-link" href="./"><span data-lang-block="fr">Retour au site</span><span data-lang-block="en" hidden>Back to the site</span><span data-lang-block="ja" hidden>Web サイトに戻る</span></a>
     </div>
   </header>
 
   <main id="main" class="legal">
+    <p class="lang-notice" lang="ja" data-lang-notice="ja" hidden>このページは英語のみです。</p>
     <article lang="fr" data-lang-block="fr">
       <p class="kicker">topogenia.com</p>
       <h1>Mentions légales</h1>
@@ -102,7 +104,7 @@
   </main>
 
   <footer class="footer legal-foot">
-    <p class="foot-copy">© 2026 Peter Barcauti<span data-lang-block="fr"> · <a href="a-propos/">À propos</a></span><span data-lang-block="en" hidden> · <a href="en/about/">About</a></span><span data-lang-block="fr"> · <a href="services-informatiques/">Pour les services informatiques</a></span><span data-lang-block="en" hidden> · <a href="en/it-departments/">For IT departments</a></span></p>
+    <p class="foot-copy">© 2026 Peter Barcauti<span data-lang-block="fr"> · <a href="a-propos/">À propos</a></span><span data-lang-block="en" hidden> · <a href="en/about/">About</a></span><span data-lang-block="ja" hidden> · <a href="ja/about/">Topogenia について</a></span><span data-lang-block="fr"> · <a href="services-informatiques/">Pour les services informatiques</a></span><span data-lang-block="en" hidden> · <a href="en/it-departments/">For IT departments</a></span><span data-lang-block="ja" hidden> · <a href="ja/it-departments/">IT 部門の方へ</a></span></p>
   </footer>
 </body>
 </html>

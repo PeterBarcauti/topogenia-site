@@ -1,0 +1,416 @@
+{
+  "format": "topogenia-collection",
+  "version": "1.0",
+  "name": "顧客対応",
+  "description": "顧客からの苦情の受付から完了までの、最も一般的な対応です。自組織に合わせて調整してください。",
+  "processes": [
+    {
+      "format": "topogenia",
+      "version": "1.5",
+      "project": {
+        "name": "顧客からの苦情への対応",
+        "code": "COMPL",
+        "language": "ja",
+        "description": "ギャラリーのテンプレート：顧客からの苦情に対応するプロセスです。起点は、顧客が苦情を申し出たときです。結果は、顧客が解決策を受け入れて苦情対応を終了すること、対応の対象外として終了すること、または上位の部門へのエスカレーション（あっせん・調停を含む）です。担当、文書、媒体、判断の基準、リードタイムを自組織に合わせて調整してください。"
+      },
+      "map": {
+        "summary": {
+          "text": "顧客対応部門が苦情を受け付けて初期評価を行い、品質保証・技術部門が緊急処置と原因の調査を行います。その後、顧客に回答し、苦情対応の終了、対象外としての終了、またはエスカレーションに至ります。"
+        },
+        "lanes": [
+          {
+            "id": "customer",
+            "name": "顧客",
+            "type": "department"
+          },
+          {
+            "id": "customer-service",
+            "name": "顧客対応部門",
+            "type": "department"
+          },
+          {
+            "id": "quality-technical-service",
+            "name": "品質保証・技術部門",
+            "type": "department"
+          },
+          {
+            "id": "order-administration-finance",
+            "name": "受注管理・経理部門",
+            "type": "department"
+          }
+        ],
+        "steps": [
+          {
+            "id": "complaint-sent-customer",
+            "lane": "customer",
+            "label": "顧客からの苦情の申出",
+            "type": "start",
+            "column": 0
+          },
+          {
+            "id": "record-acknowledge-qualify-complaint",
+            "lane": "customer-service",
+            "label": "苦情を記録し、受理通知と初期評価を実施",
+            "column": 1,
+            "sheet": {
+              "purpose": "顧客対応部門が、追跡できる苦情案件として登録し、苦情の受理通知を顧客に速やかに送ります。注文、納品、保証、対応範囲、期限を確認して、対応の対象となるかどうかと、即時の処置が必要かどうかを評価します。",
+              "inputs": [
+                {
+                  "name": "顧客からの苦情",
+                  "medium": "email"
+                },
+                {
+                  "name": "受注・納品記録",
+                  "medium": "file"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "doc-qualified-complaint-file",
+                  "name": "初期評価済みの苦情案件",
+                  "medium": "file"
+                },
+                {
+                  "id": "doc-acknowledgement-receipt",
+                  "name": "苦情の受理通知",
+                  "medium": "email"
+                }
+              ]
+            }
+          },
+          {
+            "id": "complaint-admissible",
+            "lane": "customer-service",
+            "label": "この苦情は対応の対象となりますか？",
+            "type": "decision",
+            "column": 2,
+            "sheet": {
+              "uses": [
+                {
+                  "document": "doc-qualified-complaint-file"
+                }
+              ]
+            }
+          },
+          {
+            "id": "notify-customer-rejection-reasons",
+            "lane": "customer-service",
+            "label": "対象外とする理由を顧客に通知",
+            "column": 3,
+            "sheet": {
+              "purpose": "苦情が対応の対象とならない場合（保証の対象外、対応範囲外、期限切れ）、顧客対応部門は、対象外とする理由を明記した回答を顧客に送ります。不服を申し立てる方法があれば、それも伝えます。",
+              "uses": [
+                {
+                  "document": "doc-qualified-complaint-file"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "doc-reasoned-rejection-response",
+                  "name": "対象外の理由を記した回答",
+                  "medium": "email"
+                }
+              ]
+            }
+          },
+          {
+            "id": "deploy-immediate-safeguarding-measures",
+            "lane": "quality-technical-service",
+            "label": "影響の拡大を防ぐ緊急処置を実施",
+            "column": 3,
+            "sheet": {
+              "purpose": "不具合がほかの製品にも及ぶおそれがある場合、品質保証・技術部門は、顧客を守るために、在庫の選別、出荷の停止、応急の修理などの処置を直ちに実施します。",
+              "uses": [
+                {
+                  "document": "doc-qualified-complaint-file"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "doc-executed-safeguarding-plan",
+                  "name": "緊急処置の実施記録",
+                  "medium": "spreadsheet"
+                }
+              ]
+            }
+          },
+          {
+            "id": "product-return-immediate-replacement-required",
+            "lane": "customer-service",
+            "label": "製品の返品または代替品の即時の手配が必要ですか？",
+            "type": "decision",
+            "column": 4,
+            "sheet": {
+              "uses": [
+                {
+                  "document": "doc-qualified-complaint-file"
+                },
+                {
+                  "document": "doc-executed-safeguarding-plan"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arrange-product-return-replacement",
+            "lane": "order-administration-finance",
+            "label": "返品の受入れまたは代替品の発送を手配",
+            "column": 5,
+            "sheet": {
+              "purpose": "詳しい調査の終了を待たずに、受注管理・経理部門が返品を承認し、返却品を受け入れて、調査のために品質保証・技術部門へ渡します。または、代替品の発送を手配します。",
+              "free_text": "場合により作成：返却品（返品の場合）、代替品（交換の場合）。",
+              "uses": [
+                {
+                  "document": "doc-qualified-complaint-file"
+                },
+                {
+                  "document": "doc-executed-safeguarding-plan"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "doc-returned-part",
+                  "name": "返却品",
+                  "medium": "other"
+                },
+                {
+                  "id": "doc-replacement",
+                  "name": "代替品",
+                  "medium": "other"
+                }
+              ]
+            }
+          },
+          {
+            "id": "analyse-causes-define-corrective-actions",
+            "lane": "quality-technical-service",
+            "label": "原因を究明し、是正処置を策定",
+            "column": 6,
+            "sheet": {
+              "purpose": "品質保証・技術部門が、該当する場合は返却品も調べて根本原因を突き止め、製品に原因があるかどうかを判断します。そのうえで、再発を防ぐ是正処置を文書にまとめます。",
+              "free_text": "場合により参照：返却品（該当する場合）。",
+              "uses": [
+                {
+                  "document": "doc-qualified-complaint-file"
+                },
+                {
+                  "document": "doc-executed-safeguarding-plan"
+                },
+                {
+                  "document": "doc-returned-part"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "doc-analysis-report-action-plan",
+                  "name": "原因調査報告書と対策計画",
+                  "medium": "file"
+                }
+              ]
+            }
+          },
+          {
+            "id": "send-official-response-customer",
+            "lane": "customer-service",
+            "label": "顧客に正式な回答を送付",
+            "column": 7,
+            "sheet": {
+              "purpose": "顧客対応部門が、苦情に正当な理由があるかを判断します。正当な場合は、対策計画と、必要に応じて提案する返金や値引きを回答に記載します。正当でない場合（製品が規格に適合している、使用方法に誤りがある）は、確認した事実と正しい使い方を説明します。その後、回答を顧客に送ります。",
+              "free_text": "場合により参照：代替品（該当する場合）。",
+              "uses": [
+                {
+                  "document": "doc-qualified-complaint-file"
+                },
+                {
+                  "document": "doc-analysis-report-action-plan"
+                },
+                {
+                  "document": "doc-replacement"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "doc-official-response-customer",
+                  "name": "顧客への正式な回答",
+                  "medium": "email"
+                }
+              ]
+            }
+          },
+          {
+            "id": "customer-accept-proposed-resolution",
+            "lane": "customer",
+            "label": "顧客は提示された解決策を受け入れますか？",
+            "type": "decision",
+            "column": 8,
+            "sheet": {
+              "uses": [
+                {
+                  "document": "doc-official-response-customer"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "doc-customer-satisfaction-feedback",
+                  "name": "顧客からの満足度のフィードバック",
+                  "medium": "email"
+                }
+              ]
+            }
+          },
+          {
+            "id": "issue-agreed-credit-note-where",
+            "lane": "order-administration-finance",
+            "label": "該当する場合、合意した返金・値引きの適格返還請求書を発行",
+            "column": 9,
+            "sheet": {
+              "purpose": "受け入れられた解決策に返金や値引きが含まれる場合、受注管理・経理部門が適格返還請求書を作成し、顧客に送ります。顧客が課税事業者であれば、原則として交付が求められる文書です。返金や値引きがない場合は、何も発行しません。",
+              "free_text": "場合により作成：適格返還請求書（返金や値引きを行う場合）。",
+              "uses": [
+                {
+                  "document": "doc-official-response-customer"
+                },
+                {
+                  "document": "doc-customer-satisfaction-feedback"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "doc-credit-note",
+                  "name": "適格返還請求書",
+                  "medium": "email"
+                }
+              ]
+            }
+          },
+          {
+            "id": "close-complaint-file",
+            "lane": "customer-service",
+            "label": "苦情案件の対応を終了",
+            "column": 10,
+            "sheet": {
+              "purpose": "顧客の合意の後、顧客対応部門が苦情案件の対応を終了します。長期の対策が社内で引き続き管理されていることを確認し、結果を満足度の指標に反映します。",
+              "free_text": "場合により参照：適格返還請求書（発行した場合）。",
+              "uses": [
+                {
+                  "document": "doc-customer-satisfaction-feedback"
+                },
+                {
+                  "document": "doc-analysis-report-action-plan"
+                },
+                {
+                  "document": "doc-credit-note"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "doc-closed-complaint-file",
+                  "name": "対応を終了した苦情案件",
+                  "medium": "file"
+                }
+              ]
+            }
+          },
+          {
+            "id": "complaint-resolved-accepted-customer",
+            "lane": "customer-service",
+            "label": "顧客が受け入れた苦情の解決",
+            "type": "end",
+            "column": 11
+          },
+          {
+            "id": "file-escalated-commercial-quality-management",
+            "lane": "customer-service",
+            "label": "営業部門長または品質部門長へのエスカレーション",
+            "type": "end",
+            "column": 9
+          },
+          {
+            "id": "complaint-closed-as-inadmissible",
+            "lane": "customer-service",
+            "label": "対象外としての苦情対応の終了",
+            "type": "end",
+            "column": 4,
+            "row": 1
+          }
+        ],
+        "flows": [
+          {
+            "source": "complaint-sent-customer",
+            "target": "record-acknowledge-qualify-complaint"
+          },
+          {
+            "source": "record-acknowledge-qualify-complaint",
+            "target": "complaint-admissible"
+          },
+          {
+            "source": "complaint-admissible",
+            "target": "deploy-immediate-safeguarding-measures",
+            "label": "はい"
+          },
+          {
+            "source": "complaint-admissible",
+            "target": "notify-customer-rejection-reasons",
+            "label": "いいえ"
+          },
+          {
+            "source": "notify-customer-rejection-reasons",
+            "target": "complaint-closed-as-inadmissible"
+          },
+          {
+            "source": "deploy-immediate-safeguarding-measures",
+            "target": "product-return-immediate-replacement-required"
+          },
+          {
+            "source": "product-return-immediate-replacement-required",
+            "target": "arrange-product-return-replacement",
+            "label": "はい"
+          },
+          {
+            "source": "product-return-immediate-replacement-required",
+            "target": "analyse-causes-define-corrective-actions",
+            "label": "いいえ"
+          },
+          {
+            "source": "arrange-product-return-replacement",
+            "target": "analyse-causes-define-corrective-actions"
+          },
+          {
+            "source": "analyse-causes-define-corrective-actions",
+            "target": "send-official-response-customer"
+          },
+          {
+            "source": "send-official-response-customer",
+            "target": "customer-accept-proposed-resolution"
+          },
+          {
+            "source": "customer-accept-proposed-resolution",
+            "target": "issue-agreed-credit-note-where",
+            "label": "はい"
+          },
+          {
+            "source": "customer-accept-proposed-resolution",
+            "target": "file-escalated-commercial-quality-management",
+            "label": "いいえ"
+          },
+          {
+            "source": "issue-agreed-credit-note-where",
+            "target": "close-complaint-file"
+          },
+          {
+            "source": "close-complaint-file",
+            "target": "complaint-resolved-accepted-customer"
+          }
+        ]
+      },
+      "uncertainties": [
+        "汎用のテンプレート：担当、文書とその媒体を、自組織のものに置き換えてください。",
+        "各ステップの作業時間とリードタイム：自組織で測定してください。このテンプレートには記載がありません。",
+        "対象外の判断への不服：顧客が対象外の判断に異議を申し立てた場合、営業部門長が改めて審査することがあります。また、例外として、取引上の配慮から補償を行うこともあります。",
+        "エスカレーション後の再検討：意見の相違の内容に応じて、エスカレーションを受けた部門長が、技術面の追加の調査か、見直した取引条件の提案かを決めます。社内で解決しない場合は、外部紛争解決手続（あっせん・調停など）を利用することもあります。",
+        "顧客のポータル：業種によっては、受理通知、緊急処置の内容、原因調査報告書を、発注元の品質ポータルに直接入力することが多くあります。",
+        "各文書の媒体（紙、メール、表計算、ファイル、ソフトウェア）：このテンプレートでは仮に設定しています。自組織に合わせて調整してください。"
+      ]
+    }
+  ]
+}

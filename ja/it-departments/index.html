@@ -1,0 +1,164 @@
+<!doctype html>
+<!-- ja/it-departments/index.html -->
+<!-- Page de topogenia.com en « ja », fabriquée par outils/page-en.cjs à partir de en/it-departments/index.html et outils/textes/ja/it-departments.json : ne pas modifier à la main -->
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IT 部門の方へ · Topogenia</title>
+  <meta name="description" content="IT 部門向けに、Topogenia の PC 上の構成、ネットワーク、ローカルデータ、保存と共有、マイルストーン、バックアップ、署名、継続性を説明します。">
+  <meta name="theme-color" content="#5B5BD6">
+  <meta property="og:title" content="IT 部門の方へ · Topogenia">
+  <meta property="og:description" content="Topogenia が Windows の PC 上で行うこと：既定ではネットワーク通信なし、ローカルデータ、公開された形式、自動バックアップ、長期にわたる独立性。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://topogenia.com/ja/it-departments/">
+  <meta property="og:image" content="https://topogenia.com/og-image.png">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://topogenia.com/ja/it-departments/">
+  <link rel="alternate" hreflang="fr" href="https://topogenia.com/services-informatiques/">
+  <link rel="alternate" hreflang="en" href="https://topogenia.com/en/it-departments/">
+  <link rel="alternate" hreflang="ja" href="https://topogenia.com/ja/it-departments/">
+  <link rel="alternate" hreflang="x-default" href="https://topogenia.com/en/it-departments/">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body class="legal-page">
+  <a class="skip" href="#main">本文へ移動</a>
+
+  <header class="nav">
+    <a class="brand" href="../" aria-label="Topogenia">
+      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="6.5" fill="#5B5BD6"/><rect x=".5" y=".5" width="23" height="11.5" rx="6.5" fill="#4343B8" opacity=".35"/><path d="M6 8h4.5a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2H18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="6" cy="8" r="1.8" fill="#fff"/><circle cx="18" cy="16" r="1.8" fill="#fff"/></svg>
+      <span>Topogenia</span>
+    </a>
+    <div class="nav-end">
+      <div class="lang" role="group" aria-label="言語 / Language">
+        <a href="../../services-informatiques/" hreflang="fr" lang="fr">FR</a>
+        <a href="../../en/it-departments/" hreflang="en" lang="en">EN</a>
+        <a href="./" aria-current="page">JA</a>
+      </div>
+      <a class="btn btn-ghost btn-small" href="../">Web サイトに戻る</a>
+    </div>
+  </header>
+
+  <main id="main" class="legal">
+    <article>
+      <p class="kicker">Topogenia · IT 部門向け資料</p>
+      <h1>IT 部門の方へ</h1>
+      <p class="lead">Topogenia が Windows の PC 上で行うこと、データの保存場所、ネットワークを使う機能、発行元に依存しない理由を説明します。</p>
+      <p>Topogenia は、64 ビット版 Windows で <b>PC モード</b>として利用できます（インストール不要のポータブル版 ZIP、または Microsoft Store のパッケージ）。<b>サーバーモード</b>（IIS、SQL Server、社内の Windows サインイン）は、<b>2027 年にバージョン 4.0 で提供する予定</b>です。</p>
+
+      <section aria-labelledby="contents">
+        <h2 id="contents">目次</h2>
+        <ul>
+          <li><a href="#network">ネットワークとセキュリティ</a></li>
+          <li><a href="#data">PC 上のデータとファイルのパス</a></li>
+          <li><a href="#storage-sharing">保存と共有フォルダーでの運用</a></li>
+          <li><a href="#versioning">バージョン管理とマイルストーン</a></li>
+          <li><a href="#getting-started">使い始め</a></li>
+          <li><a href="#backups">バックアップと復元</a></li>
+          <li><a href="#signatures">署名、完全性、展開</a></li>
+          <li><a href="#longevity">継続性と独立性</a></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="network">
+        <h2 id="network">ネットワークとセキュリティ</h2>
+        <p><b>アプリケーションが自発的にネットワーク通信を行うことはありません</b>。テレメトリ、更新の自動確認、ライセンスサーバー、オンラインからのリソース読み込みはいずれもありません（フォントとアイコンは同梱しています）。</p>
+        <ul>
+          <li><b>ループバックのみ（PC モード）。</b>実行ファイルは IPv4 の <code>127.0.0.1</code> でのみ待ち受けます（<code>0.0.0.0</code> や <code>::</code> で待ち受けることはありません。フランス語または英語のローカル音声を読み上げる間の <code>pocket-tts.exe</code> も同様です）。ファイアウォールの規則は求めません。サインインには、256 ビットのランダムな使い捨ての起動トークンを使い、<code>HttpOnly</code>、<code>SameSite=Strict</code> のセッション Cookie と交換します。共有ホスト（Citrix、RDS）では、別の Windows アカウントのプロセスが開いた接続を、応答せずに閉じます。</li>
+          <li><b>コンテンツセキュリティポリシー。</b>画面は <code>connect-src 'self'</code> を維持し、インラインスクリプトも <code>eval</code> も使いません。</li>
+          <li><b>音声エンジンを 2 つ同梱、システムスクリプトなし。</b>ポータブル版と Microsoft Store 版は、<code>voice\</code> 配下にローカル音声用の外部プログラムを 2 つ同梱しています。<code>voice\engines</code> 内の <code>pocket-tts.exe</code>（フランス語と英語）および <code>piper-plus-cli.exe</code>（日本語）と Microsoft Visual C++ ランタイムライブラリ 4 個、さらに <code>voice\voicevox</code> 内のネイティブライブラリ 2 個（任意の日本語音声データパックを配置した場合にのみ読み込みます）です。いずれのエンジンやライブラリも、SHA-256 ハッシュ値が製品のコードに書かれた値と一致する場合にだけ使用します。<code>pocket-tts.exe</code> は <code>127.0.0.1</code> でのみ待ち受けます。サーバー用 ZIP には、エンジンも音声も含みません。ZIP には、システムを操作するスクリプト（<code>.ps1</code>、<code>.bat</code>、<code>.cmd</code>、<code>.vbs</code>）を含みません。レジストリキー、Windows サービス、スケジュールされたタスクは作成しません。<code>%TEMP%</code> には何も展開しません。</li>
+          <li><b>AI アシスタント（アプリケーションで唯一のネットワーク通信の例外、既定では無効）。</b>未設定（「なし」）のままでは、何も PC の外に出ません。ファシリテーター（PC モードでは、その PC の利用者）がオンラインのプロバイダーを設定した場合、アプリケーションは、利用者が求めたときにだけ、機密区分が許可されているプロジェクト（既定では「社内限り」のみ）に限って、その一つのプロバイダーにリクエストを直接送信します（HTTP リダイレクトには従いません）。PC にインストールしたモデル（Ollama、LM Studio）を使う場合、やり取りは <code>127.0.0.1</code> の中にとどまります。API キーは、その Windows アカウント専用として、暗号化して PC に保存します。</li>
+          <li><b>発表のオンライン音声（任意、既定では無効）。</b>既定では、この PC 上で読み上げる音声だけを選べます。Windows の音声と、<code>AVX2</code> 対応プロセッサー上の PC モードでは製品に同梱した 3 つのローカル音声（フランス語、英語、日本語）です。同梱の 2 つのエンジンが読み上げ、PC の外には何も送信しません。発表する人が、初回の利用時に表示される確認に答えたうえでオンライン音声を有効にした場合、機密区分が許可されているプロジェクトに限って、ブラウザーが字幕のテキストをブラウザーの提供元（Edge は Microsoft、Chrome は Google）に送信します。Microsoft Edge では、グループポリシー <code>ConfigureOnlineTextToSpeech</code> を「無効」に設定すると、すべてのプロジェクトでオンライン音声が無効になります（Chrome には同等のポリシーがありません）。</li>
+          <li><b>Web サイトへのリンク（<code>SiteLinks</code>）。</b>「更新プログラムを確認」と「テンプレートギャラリー」は、利用者がクリックしたときにだけ、ブラウザーでページを開きます。アプリケーションがインターネットに接続することはありません。<code>settings.json</code> で <code>"SiteLinks": false</code> を設定すると、これらのリンクがすべて非表示になります。</li>
+        </ul>
+        <p>PC の外に出る可能性があるものの詳細は、<a href="../../confidentialite.html?lang=ja">アプリのプライバシーポリシー</a>にも記載しています。</p>
+      </section>
+
+      <section aria-labelledby="data">
+        <h2 id="data">PC 上のデータとファイルのパス</h2>
+        <p>PC モードでは、プロジェクトは<b>ローカルディスク上のローカル SQLite データベース</b>（<code>topogenia.db</code> と、その <code>-wal</code> ファイル、<code>-shm</code> ファイル）に保存します。SQLite はロックとジャーナルのためにローカルディスクを必要とするため、ネットワーク共有や同期フォルダー（OneDrive、SharePoint）にあるデータファイルを開こうとすると、起動時に拒否します。</p>
+        <ul>
+          <li><b>保存場所。</b>ポータブル版：ユーザーの Windows プロファイルの NTFS アクセス許可のもとで、<code>%LOCALAPPDATA%\Topogenia\</code> の中（<code>data\</code>、<code>backups\</code>、<code>logs\</code>、<code>keys\</code>、<code>voice-cache\</code>、および任意の <code>voices\</code> と <code>settings.json</code>）にのみ書き込みます。Microsoft Store 版：同じ項目を、パッケージの分離されたデータフォルダーに置きます。このフォルダーは、アンインストール時に Windows が削除します。二つの版が共有するものはありません。</li>
+          <li><b>保存データの保護。</b>アプリケーション自体は SQLite データベースを暗号化しません。保存データの保護は、PC のディスク暗号化（BitLocker）と、Windows プロファイルの NTFS アクセス許可に依存します。ASP.NET Core のデータ保護キー（<code>keys\</code> 内）は、ユーザーアカウントの Windows DPAPI で保護します。</li>
+          <li><b>業務内容を含まないログ。</b>日次の技術ログ（<code>logs\topogenia-YYYYMMDD.log</code>、30 日間保持）には、コード、ルートのパターン、エラーの種類だけを記録します。業務内容、ファイルのパス、ログイン名は記録しません。内部の監査ログには、セキュリティに関わる操作（プロジェクトの作成、インポート、エクスポート、機密区分の変更、メンバー、ごみ箱）を記録し、既定で 365 日間保持します。</li>
+          <li><b>管理されたエクスポートとインポート。</b>すべてのプロジェクトに機密区分（社内限り、機密、極秘）があり、PDF、PNG、Excel のエクスポートに印字します。既定では、<code>.topogenia</code> パッケージのエクスポートはすべて「メンバーと作成者を含めない」設定です（メンバーのアカウントも作成者も含みません）。インポートするパッケージは、データベースに書き込む前に、すべての項目（サイズ、エントリ数、パス、SHA-256 ハッシュ値、JSON スキーマ、ドメインルール）を検証します。</li>
+          <li><b>PC のパスへのアクセス。</b>3.4 以降、ホストは、利用者が指定したパスの読み取りまたは書き込みを、次の三つの場合に行っています。交換用のコマンドライン、データファイルの設定、文書の「フォルダーを開く」です。3.5 でも 3.6 でも追加したものはありません。共有ファイルはブラウザーを経由します。ローカル音声が使うのは決まったフォルダーだけです。アプリケーションのフォルダー内の <code>voice</code>（読み取りのみ）と、アカウントのデータフォルダー内の <code>voices</code> および <code>voice-cache</code> です。この三つは順に、<code>--export</code> と <code>--import</code>、<code>settings.json</code> の <code>DataFile</code> 設定、PC モードでのエクスプローラーによるフォルダーの表示（利用者のクリックで行い、文書そのものは開きません）に当たります。</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="storage-sharing">
+        <h2 id="storage-sharing">保存と共有フォルダーでの運用</h2>
+        <p>ローカルの SQLite データベースは、常にローカルディスクに置きます。PC モードでは、<b>フォルダー</b>（割り当てたネットワークドライブ、または PC の同期クライアントがエクスプローラーに同期するライブラリ）に置いた <b><code>.topogenia</code> 交換ファイル</b>を使って、オフィス文書と同じようにファイルで作業できます。共有フォルダーから開いて、同僚の作業を上書きせずに同じ場所へ保存できます。</p>
+        <ul>
+          <li><b>SharePoint にも Microsoft Graph にも接続しません。</b>Topogenia はオンラインサービスに一切接続しません。ブラウザーを通じてローカルファイルを書き込み、その転送はファイルサーバーまたは同期クライアントが行います。PC で同期が許可されていない場合は、利用者がファイルをダウンロードし、作業してから、アップロードし直します。</li>
+          <li><b>ホストが新たに読み取りまたは書き込みを行うパスはありません。</b>上の「<a href="#data">PC のパスへのアクセス</a>」を参照してください。共有ファイルはブラウザーを経由します。ブラウザーのローカルデータベース（IndexedDB）に保存するのは、プロジェクトと、選択したファイルのハンドルとの関連付け（および、最後のやり取りの内容のハッシュ値と構造のバージョン）だけです。ホストがパスを受け取ることはありません。</li>
+          <li><b>上書きの防止。</b>保存の前に、アプリケーションはファイルの内容のハッシュ値を読み直します。最後のやり取りの後に変わっていた場合は、何も書き込まず、競合のダイアログで、別の名前で保存する、ファイルの版を再読み込みする（プレビューの後で行い、ローカルの状態は 30 日間ごみ箱に残ります）、キャンセルする、のいずれかを選べます。二台の PC でほぼ同時に保存した場合は、同期クライアントが別のコピーを残して解決します。何も失われません。</li>
+          <li><b>人の情報を含めず、機密区分を維持。</b>共有ファイルは「メンバーと作成者を含めない」設定でエクスポートします（アカウントと作成者は含みません。ステップのシートの自由記入欄「担当」は残ります）。関連付けたプロジェクトを再読み込みするときは、二つの機密区分のうち厳しいほうを採用し、気付かないうちに区分が下がることはありません。</li>
+          <li><b>File System Access API のないブラウザー。</b>この API を備えていないブラウザー（Firefox など）では、ファイルとの関連付けは使えません。「エクスポート」と「パッケージで置き換え…」は、これまでどおり使えます。</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="versioning">
+        <h2 id="versioning">バージョン管理とマイルストーン</h2>
+        <p>元に戻す履歴、ステップのシートの確定済みの版、30 日間のごみ箱に加えて、ファシリテーターはプロジェクトに<b>名前付きマイルストーン</b>（名前、任意のメモ、日付、作成者、内容のハッシュ値）を設定できます。</p>
+        <ul>
+          <li><b><code>.topogenia</code> パッケージ内の固定されたスナップショット。</b>マイルストーンで固定する内容は、その時点で「メンバーと作成者を含めない」エクスポートが書き出す内容と同じです。マイルストーンは <code>.topogenia</code> パッケージ（形式 2.6。エクスポートには「マイルストーンを含める」オプションがあり、既定でオンになっていて、件数と、過去の状態を含むことを示します）に入れて持ち運べます。AI アシスタントに送信することはありません。上限は、1 プロジェクトあたりマイルストーン 30 件、固定した内容 100 MB です。</li>
+          <li><b>前後の比較。</b>メンバーは誰でも、現在の状態とマイルストーンを、「前」と「後」を並べた表示で比較できます。追加、削除、変更された要素を強調し、同じルールで再計算した指標の差も示します。差分の一覧は、プロジェクトの PDF にも含められます。</li>
+          <li><b>上書きなしの開き直し。</b>マイルストーンが作業中のプロジェクトを上書きすることはありません。空いているコードを付けて、新しいプロジェクトとして開けます（管理者のみ）。</li>
+          <li><b>知っておくべき制限。</b>プロジェクトから削除した内容は、削除より前に設定したマイルストーンに残ります。マイルストーンを削除しても、ディスク上の SQLite ファイルはすぐには小さくなりません。新しいプロジェクトとして開き直したマイルストーンの作成者は、それを開いた人だけになります。</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="getting-started">
+        <h2 id="getting-started">使い始め</h2>
+        <p>初回起動時に、<b>完全にオフラインのガイドツアー</b>（ホーム、マップ、ステップの追加、ステップのシート、アシスタント、発表、エクスポートを扱う 6 から 8 個の吹き出し）がアプリケーションを案内します。いつでもスキップでき、「ヘルプ」メニューからもう一度開始できます。保存する状態は「表示済み」の一つだけで、利用者のプロファイルのフラグとして PC 上のデータファイルに保存され、この状態がブラウザーに保存されることはありません。</p>
+        <p>プロジェクトが一つもない間は、ホームでサンプルプロジェクトを作成できます。<a href="../templates/">テンプレートギャラリー</a>では、出発点として調整して使える、汎用的なプレーンテキストのマップを提供しています。</p>
+      </section>
+
+      <section aria-labelledby="backups">
+        <h2 id="backups">バックアップと復元</h2>
+        <ul>
+          <li><b>毎日の自動バックアップ。</b>その日（UTC の日付）の最初の起動時に、アプリケーションは SQLite のバックアップ API でコピーを作成し、ローカルディスクの <code>%LOCALAPPDATA%\Topogenia\backups\</code> に保存します（曜日ごとに 1 ファイルを使い回し、7 ファイルを保持します）。各コピーは、前のコピーを置き換える前に検査します（<code>integrity_check</code> と <code>foreign_key_check</code>）。</li>
+          <li><b>スキーマ更新前の必須バックアップ。</b>バージョンアップに伴うデータベースの移行の前に、必ず安全のためのバックアップ（<code>topogenia_before_…</code>、最大 2 件、最長 30 日間保持）を書き込み、検証します。このバックアップに失敗した場合は、データファイルを移行せずに起動を中止します。</li>
+          <li><b>案内付きの復元。</b>バックアップで解決できる理由で起動時にデータファイルが拒否された場合は、案内付きの復元を提示します。拒否されたファイルとそのジャーナルは、名前を変えて同じ場所に残し、分析できるようにします。削除はしません。</li>
+          <li><b>プロジェクト単位の独立したアーカイブ。</b>各プロジェクトは、画面から、またはコマンドライン（<code>Topogenia.exe --export</code>）で <code>.topogenia</code> パッケージとしてエクスポートでき、社内のバックアップやアーカイブの保管先に組み込めます。プロジェクトを完全に削除すると、その痕跡はデータファイルからも、以後に作成するバックアップからも消えます。</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="signatures">
+        <h2 id="signatures">署名、完全性、展開</h2>
+        <ul>
+          <li><b>二つの配布形態（64 ビット版 Windows）。</b><b>ポータブル版</b>は、圧縮していない自己完結型の .NET 実行ファイル（アセンブリをメモリ内に展開することも、<code>%TEMP%</code> に抽出することもありません）とローカル音声の <code>voice\</code> フォルダーを収めた ZIP アーカイブです。インストーラーもスクリプトも含みません。<b>Microsoft Store 版</b>は、Store がインストールして更新する、署名付きの MSIX パッケージです。</li>
+          <li><b>Authenticode 署名と SmartScreen。</b>Microsoft Store のパッケージは Store が署名します。ポータブル版の実行ファイルと ZIP には<b>署名がありません</b>（商用の証明書がないためです）。インターネットからダウンロードした場合、新しいポータブル版では SmartScreen の警告が表示されることがあります。証明書（発行元）に基づく実行許可規則を使いたい企業は、社内の証明書で <code>Topogenia.exe</code> に署名できます（<code>voice\</code> 内のファイルは起動前に元の SHA-256 ハッシュ値を検証するため、再署名しないでください）。</li>
+          <li><b>SHA-256 ハッシュ値と SBOM。</b>ポータブル版 ZIP の SHA-256 ハッシュ値は、<a href="../versions/">バージョンのページ</a>で公開しています。リリースのビルドでは、ハッシュ値による許可リストのためのファイルごとの SHA-256 一覧（<code>.files.sha256</code>）、CycloneDX 1.5 の SBOM（<code>sbom.cdx.json</code>）、第三者のライセンス文（<code>licenses\</code>）も生成します。SHA-256 ハッシュ値は、受け取ったファイルが破損していないことを確認するものです。転送中の改ざんは検出できますが、ファイルと同じサイトで公開しているため、発行元の身元を証明するものではありません。</li>
+          <li><b>ウイルス対策と EDR。</b>フォルダーの除外は求めません。知っておくべきシステム上の動作は次のとおりです。メインの <code>Topogenia.exe</code> プロセスが既定のブラウザーで <code>http://127.0.0.1:&lt;port&gt;</code> を開き、ローカル音声を使うときにはウィンドウもシェルも使わずに <code>voice\engines\pocket-tts.exe</code>（利用中は <code>127.0.0.1:&lt;port&gt;</code> で待機し、アイドル後に終了）または <code>voice\engines\piper-plus-cli.exe</code>（標準出力のみ）を起動し、ホストの終了時に一緒に終了させる Windows ジョブオブジェクトに結び付けます（任意の日本語データパックを配置した場合は、<code>voice\voicevox\voicevox_core.dll</code> と <code>voicevox_onnxruntime.dll</code> をプロセス内に読み込みます）。ローカルの着信接続のたびに、Windows の TCP テーブルを読み取り（<code>GetExtendedTcpTable</code>）、接続元プロセスの所有者を最小限の権限で照会します（<code>PROCESS_QUERY_LIMITED_INFORMATION</code>、<code>TOKEN_QUERY</code>。そのメモリにはアクセスしません）。文書の「フォルダーを開く」では、<code>ShellExecuteExW</code> を <code>explore</code> 動詞で直接呼び出し、プログラム名も引数も指定しません。</li>
+          <li><b>PC からの問い合わせなしでリリースを追跡。</b><a href="../versions/">バージョンのページ</a>とその <a href="../versions/feed.xml">Atom フィード</a>により、IT 部門は、PC で何も実行せずに、フィードリーダーで新しいリリースを追跡できます。</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="longevity">
+        <h2 id="longevity">継続性と独立性</h2>
+        <p><b>アプリケーションは単体で動作します。</b>ポータブル版は、インストールも、アカウントも、サブスクリプションも、ライセンスサーバーも必要とせず、オンラインサービスにも依存しません。動作には Web サイトも発行元も必要ありません。社内で保管したコピーは、どこにも接続せずに起動します。</p>
+        <ul>
+          <li><b>公開された、読める形式。</b>データが不透明な形式に閉じ込められることはありません。<code>.pmap</code>（マップと詳細を収めた、読める JSON テキスト。スキーマを公開）、<code>.topogenia</code>（プロジェクト全体のパッケージ。JSON ファイルの ZIP アーカイブ。スキーマを公開）、<code>.pmaps</code>（JSON のテンプレートコレクション。スキーマを公開）に加えて、PDF A3、PNG、SVG、Excel（<code>.xlsx</code>）、Markdown（Mermaid）、BPMN 2.0（<code>.bpmn</code>）へのエクスポートがあります。バージョン 3.5 は、3.6 で追加された機能を使っていないかぎり、3.6 で書き込んだファイルを引き続き開けます。</li>
+          <li><b>ソースコードとライセンス。</b>画面、ホスト、永続化、交換形式、アシスタントは、Apache-2.0 ライセンスで <a href="https://github.com/PeterBarcauti/topogenia">GitHub</a> に公開しています。ドメインのコア（<code>Topogenia.Domain</code>）は独自ライセンスで、<b>ソースコードとしては公開していません</b>。ソースコードのエスクローも、公開に関する条項もありません。公開している実行ファイルのバージョンは、企業での利用を含め、無料で自由に使えます。</li>
+        </ul>
+      </section>
+
+      <p class="landing-cta"><a class="btn btn-primary btn-big" href="../versions/">バージョンとハッシュ値を見る</a> <a class="btn btn-ghost btn-big" href="../../confidentialite.html?lang=ja">アプリのプライバシーポリシー</a></p>
+    </article>
+  </main>
+
+  <footer class="footer legal-foot">
+    <p class="foot-copy">© 2026 Peter Barcauti · <a href="../about/">Topogenia について</a> · <a href="../../mentions-legales.html?lang=ja">法的情報</a> · <a href="../../confidentialite.html?lang=ja">アプリのプライバシーポリシー</a> · <a href="../templates/">テンプレート</a> · <a href="../versions/">バージョン</a> · <a href="mailto:Peter.Barcauti@topogenia.com">Peter.Barcauti@topogenia.com</a></p>
+    <p class="foot-copy foot-translation">このサイトの日本語テキストは、AI が翻訳して確認したものです。日本語を母語とする人による校正は受けていません。<a href="https://github.com/PeterBarcauti/topogenia/issues">誤った表現を報告する</a></p>
+  </footer>
+</body>
+</html>

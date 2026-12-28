@@ -1,13 +1,11 @@
 // galerie.test.cjs
-// Tests of the gallery generator: the files (pmap, collection, sha256.txt) and the pages of the gallery, in French and in English, from a fixture of models. Run from the site root: node --test outils/*.test.cjs
+// Tests of the gallery generator: the files (pmap, collection, sha256.txt) and the pages of the gallery, in French and in English on every domain and in a partial language on the domains that declare it, from a fixture of models (galerie-essais-commun.cjs); the rules of a partial language are tested in galerie-langues.test.cjs. Run from the site root: node --test outils/*.test.cjs
 
 'use strict';
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const crypto = require('crypto');
 const fs = require('fs');
-const os = require('os');
 const path = require('path');
 
 const here = __dirname;
@@ -15,67 +13,7 @@ const galerie = require('./galerie.cjs');
 const script = require('../assets/galerie.js');
 
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'";
-const PNG = Buffer.from('89504e470d0a1a0a0000000d49484452', 'hex');
-const sha = (buffer) => crypto.createHash('sha256').update(buffer).digest('hex');
-
-const DATA = {
-  licence: null,
-  domains: [
-    { folder: 'alpha', slug: 'alpha-fr', names: { fr: 'Alpha FR', en: 'Alpha EN' },
-      collection: { fr: { name: 'Collection Alpha', description: 'Description Alpha fr' }, en: { name: 'Alpha collection', description: 'Description Alpha en' } } },
-    { folder: 'beta', slug: 'beta-fr', names: { fr: 'Bêta FR', en: 'Beta EN' },
-      collection: { fr: { name: 'Collection Bêta', description: 'Description Bêta fr' }, en: { name: 'Beta collection', description: 'Description Beta en' } } },
-  ],
-};
-const MODELS = { alpha: ['one', 'two'], beta: ['three'] };
-const PREFIX = { fr: 'Modèle de la galerie : ', en: 'Gallery template: ' };
-
-const model = (name, lang) => `${JSON.stringify({
-  format: 'topogenia', version: '1.5',
-  project: { name: `Process ${name} <b> & ${lang}`, code: 'ABC', language: lang, description: `${PREFIX[lang]}description of ${name} <i> & "${lang}"` },
-  map: { lanes: [{ id: 'l1', name: 'Lane é' }], steps: [{ id: 's1', lane: 'l1', label: 'Step </script>', type: 'start' }], flows: [] },
-}, null, 2)}\n`;
-
-/** A folder of models, a site (home page and sitemap) and a folder of images, in a temporary folder. */
-function fixture({ images = true } = {}) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'galerie-'));
-  const modelsDir = path.join(dir, 'models');
-  for (const [folder, names] of Object.entries(MODELS)) {
-    fs.mkdirSync(path.join(modelsDir, folder), { recursive: true });
-    for (const name of names) for (const lang of ['fr', 'en']) fs.writeFileSync(path.join(modelsDir, folder, `${name}.${lang}.pmap`), model(name, lang));
-  }
-  const site = path.join(dir, 'site');
-  fs.mkdirSync(site);
-  fs.writeFileSync(path.join(site, 'index.html'), '<script type="application/ld+json">{ "author": { "@type": "Person", "name": "camille" } }</script>\n');
-  fs.writeFileSync(path.join(site, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>https://topogenia.com/</loc>\n    <lastmod>2026-11-18</lastmod>\n  </url>\n  <url>\n    <loc>https://topogenia.com/blog/</loc>\n    <lastmod>2026-11-10</lastmod>\n  </url>\n</urlset>\n');
-  const imagesDir = path.join(dir, 'images');
-  if (images) {
-    for (const [folder, names] of Object.entries(MODELS)) {
-      fs.mkdirSync(path.join(imagesDir, folder), { recursive: true });
-      for (const name of names) {
-        for (const lang of ['fr', 'en']) {
-          fs.writeFileSync(path.join(imagesDir, folder, `${name}.${lang}.png`), PNG);
-          // The SHA-256 of the model the image was taken from, written beside it by the series that takes the images.
-          fs.writeFileSync(path.join(imagesDir, folder, `${name}.${lang}.png.source.sha256`), `${sha(model(name, lang))}\n`);
-        }
-      }
-    }
-  }
-  return { dir, modelsDir, site, imagesDir };
-}
-
-/** Writes the files of `fichiers` into the fixture site, then builds the pages. */
-function everything(f = fixture(), extra = {}) {
-  galerie.writeAll(f.site, galerie.buildFiles({ modelsDir: f.modelsDir, data: DATA }));
-  const pages = galerie.buildPages({ site: f.site, imagesDir: f.imagesDir, data: DATA, ...extra });
-  return { f, pages };
-}
-const PAGE_DIRS = {
-  fr: { alpha: 'modeles/alpha-fr/', beta: 'modeles/beta-fr/', index: 'modeles/' },
-  en: { alpha: 'en/templates/alpha/', beta: 'en/templates/beta/', index: 'en/templates/' },
-};
-const unesc = (text) => text.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
-const esc = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const { PNG, sha, DATA, MODELS, PREFIX, model, fixture, everything, PAGE_DIRS, unesc, esc, partial, pagesOf } = require('./galerie-essais-commun.cjs');
 
 // ---------- the files ----------
 
@@ -338,6 +276,10 @@ test('sitemap_keeps_its_other_lines', () => {
 test('the_files_of_the_other_tools_are_never_touched', () => {
   const { pages } = everything();
   for (const name of Object.keys(pages)) assert.ok(/^(?:modeles|en\/templates)\/|^sitemap\.xml$/.test(name), name);
+  // A partial language adds its own folder, ja/templates/, and nothing else.
+  const withJapanese = partial().pages;
+  assert.ok(Object.keys(withJapanese).some((name) => name.startsWith('ja/templates/')), 'the Japanese pages are built');
+  for (const name of Object.keys(withJapanese)) assert.ok(/^(?:modeles|en\/templates|ja\/templates)\/|^sitemap\.xml$/.test(name), name);
 });
 
 test('the_domains_file_lists_the_sixteen_domains_once_each', () => {
@@ -345,6 +287,7 @@ test('the_domains_file_lists_the_sixteen_domains_once_each', () => {
   assert.equal(data.licence, 'CC0 1.0', 'the licence is the holder\'s answer (23/11/2026: CC0 1.0)');
   assert.deepEqual(data.domains.map((d) => d.folder), ['purchasing', 'inbound-logistics', 'logistics', 'finance', 'sales', 'planning', 'production', 'maintenance', 'quality', 'engineering', 'customer-service', 'health-safety-environment', 'human-resources', 'information-technology', 'legal', 'investments']);
   assert.deepEqual(data.domains.map((d) => d.slug), ['achats', 'logistique-entrante', 'logistique', 'finance', 'commandes-clients', 'planification', 'production', 'maintenance', 'qualite', 'bureau-d-etudes', 'service-client', 'hygiene-securite-environnement', 'ressources-humaines', 'informatique', 'juridique', 'investissements']);
+  assert.deepEqual(data.domains.filter((d) => d.names.ja !== undefined).map((d) => d.folder), ['purchasing', 'finance', 'sales', 'quality', 'customer-service', 'human-resources'], 'the six domains of the Japanese templates');
   for (const d of data.domains) {
     assert.deepEqual(Object.keys(d), ['folder', 'slug', 'names', 'collection']);
     for (const lang of ['fr', 'en']) {
@@ -421,18 +364,19 @@ test('the_files_are_written_with_line_feeds_only', () => {
 
 test('the_index_page_carries_the_guide_in_both_languages', () => {
   const guide = JSON.parse(fs.readFileSync(path.join(here, 'galerie-mode-d-emploi.json'), 'utf8'));
-  assert.deepEqual(Object.keys(guide).sort(), ['en', 'fr']);
+  assert.deepEqual(Object.keys(guide).sort(), ['en', 'fr', 'ja']);
   assert.ok(guide.fr.length >= 6);
   assert.equal(guide.fr.length, guide.en.length);
-  for (const lang of ['fr', 'en']) {
+  assert.equal(guide.fr.length, guide.ja.length);
+  for (const lang of ['fr', 'en', 'ja']) {
     for (const section of guide[lang]) {
       assert.ok(section.title.length > 0 && section.paragraphs.length > 0);
       // No figure in the guide, but the two versions that open a template and a collection.
       for (const text of [section.title, ...section.paragraphs]) assert.ok(!/\d/.test(text.replace(/sha-?256/gi, '').replace(/\b3\.[34]\b/g, '')), text);
     }
   }
-  const { pages } = everything(fixture(), { guide });
-  for (const [lang, file] of [['fr', 'modeles/index.html'], ['en', 'en/templates/index.html']]) {
+  const pages = { ...everything(fixture(), { guide }).pages, 'ja/templates/index.html': partial({ guide }).pages['ja/templates/index.html'] };
+  for (const [lang, file] of [['fr', 'modeles/index.html'], ['en', 'en/templates/index.html'], ['ja', 'ja/templates/index.html']]) {
     for (const section of guide[lang]) assert.ok(pages[file].includes(`<h2>${section.title.replace(/'/g, '&#39;')}</h2>`) || pages[file].includes(`<h2>${section.title}</h2>`), section.title);
     assert.ok(pages[file].includes('Get-FileHash'));
     assert.ok(!pages[file].includes('certutil'));
@@ -456,21 +400,26 @@ test('the_guide_promises_copy_only_for_a_single_template_and_the_versions_that_o
   assert.ok(!/de chaque modèle et de chaque collection/.test(all('fr')) && !/each template and each collection/.test(all('en')), 'no Copy button promised for a collection');
   assert.ok(/3\.3/.test(all('fr')) && /3\.4/.test(all('fr')), 'fr: 3.3 for a template, 3.4 for a collection');
   assert.ok(/3\.3/.test(all('en')) && /3\.4/.test(all('en')), 'en: 3.3 for a template, 3.4 for a collection');
+  assert.ok(/3\.3/.test(all('ja')) && /3\.4/.test(all('ja')), 'ja: 3.3 for a template, 3.4 for a collection');
+  assert.ok(all('ja').includes('このボタンはコレクションにはありません'), 'ja: the Copy button is said absent from a collection');
   assert.ok(!/ la page des versions indique laquelle|the versions page tells you which/.test(all('fr') + all('en')), 'no vague version left');
 });
 
 test('the_copyright_is_the_websites_and_the_hash_limit_is_said', () => {
   const { pages } = everything();
-  for (const [name, html] of Object.entries(pages)) {
+  const japanese = pagesOf(partial().pages).filter(([name]) => name.startsWith('ja/'));
+  assert.ok(japanese.length > 0, 'the Japanese pages are built');
+  for (const [name, html] of [...Object.entries(pages), ...japanese]) {
     if (!name.endsWith('index.html')) continue;
     const foot = html.slice(html.indexOf('<footer'));
-    assert.match(foot, /(Site|Website) © 2026/, `${name}: the © is the website's`);
-    assert.doesNotMatch(html.replace(/(Site|Website) © 2026/g, ''), /©(?! du pied| in the footer)/, `${name}: no other ©`);
+    assert.match(foot, /(Site|Website|Web サイト) © 2026/, `${name}: the © is the website's`);
+    assert.doesNotMatch(html.replace(/(Site|Website|Web サイト) © 2026/g, ''), /©(?! du pied| in the footer)/, `${name}: no other ©`);
     assert.doesNotMatch(html, /de tous les fichiers|of all the files/, `${name}: sha256.txt does not cover the images`);
   }
   const guide = JSON.parse(fs.readFileSync(path.join(here, 'galerie-mode-d-emploi.json'), 'utf8'));
   assert.match(JSON.stringify(guide.fr), /ne dit pas qui l'a écrit/);
   assert.match(JSON.stringify(guide.en), /does not say who wrote it/);
+  assert.match(JSON.stringify(guide.ja), /ファイルの作成者はわかりません/);
   assert.doesNotMatch(JSON.stringify(guide), /enregistrez d'abord le texte copié|first save the copied text/);
 });
 

@@ -19,13 +19,14 @@
   <link rel="canonical" href="https://topogenia.com/en/versions/">
   <link rel="alternate" hreflang="fr" href="https://topogenia.com/versions/">
   <link rel="alternate" hreflang="en" href="https://topogenia.com/en/versions/">
+  <link rel="alternate" hreflang="ja" href="https://topogenia.com/ja/versions/">
   <link rel="alternate" hreflang="x-default" href="https://topogenia.com/en/versions/">
   <link rel="alternate" type="application/atom+xml" title="Topogenia · versions" href="https://topogenia.com/en/versions/feed.xml">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/assets/versions.css">
-  <script type="application/json" id="versions-data">{"store":"https://apps.microsoft.com/detail/9NZ56VV4N6QR","texts":{"latest":"You have the latest version: {version}, {dated}.","update":"Version {version}, {dated}, is available.","yours":"Your version: {read}.","newer":"Your version ({read}) is newer than the latest one published: {version}, {dated}.","none":"Latest version: {version}, {dated}.","portable":"Download the portable version (ZIP)","server":"Download the server ZIP","noServer":"No server ZIP is offered on this website for this version.","sha":"SHA-256 hash: ","pending":"at release","store":"Install from the Microsoft Store"},"versions":[{"version":"3.5.0","dated":"released November 30, 2026","portable":{"url":"https://github.com/PeterBarcauti/topogenia-site/releases/download/v3.5.0/Topogenia-3.5.0-portable.zip","sha256":"7c3e3a6b9737ba651b3bd26de4e167747beb2465f14a2b15cc1742384a258b0d"}},{"version":"3.4.0","dated":"released November 23, 2026","portable":{"url":"https://github.com/PeterBarcauti/topogenia-site/releases/download/v3.4.0/Topogenia-3.4.0-portable.zip","sha256":"7236eb085dcbce4f6b720123da9ca0757fc25403a2a7295b8d1b79b390d4387f"}}]}</script>
+  <script type="application/json" id="versions-data">{"store":"https://apps.microsoft.com/detail/9NZ56VV4N6QR","texts":{"latest":"You have the latest version: {version}, {dated}.","update":"Version {version}, {dated}, is available.","yours":"Your version: {read}.","newer":"Your version ({read}) is newer than the latest one published: {version}, {dated}.","none":"Latest version: {version}, {dated}.","portable":"Download the portable version (ZIP)","server":"Download the server ZIP","noServer":"No server ZIP is offered on this website for this version.","sha":"SHA-256 hash: ","pending":"at release","store":"Install from the Microsoft Store"},"versions":[{"version":"3.6.0","dated":"released December 29, 2026","portable":{"url":"https://github.com/PeterBarcauti/topogenia-site/releases/download/v3.6.0/Topogenia-3.6.0-portable.zip","sha256":"b424144bffba8204707a73864097d09dad0743c1336ee82c62124f0700d14f37"}},{"version":"3.5.0","dated":"released November 30, 2026","portable":{"url":"https://github.com/PeterBarcauti/topogenia-site/releases/download/v3.5.0/Topogenia-3.5.0-portable.zip","sha256":"7c3e3a6b9737ba651b3bd26de4e167747beb2465f14a2b15cc1742384a258b0d"}},{"version":"3.4.0","dated":"released November 23, 2026","portable":{"url":"https://github.com/PeterBarcauti/topogenia-site/releases/download/v3.4.0/Topogenia-3.4.0-portable.zip","sha256":"7236eb085dcbce4f6b720123da9ca0757fc25403a2a7295b8d1b79b390d4387f"}}]}</script>
   <script src="/assets/versions.js" defer></script>
 </head>
 <body class="legal-page versions-page">
@@ -38,6 +39,7 @@
       <div class="lang" role="group" aria-label="Language / Langue">
         <a href="/versions/" hreflang="fr">FR</a>
         <a href="/en/versions/" hreflang="en" aria-current="page">EN</a>
+        <a href="/ja/versions/" hreflang="ja">JA</a>
       </div>
       <a class="btn btn-ghost btn-small" href="/en/">Back to the site</a>
     </div>
@@ -53,6 +55,14 @@
       <section aria-labelledby="historique">
         <h2 id="historique">History</h2>
         <ol class="versions-list">
+        <li id="version-3.6.0">
+          <h3>3.6.0 · December 29, 2026</h3>
+          <p>Japanese interface, built-in help, and manual (18 languages, three bilingual samples), three offline local voices shipped in Desktop mode (French, English, Japanese on AVX2-capable processors), workshop notes, “To check” mark, attached map images, project creation from 1 to 4 whiteboard photos, full translation of step sheets and outputs (presentation, video, PowerPoint slides, PDF with searchable Japanese text, improvement summary sheet, Excel, Markdown, BPMN 2.0), batch translation with stop and resume, and “Compatible with 3.5” export.</p>
+          <p><a href="/en/version-3-6/">What’s in this release</a></p>
+          <ul class="versions-files">
+            <li><a href="https://github.com/PeterBarcauti/topogenia-site/releases/download/v3.6.0/Topogenia-3.6.0-portable.zip">Portable version (ZIP)</a><br><span class="versions-sha">SHA-256 <code>b424144bffba8204707a73864097d09dad0743c1336ee82c62124f0700d14f37</code></span></li>
+          </ul>
+        </li>
         <li id="version-3.5.0">
           <h3>3.5.0 · November 30, 2026</h3>
           <p>Presentation exported as a subtitled video, optionally with the Windows voice, a project linked to a file in a shared folder, named milestones and “Before and after”, a rule set cited on the steps, external files opened as Confidential, an arrow reconnected without losing its label and a guided tour on first launch.</p>

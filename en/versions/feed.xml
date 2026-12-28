@@ -1,11 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
   <title>Topogenia · versions</title>
-  <updated>2026-11-30T00:00:00Z</updated>
+  <updated>2026-12-29T00:00:00Z</updated>
   <id>https://topogenia.com/en/versions/</id>
   <link rel="self" type="application/atom+xml" href="https://topogenia.com/en/versions/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://topogenia.com/en/versions/"/>
   <author><name>Topogenia</name></author>
+  <entry>
+    <title>Topogenia 3.6.0</title>
+    <id>https://topogenia.com/en/versions/#version-3.6.0</id>
+    <link rel="alternate" type="text/html" href="https://topogenia.com/en/versions/#version-3.6.0"/>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>Japanese interface, built-in help, and manual (18 languages, three bilingual samples), three offline local voices shipped in Desktop mode (French, English, Japanese on AVX2-capable processors), workshop notes, “To check” mark, attached map images, project creation from 1 to 4 whiteboard photos, full translation of step sheets and outputs (presentation, video, PowerPoint slides, PDF with searchable Japanese text, improvement summary sheet, Excel, Markdown, BPMN 2.0), batch translation with stop and resume, and “Compatible with 3.5” export.</summary>
+    <content type="text">Japanese interface, built-in help, and manual (18 languages, three bilingual samples), three offline local voices shipped in Desktop mode (French, English, Japanese on AVX2-capable processors), workshop notes, “To check” mark, attached map images, project creation from 1 to 4 whiteboard photos, full translation of step sheets and outputs (presentation, video, PowerPoint slides, PDF with searchable Japanese text, improvement summary sheet, Excel, Markdown, BPMN 2.0), batch translation with stop and resume, and “Compatible with 3.5” export.
+
+Portable version (ZIP) : https://github.com/PeterBarcauti/topogenia-site/releases/download/v3.6.0/Topogenia-3.6.0-portable.zip
+SHA-256 : b424144bffba8204707a73864097d09dad0743c1336ee82c62124f0700d14f37</content>
+  </entry>
   <entry>
     <title>Topogenia 3.5.0</title>
     <id>https://topogenia.com/en/versions/#version-3.5.0</id>

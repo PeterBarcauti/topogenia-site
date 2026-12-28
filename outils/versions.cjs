@@ -1,5 +1,5 @@
 // versions.cjs
-// Builds the versions page of the site, in French and in English, and its Atom feed, from outils/versions.json alone (the list of versions, newest first, starting at 3.4.0), and puts the two pages in sitemap.xml. No library. It also stamps the home page (index.html and the English texts of assets/i18n.js) with the latest version, its ZIP and its hash link, then runs outils/page-en.cjs. Usage, from the site root: node outils/versions.cjs [--brouillon]; --brouillon accepts a date or an empty SHA-256 (written "à la publication").
+// Builds the versions page of the site and its Atom feed in each language of its table (French and English complete, a partial language from its table of texts, decision 150), from outils/versions.json alone (the list of versions, newest first, starting at 3.4.0), and puts the pages in sitemap.xml. No library. It also stamps the home page (index.html and the block of each language in assets/i18n.js) with the latest version, its ZIP and its hash link, then runs outils/page-en.cjs. Usage, from the site root: node outils/versions.cjs [--brouillon]; --brouillon accepts a date or an empty SHA-256 (written "à la publication").
 
 'use strict';
 
@@ -7,6 +7,7 @@ const fs = require('fs');
 const { execFileSync } = require('child_process');
 const path = require('path');
 const { compareVersions, parseVersion } = require('../assets/versions.js');
+const { translationNote, siteTexts } = require('./pages-langue.cjs');
 
 const ORIGIN = 'https://topogenia.com';
 const FIRST = '3.4.0';
@@ -21,14 +22,15 @@ const attr = (value) => esc(value).replace(/"/g, '&quot;');
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
-/** What each language says, and where its pages live. */
-const LANGS = {
+/** What each complete language says, and where its pages live. */
+const COMPLETE = {
   fr: {
     locale: 'fr_FR', page: '/versions/', other: 'en', langLabel: 'Langue / Language', back: 'Retour au site', home: '/',
     head: 'Les versions · Topogenia', title: 'Les versions',
     description: 'Les versions publiées de Topogenia : la dernière, ses téléchargements et leur empreinte SHA-256, l\'historique et le flux Atom.',
     lead: 'La dernière version de Topogenia, ses téléchargements et leur empreinte SHA-256.',
     history: 'Historique', feed: 'Flux Atom des versions', feedTitle: 'Topogenia · les versions',
+    more: 'Présentation de cette version',
     privacy: 'Ouverte depuis Topogenia, cette page lit la version installée dans l\'adresse, sur votre poste : le navigateur ne transmet pas cette partie de l\'adresse, et la page n\'envoie rien. L\'historique du navigateur la garde, comme toute adresse visitée.',
     privacyLink: 'Confidentialité', privacyHref: '/confidentialite.html',
     legal: 'Mentions légales', legalHref: '/mentions-legales.html',
@@ -55,6 +57,7 @@ const LANGS = {
     description: 'The published versions of Topogenia: the latest one, its downloads and their SHA-256 hash, the history and the Atom feed.',
     lead: 'The latest version of Topogenia, its downloads and their SHA-256 hash.',
     history: 'History', feed: 'Atom feed of the versions', feedTitle: 'Topogenia · versions',
+    more: 'What’s in this release',
     privacy: 'Opened from Topogenia, this page reads the installed version in the address, on your computer: the browser does not send that part of the address, and the page sends nothing. The browser history keeps it, like any address visited.',
     privacyLink: 'Privacy', privacyHref: '/confidentialite.html?lang=en',
     legal: 'Legal notice', legalHref: '/mentions-legales.html?lang=en',
@@ -77,6 +80,35 @@ const LANGS = {
   },
 };
 
+/** The address parts of a partial language, by its code: its texts are a table (outils/textes/<language>/versions.json), the labels it shares with the gallery beside them. */
+const PARTIAL = {
+  ja: {
+    locale: 'ja_JP', page: '/ja/versions/', home: '/ja/', privacyHref: '/confidentialite.html?lang=ja', legalHref: '/mentions-legales.html?lang=ja',
+    galleryHref: '/ja/templates/', itHref: '/ja/it-departments/', aboutHref: '/ja/about/',
+    langLabel: '言語 / Language', back: 'Web サイトに戻る', legal: '法的情報', gallery: 'テンプレート', it: 'IT 部門の方へ', about: 'Topogenia について',
+    more: 'このバージョンの紹介',
+  },
+};
+/** The language whose note a partial language shows when it has none, and the x-default of the pages. */
+const FALLBACK = 'en';
+
+/** The row of a partial language: its addresses, its table of texts, its dates from the two patterns of the table, and the mark of a text shown in the fallback language. */
+function partialRow(site, lang) {
+  const t = JSON.parse(fs.readFileSync(path.join(site, 'outils', 'textes', lang, 'versions.json'), 'utf8'));
+  const date = (pattern, d) => pattern.replace('{y}', d.slice(0, 4)).replace('{m}', String(Number(d.slice(5, 7)))).replace('{d}', String(Number(d.slice(8, 10))));
+  const mark = siteTexts(site, lang).englishMark;
+  if (typeof mark !== 'string' || mark === '') throw new Error(`outils/textes/${lang}/site.json : englishMark attendu`);
+  return { ...PARTIAL[lang], ...t, partial: true, mark, dated: (d) => (d === null ? t.datedNull : date(t.datedPattern, d)), day: (d) => (d === null ? t.dayNull : date(t.dayPattern, d)) };
+}
+
+/** The table of the languages of a site: the complete ones, then each partial language whose table of texts is there. */
+function langsOf(site) {
+  const langs = { ...COMPLETE };
+  for (const lang of Object.keys(PARTIAL)) if (fs.existsSync(path.join(site, 'outils', 'textes', lang, 'versions.json'))) langs[lang] = partialRow(site, lang);
+  return langs;
+}
+const LANGS = langsOf(path.resolve(__dirname, '..'));
+
 const BRAND = '<svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="6.5" fill="#5B5BD6"/><rect x=".5" y=".5" width="23" height="11.5" rx="6.5" fill="#4343B8" opacity=".35"/><path d="M6 8h4.5a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2H18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="6" cy="8" r="1.8" fill="#fff"/><circle cx="18" cy="16" r="1.8" fill="#fff"/></svg>';
 
 // ---------- the data ----------
@@ -91,16 +123,24 @@ const onlyKeys = (object, keys, where) => {
   for (const key of Object.keys(object)) if (!keys.includes(key)) throw new Error(`${where} : propriété inconnue « ${key} »`);
 };
 
-function checkEntry(v, draft) {
+function checkEntry(v, draft, langs = LANGS) {
   const where = `version ${v && v.version}`;
   if (!v || typeof v !== 'object') throw new Error('version : objet attendu');
-  onlyKeys(v, ['version', 'date', 'notes', ...DISTS], where);
+  onlyKeys(v, ['version', 'date', 'notes', 'page', ...DISTS], where);
+  // The page that presents the version, when it has one: a folder of the site, written as the home page of each language links it
+  if (v.page !== undefined && (typeof v.page !== 'string' || !/^[a-z0-9-]+\/$/.test(v.page))) {
+    throw new Error(`${where} : page attendue sous la forme version-3-6/`);
+  }
   if (!parseVersion(v.version)) throw new Error(`${where} : numéro attendu sous la forme 3.4.0`);
   if (compareVersions(v.version, FIRST) < 0) throw new Error(`${where} : la liste commence à ${FIRST}`);
   if (v.date === null ? !draft : !isDay(v.date)) throw new Error(`${where} : date AAAA-MM-JJ, un jour seul${draft ? '' : ' (null admis par --brouillon seulement)'}`);
   if (!v.notes || typeof v.notes !== 'object') throw new Error(`${where} : notes fr et en attendues`);
-  onlyKeys(v.notes, Object.keys(LANGS), `${where}, notes`);
-  for (const lang of Object.keys(LANGS)) if (typeof v.notes[lang] !== 'string' || v.notes[lang].trim() === '') throw new Error(`${where} : notes ${lang} vides`);
+  onlyKeys(v.notes, Object.keys(langs), `${where}, notes`);
+  // A complete language has its note; a partial one may have none (the page then shows the note of the fallback language, marked)
+  for (const lang of Object.keys(langs)) {
+    if (langs[lang].partial && v.notes[lang] === undefined) continue;
+    if (typeof v.notes[lang] !== 'string' || v.notes[lang].trim() === '') throw new Error(`${where} : notes ${lang} vides`);
+  }
   for (const dist of DISTS) {
     const file = v[dist];
     if (file === undefined && !REQUIRED.includes(dist)) continue;
@@ -114,14 +154,14 @@ function checkEntry(v, draft) {
 }
 
 /** The list, checked and sorted newest first; an error says what is wrong and where. */
-function check(data, { draft = false } = {}) {
+function check(data, { draft = false, langs = LANGS } = {}) {
   if (!data || typeof data !== 'object') throw new Error('versions.json : objet attendu');
   onlyKeys(data, ['store', 'versions'], 'versions.json');
   if (!isHttps(data.store)) throw new Error('store : adresse https de la fiche du Store attendue');
   if (!Array.isArray(data.versions) || data.versions.length === 0) throw new Error('versions : au moins une version attendue');
   const seen = new Set();
   for (const v of data.versions) {
-    checkEntry(v, draft);
+    checkEntry(v, draft, langs);
     if (seen.has(v.version)) throw new Error(`version ${v.version} en double`);
     seen.add(v.version);
   }
@@ -150,14 +190,14 @@ function holderOf(site) {
 // ---------- the pages ----------
 
 /** What the script of the page needs, in a JSON block the browser does not run. */
-function pageData(lang, list, store) {
-  const t = LANGS[lang];
+function pageData(langs, lang, list, store) {
+  const t = langs[lang];
   const versions = list.map((v) => ({ version: v.version, dated: t.dated(v.date), portable: v.portable, server: v.server }));
   return JSON.stringify({ store, texts: t.texts, versions }).replace(/</g, '\\u003c');
 }
 
-function head(lang, list, store) {
-  const t = LANGS[lang];
+function head(langs, lang, list, store) {
+  const t = langs[lang];
   return `<!doctype html>
 <!-- ${t.page.slice(1)}index.html -->
 <!-- Page fabriquée par outils/versions.cjs à partir de outils/versions.json : ne pas la modifier à la main -->
@@ -177,21 +217,20 @@ function head(lang, list, store) {
   <meta property="og:image" content="${ORIGIN}/og-image.png">
   <meta property="og:locale" content="${t.locale}">
   <link rel="canonical" href="${ORIGIN}${t.page}">
-  <link rel="alternate" hreflang="fr" href="${ORIGIN}${LANGS.fr.page}">
-  <link rel="alternate" hreflang="en" href="${ORIGIN}${LANGS.en.page}">
-  <link rel="alternate" hreflang="x-default" href="${ORIGIN}${LANGS.en.page}">
+${Object.keys(langs).map((code) => `  <link rel="alternate" hreflang="${code}" href="${ORIGIN}${langs[code].page}">`).join('\n')}
+  <link rel="alternate" hreflang="x-default" href="${ORIGIN}${langs[FALLBACK].page}">
   <link rel="alternate" type="application/atom+xml" title="${attr(t.feedTitle)}" href="${ORIGIN}${t.page}feed.xml">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/assets/versions.css">
-  <script type="application/json" id="versions-data">${pageData(lang, list, store)}</script>
+  <script type="application/json" id="versions-data">${pageData(langs, lang, list, store)}</script>
   <script src="/assets/versions.js" defer></script>
 </head>`;
 }
 
-function header(lang) {
-  const t = LANGS[lang];
+function header(langs, lang) {
+  const t = langs[lang];
   return `  <header class="nav">
     <a class="brand" href="${t.home}" aria-label="Topogenia">
       ${BRAND}
@@ -199,31 +238,37 @@ function header(lang) {
     </a>
     <div class="nav-end">
       <div class="lang" role="group" aria-label="${t.langLabel}">
-        <a href="${LANGS.fr.page}" hreflang="fr"${lang === 'fr' ? ' aria-current="page"' : ''}>FR</a>
-        <a href="${LANGS.en.page}" hreflang="en"${lang === 'en' ? ' aria-current="page"' : ''}>EN</a>
+${Object.keys(langs).map((code) => `        <a href="${langs[code].page}" hreflang="${code}"${code === lang ? ' aria-current="page"' : ''}>${code.toUpperCase()}</a>`).join('\n')}
       </div>
       <a class="btn btn-ghost btn-small" href="${t.home}">${t.back}</a>
     </div>
   </header>`;
 }
 
-function historyItem(lang, v) {
-  const t = LANGS[lang];
+/** The note of a version in a language: its own, or for a partial language without one, the note of the fallback language and the mark that says so. */
+function noteOf(langs, lang, v) {
+  return v.notes[lang] !== undefined ? { text: v.notes[lang], lang, mark: '' } : { text: v.notes[FALLBACK], lang: FALLBACK, mark: langs[lang].mark };
+}
+
+function historyItem(langs, lang, v) {
+  const t = langs[lang];
+  const note = noteOf(langs, lang, v);
   const files = offered(v).map((dist) => `            <li><a href="${attr(v[dist].url)}">${t.files[dist]}</a><br><span class="versions-sha">SHA-256 <code>${v[dist].sha256 === null ? t.texts.pending : v[dist].sha256}</code></span></li>`).join('\n');
+  const more = v.page ? `\n          <p><a href="${attr(`${t.home}${v.page}`)}">${esc(t.more)}</a></p>` : '';
   return `        <li id="version-${v.version}">
           <h3>${v.version} · ${t.day(v.date)}</h3>
-          <p>${esc(v.notes[lang])}</p>
+          <p>${note.lang === lang ? esc(note.text) : `<span lang="${note.lang}">${esc(note.text)}</span>${esc(note.mark)}`}</p>${more}
           <ul class="versions-files">
 ${files}
           </ul>
         </li>`;
 }
 
-function page(lang, list, store, holder) {
-  const t = LANGS[lang];
-  return `${head(lang, list, store)}
+function page(langs, lang, list, store, holder, foot = '') {
+  const t = langs[lang];
+  return `${head(langs, lang, list, store)}
 <body class="legal-page versions-page">
-${header(lang)}
+${header(langs, lang)}
 
   <main id="main" class="legal">
     <article>
@@ -235,7 +280,7 @@ ${header(lang)}
       <section aria-labelledby="historique">
         <h2 id="historique">${t.history}</h2>
         <ol class="versions-list">
-${list.map((v) => historyItem(lang, v)).join('\n')}
+${list.map((v) => historyItem(langs, lang, v)).join('\n')}
         </ol>
         <p><a href="${t.page}feed.xml">${t.feed}</a></p>
       </section>
@@ -247,7 +292,7 @@ ${list.map((v) => historyItem(lang, v)).join('\n')}
   </main>
 
   <footer class="footer legal-foot">
-    <p class="foot-copy">© 2026 ${esc(holder)} · <a href="${t.aboutHref}">${t.about}</a> · <a href="${t.legalHref}">${t.legal}</a> · <a href="${t.galleryHref}">${t.gallery}</a> · <a href="${t.itHref}">${t.it}</a> · <a href="${t.page}feed.xml">${t.feed}</a></p>
+    <p class="foot-copy">© 2026 ${esc(holder)} · <a href="${t.aboutHref}">${t.about}</a> · <a href="${t.legalHref}">${t.legal}</a> · <a href="${t.galleryHref}">${t.gallery}</a> · <a href="${t.itHref}">${t.it}</a> · <a href="${t.page}feed.xml">${t.feed}</a></p>${foot}
   </footer>
 </body>
 </html>
@@ -259,8 +304,10 @@ ${list.map((v) => historyItem(lang, v)).join('\n')}
 /** A day as Atom wants it: the day alone, at midnight UTC; no hour of a build ever enters. */
 const stamp = (day) => `${day}T00:00:00Z`;
 
-function feedEntry(lang, v) {
-  const t = LANGS[lang];
+function feedEntry(langs, lang, v) {
+  const t = langs[lang];
+  const shown = noteOf(langs, lang, v);
+  const note = `${shown.text}${shown.mark}`;
   const link = `${ORIGIN}${t.page}#version-${v.version}`;
   const files = offered(v).map((dist) => `${t.files[dist]} : ${v[dist].url}\nSHA-256 : ${v[dist].sha256 === null ? t.texts.pending : v[dist].sha256}`).join('\n');
   const dates = v.date === null ? '' : `\n    <published>${stamp(v.date)}</published>\n    <updated>${stamp(v.date)}</updated>`;
@@ -268,13 +315,13 @@ function feedEntry(lang, v) {
     <title>Topogenia ${v.version}</title>
     <id>${link}</id>
     <link rel="alternate" type="text/html" href="${link}"/>${dates}
-    <summary>${esc(v.notes[lang])}</summary>
-    <content type="text">${esc(`${v.notes[lang]}\n\n${files}`)}</content>
+    <summary>${esc(note)}</summary>
+    <content type="text">${esc(`${note}\n\n${files}`)}</content>
   </entry>`;
 }
 
-function feed(lang, list, draft) {
-  const t = LANGS[lang];
+function feed(langs, lang, list, draft) {
+  const t = langs[lang];
   const days = list.map((v) => v.date).filter((d) => d !== null).sort();
   const updated = days.length > 0 ? `\n  <updated>${stamp(days.at(-1))}</updated>` : '';
   const note = draft ? '\n  <!-- Brouillon : les dates manquantes s\'écrivent à la publication (node outils/versions.cjs sans --brouillon) -->' : '';
@@ -285,7 +332,7 @@ function feed(lang, list, draft) {
   <link rel="self" type="application/atom+xml" href="${ORIGIN}${t.page}feed.xml"/>
   <link rel="alternate" type="text/html" href="${ORIGIN}${t.page}"/>
   <author><name>Topogenia</name></author>
-${list.map((v) => feedEntry(lang, v)).join('\n')}
+${list.map((v) => feedEntry(langs, lang, v)).join('\n')}
 </feed>
 `;
 }
@@ -300,9 +347,11 @@ function stampOnce(text, pattern, replacement, what) {
 }
 
 /**
- * The home page (index.html) and its English texts (assets/i18n.js) with the number of the latest version, the link of its
+ * The home page (index.html) and its texts in each other language (assets/i18n.js) with the number of the latest version, the link of its
  * portable ZIP, its release notes and the link of its hash, all read from versions.json. Idempotent: the page already
- * stamped comes back unchanged. The English page is then made by outils/page-en.cjs.
+ * stamped comes back unchanged. In assets/i18n.js, the block of each language is stamped by key (hero.eyebrow,
+ * dl.button): the one "Topogenia N.N" of the value, no word of a language in the pattern. The pages of the other
+ * languages are then made by outils/page-en.cjs.
  */
 function stampHome(html, i18n, latest) {
   const version = latest.version;
@@ -318,15 +367,20 @@ function stampHome(html, i18n, latest) {
   h = stampOnce(h, /(data-i18n="dl\.button">Télécharger Topogenia&nbsp;)[\d.]+(<)/, `$1${short}$2`, 'texte du bouton');
   h = stampOnce(h, /(<a href=")[^"]*(" data-i18n="dl\.f4">)/, `$1${zip}.sha256$2`, 'lien de l\'empreinte');
   h = stampOnce(h, /(data-i18n="hero\.eyebrow">Topogenia )[\d.]+( ·)/, `$1${short}$2`, 'bandeau');
-  let t = i18n;
-  t = stampOnce(t, /('hero\.eyebrow': 'Topogenia )[\d.]+( ·)/, `$1${short}$2`, 'bandeau anglais');
-  t = stampOnce(t, /('dl\.button': 'Download Topogenia[  ])[\d.]+(')/, `$1${short}$2`, 'bouton anglais');
+  let found = 0;
+  const t = i18n.replace(/('(hero\.eyebrow|dl\.button)': ')((?:[^'\\]|\\.)*)(')/g, (all, open, key, value, close) => {
+    const numbers = value.match(/Topogenia[ \u00a0]\d+(?:\.\d+)*/g) || [];
+    if (numbers.length !== 1) throw new Error(`accueil : « Topogenia N.N » trouvé ${numbers.length} fois au lieu d'une dans ${key} de assets/i18n.js`);
+    found += 1;
+    return `${open}${value.replace(/(Topogenia[ \u00a0])\d+(?:\.\d+)*/, `$1${short}`)}${close}`;
+  });
+  if (found === 0 || found % 2 !== 0) throw new Error(`accueil : hero.eyebrow et dl.button attendus dans chaque bloc de assets/i18n.js (${found} trouvés)`);
   return { html: h, i18n: t };
 }
 
 /** The two files of the home page, stamped from the latest version of the list; nothing is written here. */
-function homeFiles({ site, data, draft = false }) {
-  const latest = check(data, { draft })[0];
+function homeFiles({ site, data, draft = false, langs = langsOf(site) }) {
+  const latest = check(data, { draft, langs })[0];
   const read = (relative) => fs.readFileSync(path.join(site, ...relative.split('/')), 'utf8').replace(/\r\n/g, '\n');
   const { html, i18n } = stampHome(read('index.html'), read('assets/i18n.js'), latest);
   return { 'index.html': html, 'assets/i18n.js': i18n };
@@ -334,10 +388,10 @@ function homeFiles({ site, data, draft = false }) {
 
 // ---------- the sitemap and the whole ----------
 
-/** The sitemap with the two pages of the versions; every other entry is kept as it was. */
-function sitemap(xml, list) {
+/** The sitemap with the pages of the versions; every other entry is kept as it was. */
+function sitemap(xml, list, langs = LANGS) {
   const text = xml.replace(/\r\n/g, '\n');
-  const pages = Object.values(LANGS).map((t) => `${ORIGIN}${t.page}`);
+  const pages = Object.values(langs).map((t) => `${ORIGIN}${t.page}`);
   const kept = [...text.matchAll(/ {2}<url>\n[\s\S]*?<\/url>\n/g)].map((m) => m[0]).filter((entry) => !pages.some((url) => entry.includes(`<loc>${url}</loc>`)));
   const day = list.find((v) => v.date !== null)?.date ?? null;
   const ours = pages.map((url) => `  <url>\n    <loc>${url}</loc>\n${day === null ? '' : `    <lastmod>${day}</lastmod>\n`}  </url>\n`);
@@ -345,16 +399,17 @@ function sitemap(xml, list) {
 }
 
 /** Every file of the versions, as { path relative to the site: content }; nothing is written here. */
-function build({ site, data, draft = false }) {
-  const list = check(data, { draft });
+/** langs: the table of the languages; by default the one of the site built (its complete languages, and each partial one whose table of texts is there). */
+function build({ site, data, draft = false, langs = langsOf(site) }) {
+  const list = check(data, { draft, langs });
   const holder = holderOf(site);
   const files = {};
-  for (const lang of Object.keys(LANGS)) {
-    const folder = LANGS[lang].page.slice(1);
-    files[`${folder}index.html`] = page(lang, list, data.store, holder);
-    files[`${folder}feed.xml`] = feed(lang, list, draft);
+  for (const lang of Object.keys(langs)) {
+    const folder = langs[lang].page.slice(1);
+    files[`${folder}index.html`] = page(langs, lang, list, data.store, holder, langs[lang].partial ? translationNote(site, lang) : '');
+    files[`${folder}feed.xml`] = feed(langs, lang, list, draft);
   }
-  files['sitemap.xml'] = sitemap(fs.readFileSync(path.join(site, 'sitemap.xml'), 'utf8'), list);
+  files['sitemap.xml'] = sitemap(fs.readFileSync(path.join(site, 'sitemap.xml'), 'utf8'), list, langs);
   return files;
 }
 
@@ -370,7 +425,7 @@ function main(argv) {
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, content);
   }
-  // The English home page follows the French one
+  // The home pages of the other languages follow the French one, and the pages of a partial language their English twins
   execFileSync(process.execPath, [path.join(__dirname, 'page-en.cjs')], { stdio: 'inherit' });
   console.log(`${Object.keys(files).join(', ')} écrits${draft ? ' (brouillon)' : ''}`);
 }
@@ -384,4 +439,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { build, homeFiles, stampHome, check, LANGS, CSP, ORIGIN, FIRST };
+module.exports = { build, homeFiles, stampHome, check, langsOf, LANGS, COMPLETE, CSP, ORIGIN, FIRST };

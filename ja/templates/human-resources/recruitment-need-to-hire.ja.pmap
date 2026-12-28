@@ -1,0 +1,400 @@
+{
+  "format": "topogenia",
+  "version": "1.5",
+  "project": {
+    "name": "採用ニーズの発生から採用の確定まで",
+    "code": "HIRE",
+    "language": "ja",
+    "description": "ギャラリーのテンプレート：採用ニーズの発生から採用の確定までのプロセスです。配属先と職務を決めて行う中途採用を想定しています。起点は、配属先の上長が採用ニーズを認識したときです。結果は、内定の承諾と雇用契約の締結による採用の確定、または採用申請の却下か採用活動の中断です。選考は、職務の遂行に必要な適性・能力だけを基準に行います。担当、文書、媒体、金額の基準、リードタイムを自組織に合わせて調整してください。"
+  },
+  "map": {
+    "summary": {
+      "text": "配属先の上長が採用ニーズをまとめ、経営層が募集を承認します。採用担当が求人を公開し、配属先の上長が面接で評価します。その後、内定の承諾と雇用契約の締結で採用が確定するか、採用活動を中断します。"
+    },
+    "lanes": [
+      {
+        "id": "hiring-manager",
+        "name": "配属先の上長",
+        "type": "person"
+      },
+      {
+        "id": "management-budget-control",
+        "name": "経営層・予算管理部門",
+        "type": "department"
+      },
+      {
+        "id": "hr-recruiter",
+        "name": "採用担当",
+        "type": "person"
+      },
+      {
+        "id": "candidate",
+        "name": "応募者",
+        "type": "department"
+      }
+    ],
+    "steps": [
+      {
+        "id": "recruitment-need-identified",
+        "lane": "hiring-manager",
+        "label": "採用ニーズの発生",
+        "type": "start",
+        "column": 0
+      },
+      {
+        "id": "formalise-request-job-description-budget",
+        "lane": "hiring-manager",
+        "label": "採用申請書と職務記述書を作成し、想定賃金の範囲を設定",
+        "column": 1,
+        "sheet": {
+          "purpose": "配属先の上長が、採用の理由、職務の内容、必要な知識・技能、雇用形態、想定する賃金の範囲を採用申請書にまとめます。選考の基準は、職務の遂行に必要な適性・能力に基づいて、この段階で明確にしておきます。",
+          "outputs": [
+            {
+              "id": "doc-recruitment-request",
+              "name": "採用申請書",
+              "medium": "email"
+            },
+            {
+              "id": "doc-job-description",
+              "name": "職務記述書",
+              "medium": "software"
+            },
+            {
+              "id": "doc-budget-range",
+              "name": "想定賃金の範囲",
+              "medium": "software"
+            }
+          ]
+        }
+      },
+      {
+        "id": "review-need-budget-range",
+        "lane": "management-budget-control",
+        "label": "採用ニーズと想定賃金の範囲を審査",
+        "column": 2,
+        "sheet": {
+          "purpose": "経営層または予算管理部門が、採用申請が採用人数の計画と賃金の方針に合っているかを確認し、求人を公開する前に人件費の予算枠を承認します。",
+          "inputs": [
+            {
+              "name": "人数・人件費の予算表",
+              "medium": "spreadsheet"
+            }
+          ],
+          "uses": [
+            {
+              "document": "doc-recruitment-request"
+            },
+            {
+              "document": "doc-budget-range"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "doc-opening-decision-approved-budget-envelope",
+              "name": "募集の承認と人件費の予算枠",
+              "medium": "email"
+            }
+          ]
+        }
+      },
+      {
+        "id": "opening-position-approved",
+        "lane": "management-budget-control",
+        "label": "募集の開始は承認されましたか？",
+        "type": "decision",
+        "column": 3,
+        "sheet": {
+          "uses": [
+            {
+              "document": "doc-opening-decision-approved-budget-envelope"
+            }
+          ]
+        }
+      },
+      {
+        "id": "recruitment-request-refused",
+        "lane": "management-budget-control",
+        "label": "採用申請の却下",
+        "type": "end",
+        "column": 4
+      },
+      {
+        "id": "publish-vacancy-shortlist-applications",
+        "lane": "hr-recruiter",
+        "label": "求人を公開し、書類選考を実施",
+        "column": 4,
+        "sheet": {
+          "purpose": "採用担当が、業務の内容、賃金、就業の場所などの募集条件を明示して、社内と社外に求人を公開します。応募書類を受け付け、あらかじめ定めた職務上の基準で書類選考を行い、通過者のリストを配属先の上長に送ります。",
+          "uses": [
+            {
+              "document": "doc-job-description"
+            },
+            {
+              "document": "doc-opening-decision-approved-budget-envelope"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "doc-shortlist-candidates",
+              "name": "書類選考の通過者リスト",
+              "medium": "spreadsheet"
+            }
+          ]
+        }
+      },
+      {
+        "id": "conduct-interviews-assess-candidates",
+        "lane": "hiring-manager",
+        "label": "面接を実施し、応募者を評価",
+        "column": 5,
+        "sheet": {
+          "purpose": "配属先の上長が、人事部門や同じ職種の社員とともに応募者と面接し、希望する処遇を確認して、面接評価シートに記入します。評価は、あらかじめ定めた適性・能力の項目で行い、補欠の候補者も含めて順位を付けます。家族、出生地、思想・信条など、職務に関係のない事項は質問しません。",
+          "uses": [
+            {
+              "document": "doc-shortlist-candidates"
+            },
+            {
+              "document": "doc-job-description"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "doc-interview-assessment-grids",
+              "name": "面接評価シート",
+              "medium": "paper"
+            }
+          ]
+        }
+      },
+      {
+        "id": "candidate-selected-profiles-assessed",
+        "lane": "hiring-manager",
+        "label": "評価した応募者から採用候補者を選定できましたか？",
+        "type": "decision",
+        "column": 6,
+        "sheet": {
+          "free_text": "場合により作成：採用候補者と提示条件の案（「はい」の場合）。",
+          "uses": [
+            {
+              "document": "doc-interview-assessment-grids"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "doc-selected-candidate-proposed-terms",
+              "name": "採用候補者と提示条件の案",
+              "medium": "software"
+            }
+          ]
+        }
+      },
+      {
+        "id": "validate-final-terms-offer",
+        "lane": "management-budget-control",
+        "label": "内定で提示する労働条件を承認",
+        "column": 7,
+        "sheet": {
+          "purpose": "応募者に送る前に、経営層が、配属先の上長が提案した労働条件（賃金の額、雇用形態、入社日など）を、承認済みの予算枠に照らして承認します。内定によって労働契約が成立したとされる場合があるため、提示する条件はここで確定させます。",
+          "uses": [
+            {
+              "document": "doc-selected-candidate-proposed-terms"
+            },
+            {
+              "document": "doc-opening-decision-approved-budget-envelope"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "doc-internal-agreement-offer",
+              "name": "内定条件の社内承認",
+              "medium": "software"
+            }
+          ]
+        }
+      },
+      {
+        "id": "send-job-offer-candidate",
+        "lane": "hr-recruiter",
+        "label": "採用内定を応募者に通知",
+        "column": 8,
+        "sheet": {
+          "purpose": "採用担当が、社内で承認された条件で採用内定通知書を作成し、選定した応募者に送ります。賃金、就業の場所、業務の内容などの労働条件は、書面で明示します。",
+          "uses": [
+            {
+              "document": "doc-internal-agreement-offer"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "doc-job-offer",
+              "name": "採用内定通知書",
+              "medium": "email"
+            }
+          ]
+        }
+      },
+      {
+        "id": "candidate-accept-job-offer",
+        "lane": "candidate",
+        "label": "応募者は内定を承諾しますか？",
+        "type": "decision",
+        "column": 9,
+        "sheet": {
+          "uses": [
+            {
+              "document": "doc-job-offer"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "doc-candidates-reply",
+              "name": "内定への回答",
+              "medium": "email"
+            }
+          ]
+        }
+      },
+      {
+        "id": "draw-up-contract-obtain-employers",
+        "lane": "hr-recruiter",
+        "label": "雇用契約書を作成し、会社の署名または押印を得て送付",
+        "column": 10,
+        "sheet": {
+          "purpose": "採用担当が、内定で示した条件どおりに雇用契約書を作成し、会社を代表する権限を持つ者の署名または押印を得て、応募者に送ります。契約期間、就業の場所、業務の内容、労働時間、賃金、退職に関する事項など、書面での明示が法令で定められた労働条件を記載します。",
+          "uses": [
+            {
+              "document": "doc-candidates-reply"
+            },
+            {
+              "document": "doc-internal-agreement-offer"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "doc-contract-signed-employer",
+              "name": "会社が署名または押印した雇用契約書",
+              "medium": "paper"
+            }
+          ]
+        }
+      },
+      {
+        "id": "countersign-contract-provide-supporting-documents",
+        "lane": "candidate",
+        "label": "雇用契約書に署名または押印して返送し、入社手続資料を提出",
+        "column": 11,
+        "sheet": {
+          "purpose": "応募者が、署名または押印した雇用契約書を、入社の手続に必要な資料とともに返送します。これで採用が確定し、入社の受入れが始まります。",
+          "uses": [
+            {
+              "document": "doc-contract-signed-employer"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "doc-contract-signed-both-parties",
+              "name": "双方が署名または押印した雇用契約書",
+              "medium": "paper"
+            },
+            {
+              "id": "doc-administrative-documents",
+              "name": "入社手続資料",
+              "medium": "paper"
+            }
+          ]
+        }
+      },
+      {
+        "id": "hire-confirmed-onboarding-triggered",
+        "lane": "hr-recruiter",
+        "label": "採用の確定と入社受入れの開始",
+        "type": "end",
+        "column": 12
+      },
+      {
+        "id": "recruitment-suspended-relaunched-outside-cycle",
+        "lane": "hr-recruiter",
+        "label": "採用活動の中断または再募集",
+        "type": "end",
+        "column": 7
+      }
+    ],
+    "flows": [
+      {
+        "source": "recruitment-need-identified",
+        "target": "formalise-request-job-description-budget"
+      },
+      {
+        "source": "formalise-request-job-description-budget",
+        "target": "review-need-budget-range"
+      },
+      {
+        "source": "review-need-budget-range",
+        "target": "opening-position-approved"
+      },
+      {
+        "source": "opening-position-approved",
+        "target": "publish-vacancy-shortlist-applications",
+        "label": "はい"
+      },
+      {
+        "source": "opening-position-approved",
+        "target": "recruitment-request-refused",
+        "label": "いいえ"
+      },
+      {
+        "source": "publish-vacancy-shortlist-applications",
+        "target": "conduct-interviews-assess-candidates"
+      },
+      {
+        "source": "conduct-interviews-assess-candidates",
+        "target": "candidate-selected-profiles-assessed"
+      },
+      {
+        "source": "candidate-selected-profiles-assessed",
+        "target": "validate-final-terms-offer",
+        "label": "はい"
+      },
+      {
+        "source": "candidate-selected-profiles-assessed",
+        "target": "recruitment-suspended-relaunched-outside-cycle",
+        "label": "いいえ"
+      },
+      {
+        "source": "validate-final-terms-offer",
+        "target": "send-job-offer-candidate"
+      },
+      {
+        "source": "send-job-offer-candidate",
+        "target": "candidate-accept-job-offer"
+      },
+      {
+        "source": "candidate-accept-job-offer",
+        "target": "draw-up-contract-obtain-employers",
+        "label": "はい"
+      },
+      {
+        "source": "candidate-accept-job-offer",
+        "target": "candidate-selected-profiles-assessed",
+        "label": "いいえ"
+      },
+      {
+        "source": "draw-up-contract-obtain-employers",
+        "target": "countersign-contract-provide-supporting-documents"
+      },
+      {
+        "source": "countersign-contract-provide-supporting-documents",
+        "target": "hire-confirmed-onboarding-triggered"
+      }
+    ]
+  },
+  "uncertainties": [
+    "汎用のテンプレート：担当、文書とその媒体を、自組織のものに置き換えてください。",
+    "各ステップの作業時間とリードタイム：自組織で測定してください。このテンプレートには記載がありません。",
+    "社内公募の優先：社外に求人を公開する前に、まず社内で募集する企業も多くあります。",
+    "再募集：評価した応募者を採用しない場合や、補欠の候補者も内定を辞退した場合は、配属先の上長と人事部門が、採用ニーズを保留するか、改めて求人を公開するかを決めます。不採用の応募者には結果を速やかに本人に通知し、応募書類は返却するか、確実に廃棄します。",
+    "評価の追加：職務によっては、内定条件の承認の前に、実技試験、模擬業務、前職への照会を行います。いずれも職務の遂行に必要な適性・能力の確認に限り、前職への照会は応募者本人の同意を得て行います。身元調査や、合理的・客観的な必要性のない健康診断は行いません。",
+    "入社後の受入れ：採用の確定により、受入れの手続（席と業務用の機器、情報システムの利用権限、雇入れ時の健康診断、オンボーディング）が始まります。雇入れ時の健康診断は、入社後の適正配置と健康管理のためのもので、採否の判断には使いません。",
+    "各文書の媒体（紙、メール、表計算、ファイル、ソフトウェア）：このテンプレートでは仮に設定しています。自組織に合わせて調整してください。労働条件の明示は、応募者が希望する場合、印刷できるメールなどでも行えます。応募書類と面接評価シートは、選考の目的の範囲で保管し、不要になったら廃棄します。"
+  ]
+}
