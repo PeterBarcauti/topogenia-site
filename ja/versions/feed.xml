@@ -1,11 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ja">
   <title>Topogenia · バージョン</title>
-  <updated>2026-12-29T00:00:00Z</updated>
+  <updated>2027-01-02T00:00:00Z</updated>
   <id>https://topogenia.com/ja/versions/</id>
   <link rel="self" type="application/atom+xml" href="https://topogenia.com/ja/versions/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://topogenia.com/ja/versions/"/>
   <author><name>Topogenia</name></author>
+  <entry>
+    <title>Topogenia 3.7.0</title>
+    <id>https://topogenia.com/ja/versions/#version-3.7.0</id>
+    <link rel="alternate" type="text/html" href="https://topogenia.com/ja/versions/#version-3.7.0"/>
+    <published>2027-01-02T00:00:00Z</published>
+    <updated>2027-01-02T00:00:00Z</updated>
+    <summary>マップ下の文書一覧とステップ・シート内文書への画像の紐付け（PNG、JPEG、WebP、プロジェクトあたり最大 60 件）、マップの隣の閲覧ウィンドウ、プロジェクト PDF の任意の「文書」セクションと発表中の文書表示、ホワイトボードの 1～4 枚の写真からのステップ詳細化、PC 上での写真品質チェックと読み取り指示文 v7、アシスタントからの写真取り込み案内と AI アカウント拒否の区別、メインリボンの「メモ」ボタン、日本語の改行位置の改善、および .topogenia 2.7 パッケージ形式（紐付けなしは 2.6 で書き出し）。</summary>
+    <content type="text">マップ下の文書一覧とステップ・シート内文書への画像の紐付け（PNG、JPEG、WebP、プロジェクトあたり最大 60 件）、マップの隣の閲覧ウィンドウ、プロジェクト PDF の任意の「文書」セクションと発表中の文書表示、ホワイトボードの 1～4 枚の写真からのステップ詳細化、PC 上での写真品質チェックと読み取り指示文 v7、アシスタントからの写真取り込み案内と AI アカウント拒否の区別、メインリボンの「メモ」ボタン、日本語の改行位置の改善、および .topogenia 2.7 パッケージ形式（紐付けなしは 2.6 で書き出し）。
+
+ポータブル版（ZIP） : https://github.com/PeterBarcauti/topogenia-site/releases/download/v3.7.0/Topogenia-3.7.0-portable.zip
+SHA-256 : 8c1560ca95b987e858c01691040b1e572777a628aef3b568ff9da5362b047ec6</content>
+  </entry>
   <entry>
     <title>Topogenia 3.6.0</title>
     <id>https://topogenia.com/ja/versions/#version-3.6.0</id>

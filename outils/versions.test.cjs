@@ -354,15 +354,16 @@ test('a_version_may_name_the_page_that_presents_it_and_the_history_links_it', ()
     assert.throws(() => built(change((v) => { v.page = bad; })), /page attendue/, JSON.stringify(bad));
   }
   assert.throws(() => built(change((v) => { v.pages = 'version-3-5/'; })), /propriété inconnue « pages »/);
-  // The data of the site: 3.6.0 alone names its page, and each of the three languages links it once
+  // The data of the site: 3.7.0 and 3.6.0 alone name their page, and each of the three languages links each once
   const real = JSON.parse(fs.readFileSync(path.join(__dirname, 'versions.json'), 'utf8'));
-  for (const v of real.versions) assert.equal(v.page, v.version === '3.6.0' ? 'version-3-6/' : undefined, `version ${v.version}`);
+  for (const v of real.versions) assert.equal(v.page, { '3.7.0': 'version-3-7/', '3.6.0': 'version-3-6/' }[v.version], `version ${v.version}`);
   const files = versions.build({ site, data: real, draft: true });
-  assert.deepEqual(more(files['versions/index.html']), [['/version-3-6/', 'Présentation de cette version']]);
-  assert.deepEqual(more(files['en/versions/index.html']), [['/en/version-3-6/', 'What’s in this release']]);
-  assert.deepEqual(more(files['ja/versions/index.html']), [['/ja/version-3-6/', 'このバージョンの紹介']]);
+  assert.deepEqual(more(files['versions/index.html']), [['/version-3-7/', 'Présentation de cette version'], ['/version-3-6/', 'Présentation de cette version']]);
+  assert.deepEqual(more(files['en/versions/index.html']), [['/en/version-3-7/', 'What’s in this release'], ['/en/version-3-6/', 'What’s in this release']]);
+  assert.deepEqual(more(files['ja/versions/index.html']), [['/ja/version-3-7/', 'このバージョンの紹介'], ['/ja/version-3-6/', 'このバージョンの紹介']]);
   for (const name of ['versions/index.html', 'en/versions/index.html', 'ja/versions/index.html']) {
     assert.ok(item(files[name], '3.6.0').includes('version-3-6/"'), `${name}: the link is in the entry of 3.6.0`);
+    assert.ok(item(files[name], '3.7.0').includes('version-3-7/"'), `${name}: the link is in the entry of 3.7.0`);
   }
 });
 

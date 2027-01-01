@@ -158,6 +158,6 @@ test('the_sitemap_names_each_page_once_and_no_reading_choice', () => {
   assert.equal(new Set(locs).size, locs.length, 'no address twice');
   assert.ok(locs.every((url) => !url.includes('?')), 'no ?lang= in the sitemap');
   for (const file of PAGES) assert.ok(locs.includes(`${ORIGIN}${addressOf(file)}`), `sitemap.xml: ${addressOf(file)}`);
-  assert.equal(locs.filter((url) => url.startsWith(`${ORIGIN}/ja/`)).length, 12, 'twelve Japanese pages');
+  assert.equal(locs.filter((url) => url.startsWith(`${ORIGIN}/ja/`)).length, 13, 'thirteen Japanese pages');
   assert.ok(!read('sitemap.xml').includes('\r'));
 });

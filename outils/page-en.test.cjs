@@ -80,7 +80,7 @@ test('the_latin_words_left_are_those_outside_the_kept_list', () => {
 test('the_pages_on_disk_are_those_the_tool_makes', () => {
   const { files, served } = pages.buildAll(site);
   assert.deepEqual(served, ['fr', 'en', 'ja']);
-  assert.deepEqual(Object.keys(files).sort(), ['confidentialite.html', 'en/index.html', 'ja/about/index.html', 'ja/index.html', 'ja/it-departments/index.html', 'ja/version-3-6/index.html', 'sitemap.xml']);
+  assert.deepEqual(Object.keys(files).sort(), ['confidentialite.html', 'en/index.html', 'ja/about/index.html', 'ja/index.html', 'ja/it-departments/index.html', 'ja/version-3-6/index.html', 'ja/version-3-7/index.html', 'sitemap.xml']);
   for (const [relative, content] of Object.entries(files)) {
     assert.ok(!content.includes('\r'), `${relative}: LF only`);
     assert.equal(read(relative), content, `${relative} : relancer node outils/page-en.cjs`);
@@ -88,7 +88,7 @@ test('the_pages_on_disk_are_those_the_tool_makes', () => {
 });
 
 test('a_made_page_says_so_and_names_its_source', () => {
-  const sources = { 'en/index.html': 'index.html', 'ja/index.html': 'index.html', 'ja/about/index.html': 'en/about/index.html', 'ja/it-departments/index.html': 'en/it-departments/index.html', 'ja/version-3-6/index.html': 'en/version-3-6/index.html' };
+  const sources = { 'en/index.html': 'index.html', 'ja/index.html': 'index.html', 'ja/about/index.html': 'en/about/index.html', 'ja/it-departments/index.html': 'en/it-departments/index.html', 'ja/version-3-6/index.html': 'en/version-3-6/index.html', 'ja/version-3-7/index.html': 'en/version-3-7/index.html' };
   for (const [file, source] of Object.entries(sources)) {
     const lines = read(file).split('\n');
     assert.equal(lines[0], '<!doctype html>', file);

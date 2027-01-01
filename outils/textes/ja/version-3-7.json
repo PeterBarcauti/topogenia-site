@@ -1,0 +1,61 @@
+{
+  "page": "en/version-3-7/index.html",
+  "meta": {
+    "title": {
+      "en": "Topogenia 3.7",
+      "ja": "Topogenia 3.7"
+    },
+    "description": {
+      "en": "Topogenia 3.7 places real workshop documents directly beneath each step on the map and lets you fill the detail of an existing step from a whiteboard photo, while keeping your data on your computer.",
+      "ja": "Topogenia 3.7 では、現場で扱う文書の画像をマップの各ステップの真下に並べて確認でき、ホワイトボードの写真から既存ステップの詳細マップを作成できるようになりました。データはお手元にとどまります。"
+    },
+    "og:title": {
+      "en": "Topogenia 3.7",
+      "ja": "Topogenia 3.7"
+    },
+    "og:description": {
+      "en": "Topogenia 3.7 places real workshop documents directly beneath each step on the map and lets you fill the detail of an existing step from a whiteboard photo, while keeping your data on your computer.",
+      "ja": "Topogenia 3.7 では、現場で扱う文書の画像をマップの各ステップの真下に並べて確認でき、ホワイトボードの写真から既存ステップの詳細マップを作成できるようになりました。データはお手元にとどまります。"
+    }
+  },
+  "libelles": [
+    {
+      "en": "Skip to content",
+      "ja": "本文へ移動"
+    },
+    {
+      "en": "Back to the site",
+      "ja": "Web サイトに戻る"
+    }
+  ],
+  "textes": [
+    {
+      "en": "Topogenia 3.7 places real workshop documents directly beneath each step on the map and lets you fill the detail of an existing step from a whiteboard photo, while keeping your data on your computer.",
+      "ja": "Topogenia 3.7 では、現場で扱う文書の画像をマップの各ステップの真下に並べて確認でき、ホワイトボードの写真から既存ステップの詳細マップを作成できるようになりました。データはお手元にとどまります。"
+    },
+    {
+      "en": "<b>Documents in sight, step by step:</b> link the image of a form, a software screen or a workstation (PNG, JPEG or WebP, up to 60 images and 60 MB per project; PDF files are not attached) to a step or to a document in its sheet. Its thumbnails stay aligned beneath the step in the document strip (<code>D</code>), open large beside the map or on demand in Presentation mode (<code>I</code>), and can form an optional <b>Documents</b> section at the end of the project PDF.",
+      "ja": "<b>ステップごとの文書をひと目で：</b>帳票、ソフトウェアの画面、作業場所などの画像（PNG、JPEG、WebP、プロジェクト全体で 60 件・60 MB まで。PDF ファイルは添付できません）を、ステップやシート内の文書に紐付けられます。マップ下の文書一覧（<code>D</code>）で各ステップの下にサムネイルが並び、マップの隣の閲覧ウィンドウや発表中（<code>I</code>）に大きく表示できるほか、プロジェクト PDF の末尾に <b>[文書]</b> セクションとして追加できます。"
+    },
+    {
+      "en": "<b>Detail a step from a whiteboard photo:</b> photograph a sub-process sketched during a session (1 to 4 shots) to fill the detailed sub-map of an existing step, with project lane matching, preview before writing, and single-step undo (Alt+Up then Ctrl+Z), either through your configured AI provider within the project's classification ceiling or by offline copy and paste. Before sending, the page warns locally if a photo is too small, too dark or blurry, and the strengthened prompt reads arrow markers, legends, return loops and notes more reliably.",
+      "ja": "<b>ホワイトボードの写真からステップを詳細化：</b>ワークショップで描いた手順の写真（1～4 枚）から既存ステップの詳細マップを作成でき、プロジェクトのレーンとの照合、書き込み前のプレビュー、一度の操作での元に戻す動作（Alt+↑ のあと Ctrl+Z）に対応しています（プロジェクトの機密区分の上限内での設定済み AI プロバイダー送信、または通信なしのコピー＆貼り付け）。送信前に、小さすぎる・暗すぎる・ぼやけている写真をお使いの PC 上でお知らせし、強化された指示文が矢印の記号、凡例、戻り線、メモをより正確に読み取ります。"
+    },
+    {
+      "en": "<b>Smooth file exchange with 3.6 and workshop refinements:</b> as long as a project links no image to a step, uses no “document” image kind, holds at most 20 images and includes no 2.7 milestone, Topogenia 3.7 writes a <code>.topogenia</code> <b>2.6</b> package that 3.6 opens directly (and <b>2.7</b> otherwise, cleanly refused by 3.6 without damaging the file; <code>.pmap</code> stays at <b>1.7</b>). The <b>Notes</b> button joins the main ribbon, the assistant offers whiteboard capture whenever an image accompanies a creation request, and Japanese line breaking is refined.",
+      "ja": "<b>3.6 との受け渡しと画面の改善：</b>ステップへの画像の紐付けや「文書」種別の画像がなく、画像が 20 件以下で 2.7 のマイルストーンを含まないプロジェクトは、3.6 でそのまま開ける <code>.topogenia</code> <b>2.6</b> 形式で書き出されます（それ以外は <b>2.7</b> で書き出され、3.6 はファイルを破損させずに読み込みを拒否します。<code>.pmap</code> は <b>1.7</b> のままです）。メインリボンへの <b>[メモ]</b> ボタンの配置、作成依頼に画像を添えたときのアシスタントからの写真取り込み案内、日本語の改行位置の改善も加わりました。"
+    },
+    {
+      "en": "The portable version (ZIP) is about 491 MB.",
+      "ja": "ポータブル版（ZIP）は約 491 MB です。"
+    },
+    {
+      "en": "<a1>See versions and checksums</a1>",
+      "ja": "<a1>バージョンとハッシュ値を見る</a1>"
+    },
+    {
+      "en": "© 2026 {auteur} · <a1>About</a1> · <a2>Legal notice</a2> · <a3>App privacy policy</a3> · <a4>Templates</a4> · <a5>Versions</a5> · <a6>For IT departments</a6> · <a7>{courriel}</a7>",
+      "ja": "© 2026 {auteur} · <a1>Topogenia について</a1> · <a2>法的情報</a2> · <a3>アプリのプライバシーポリシー</a3> · <a4>テンプレート</a4> · <a5>バージョン</a5> · <a6>IT 部門の方へ</a6> · <a7>{courriel}</a7>"
+    }
+  ]
+}

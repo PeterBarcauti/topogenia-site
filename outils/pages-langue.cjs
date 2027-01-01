@@ -25,7 +25,7 @@ const LANGS = {
   // The French pages are written by hand (no block of assets/i18n.js), under their own names
   fr: { dir: '', locale: 'fr_FR', written: true, names: FRENCH },
   en: { dir: 'en/', locale: 'en_US' },
-  ja: { dir: 'ja/', locale: 'ja_JP', spaceless: true, pages: ['about/', 'it-departments/', 'version-3-6/'], elsewhere: ['templates/', 'versions/'] },
+  ja: { dir: 'ja/', locale: 'ja_JP', spaceless: true, pages: ['about/', 'it-departments/', 'version-3-6/', 'version-3-7/'], elsewhere: ['templates/', 'versions/'] },
 };
 /** The language the others are made from, and the one a partial language falls back to. */
 const SOURCE = 'en';

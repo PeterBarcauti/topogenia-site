@@ -1,11 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="fr">
   <title>Topogenia · les versions</title>
-  <updated>2026-12-29T00:00:00Z</updated>
+  <updated>2027-01-02T00:00:00Z</updated>
   <id>https://topogenia.com/versions/</id>
   <link rel="self" type="application/atom+xml" href="https://topogenia.com/versions/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://topogenia.com/versions/"/>
   <author><name>Topogenia</name></author>
+  <entry>
+    <title>Topogenia 3.7.0</title>
+    <id>https://topogenia.com/versions/#version-3.7.0</id>
+    <link rel="alternate" type="text/html" href="https://topogenia.com/versions/#version-3.7.0"/>
+    <published>2027-01-02T00:00:00Z</published>
+    <updated>2027-01-02T00:00:00Z</updated>
+    <summary>Bandeau des documents et images liées aux étapes et aux documents des fiches (PNG, JPEG, WebP, jusqu'à 60 images par projet), fenêtre de lecture à côté de la carte, cahier « Documents » en option dans le PDF du projet et affichage à la demande en Présentation, détail d'une étape depuis 1 à 4 photos d'un tableau blanc, contrôle local de qualité photo et consigne de capture v7, renvoi photo depuis l'assistant et distinction des refus de compte IA, bouton Notes dans le ruban, coupure des lignes japonaises affinée, et paquet .topogenia 2.7 (écrit en 2.6 sans image liée).</summary>
+    <content type="text">Bandeau des documents et images liées aux étapes et aux documents des fiches (PNG, JPEG, WebP, jusqu'à 60 images par projet), fenêtre de lecture à côté de la carte, cahier « Documents » en option dans le PDF du projet et affichage à la demande en Présentation, détail d'une étape depuis 1 à 4 photos d'un tableau blanc, contrôle local de qualité photo et consigne de capture v7, renvoi photo depuis l'assistant et distinction des refus de compte IA, bouton Notes dans le ruban, coupure des lignes japonaises affinée, et paquet .topogenia 2.7 (écrit en 2.6 sans image liée).
+
+Version portable (ZIP) : https://github.com/PeterBarcauti/topogenia-site/releases/download/v3.7.0/Topogenia-3.7.0-portable.zip
+SHA-256 : 8c1560ca95b987e858c01691040b1e572777a628aef3b568ff9da5362b047ec6</content>
+  </entry>
   <entry>
     <title>Topogenia 3.6.0</title>
     <id>https://topogenia.com/versions/#version-3.6.0</id>
